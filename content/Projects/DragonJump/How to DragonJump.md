@@ -41,7 +41,7 @@ Once installed, feel free to explore - hover over the levels, try a few runs, an
 To do this, you'll need to locate the **path to your executable**. Use this path to overwrite the default location for the **environment** executable inside the **[.config](https://github.com/2BytesGoat/PLaiGROUND/blob/main/scripts/.config)** file.
 
 > [!tip] Disclaimer
-> If you find anything in this setup confusing, drop on by our [Discord Channel](https://discord.gg/7DE7bhUMp6) and give us your feedback on how we can make things better.
+> If you find anything in this setup confusing, drop on by our [Discord Channel](https://discord.gg/FsKQPupcVs) and give us your feedback on how we can make things better.
 
 ## Setting Up the AI Brain
 

@@ -9,7 +9,7 @@
 - Guides.md: fix broken link `[[Understanding Loss Functions]]` → `[[Loss Functions]]`; add missing `[[Random Forest]]` link (Session 3)
 - Guides.md: trim Sessions 5+ placeholders — move topics to `meta/IDEAS.md` (posts don't exist yet)
 - Rename `Picking the right AI.md` → `Picking the Right AI.md` (Title Case, matches inbound wikilinks)
-- Delete empty `content/.gif.md` (it builds a junk page)
+- ~~Delete empty `content/.gif.md` (it builds a junk page)~~ done 2026-12-30
 - Rewrite `content/index.md` around three doors (ML crash course / CV series / Projects)
 - archive/: group by era (`2024-ml/`, `2024-llms/`); mark Rewrite Blueprint superseded by this folder
 - Demo retrofit of the standard on ONE post (suggested: Loss Functions) once the standard is approved
@@ -30,13 +30,11 @@
   "the deep end" career story (anonymized), sentdex-revival aspirations
 - [ ] Fountain games added to INBOX: Chicken Protection Program; Shaman Arena (Nico, GGJ credit);
   Pimp your Grandma (childhood origin, Pungi) — origin stories belong in those future posts
-- [ ] **Fingerprint calibration**: run round 1 (agent ghostwrites a sample using only
-  `meta/FINGERPRINT.md`, Giani grades hold/miss); repeat until 9/10 lines hold
 - [ ] `[!todo]` Bites → posts: "How do I start ML in 2026", "is ChatGPT sentient", "do I need math"
 
 ### Original content cleanup (proposals — nothing in `content/` touched yet)
 
-- [ ] Typo sweep (found during FINGERPRINT round-1 audit, 2026-08-29):
+- [ ] Typo sweep (found during the 2026-08-29 audit):
   - `Decision Tree.md` "you pug the information" → plug
   - `Picking the right AI.md` "look for patters" → patterns
   - `Changelog.md` "Learderboard improvements" (2025-04-28 header) → Leaderboard

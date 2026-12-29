@@ -1,7 +1,7 @@
 # Testing series — starter plan
 
 > Created 2026-12-21. Status: `seed` — a planning note, not published.
-> Companion files: `VOICE.md`, `PERSONA.md`, `FINGERPRINT.md`, `POST-TEMPLATE.md`, `IDEAS.md`.
+> Companion files: `VOICE.md`, `PERSONA.md`, `POST-TEMPLATE.md`, `ENTRIES.md`, `IDEAS.md`.
 > This folder is not built into the site, but the repo is public — keep everything here public-safe.
 
 ## What this is

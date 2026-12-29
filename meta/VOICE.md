@@ -5,8 +5,8 @@
 > The evidence file is private and does not live in this repo. What follows is the description,
 > stripped of anything that can't be published.
 >
-> Companion: `PERSONA.md` (who + why + boundaries — facts), `POST-TEMPLATE.md` (course skeleton).
-> `FINGERPRINT.md` is superseded by this file.
+> Companion: `PERSONA.md` (who + why + boundaries — facts), `POST-TEMPLATE.md` (course skeleton),
+> `ENTRIES.md` (short entries: AI ideas, experiments, tech notes, and who wrote what).
 
 ## The one rule
 
@@ -75,20 +75,12 @@ on a moral, and never on a summary of what the reader just read.
 **Course posts** (`Machine Learning/**`) keep the anatomy in `POST-TEMPLATE.md`. It's scaffolding
 for teaching, and it works. Scope it there and nowhere else.
 
-**Personal posts: mock interview** (`Core Dumps/**`). Questions on one side, his answers on the
-other. This is the format that survives — it reproduces the diary's condition (one addressee, no
-audience to satisfy) and makes transcribing instead of composing the default.
+**Entries** (`Experiments/**`, `Computer Tricks/**`). Short and plain: one idea, fix or
+experiment per page, written so the reader needs nothing else. Format, author labels and the
+diary rules are in `ENTRIES.md`. Entries written by AI do not use his voice.
 
-- Questions are written by whoever is ghostwriting. Answers are his, verbatim except filler and
-  typos.
-- Order can change so each question earns the next one. If a question pushes him somewhere he
-  wouldn't have gone, the *question* is wrong, not the answer.
-- Keep the seams: the correction, the second thought, the "idk" that doesn't resolve. Those are
-  the content, not the rough edges.
-- Never add a sentence he didn't say. If a bridge is missing, ask him for it.
-
-The diary's shape — `What happened → What I said → What landed → Open threads` — is the private
-version of the same thing. Use it when drafting. Don't ship it as the skeleton.
+**No personal posts.** The site does not carry feelings pieces, vents or diary excerpts. Personal
+material stays in the diary; only what he picked, rewritten as a plain entry, comes here.
 
 ## Never
 
@@ -101,8 +93,8 @@ version of the same thing. Use it when drafting. Don't ship it as the skeleton.
 5. **Never claim certainty he doesn't have.** No clean thesis statements about his own life.
 6. **Never preach.** End the story; let the reader do the math. (This rule survives unchanged from
    the old spec — it was always right.)
-7. **Never write the homework section on an essay.** A `[!todo]` with checkboxes belongs on a
-   lesson, not on something he's still figuring out.
+7. **The homework section is for lessons only.** A `[!todo]` with checkboxes belongs on a lesson,
+   never on an entry he's still figuring out.
 
 ## Tics (English rendering)
 
