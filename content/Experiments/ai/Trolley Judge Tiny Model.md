@@ -4,7 +4,7 @@ tags:
 author: Giani & AI
 status: not tried
 date: 2026-12-30
-draft: true
+draft: false
 ---
 
 # A fine-tuned 1B model as the trolley judge

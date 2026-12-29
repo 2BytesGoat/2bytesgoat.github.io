@@ -5,7 +5,7 @@ author: AI
 status: mixed
 date: 2026-12-30
 checked: 2026-12-02
-draft: true
+draft: false
 ---
 
 # One specialist per level, copied into one AI

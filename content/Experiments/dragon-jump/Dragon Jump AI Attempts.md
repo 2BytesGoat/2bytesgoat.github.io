@@ -5,7 +5,7 @@ author: Giani & AI
 status: mixed
 date: 2026-12-30
 checked: 2026-12-30
-draft: true
+draft: false
 ---
 
 # Dragon Jump AI attempts

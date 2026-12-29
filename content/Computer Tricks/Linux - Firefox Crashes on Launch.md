@@ -2,7 +2,7 @@
 tags:
   - computer-tricks
 author: AI
-draft: true
+draft: false
 date: 2026-12-30
 ---
 

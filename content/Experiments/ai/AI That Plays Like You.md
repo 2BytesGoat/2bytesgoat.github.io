@@ -4,7 +4,7 @@ tags:
 author: Giani & AI
 status: not tried
 date: 2026-12-30
-draft: true
+draft: false
 ---
 
 # An AI that plays like you (and a blind test)
