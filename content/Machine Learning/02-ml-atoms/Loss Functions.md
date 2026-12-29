@@ -1,6 +1,7 @@
 ---
 tags:
-  - ai-practice
+  - ml-atoms
+author: Giani
 draft: false
 date: 2024-09-03
 ---
@@ -147,3 +148,5 @@ In machine learning, **MSE** and **MAE** are that averaging trick on a chunk of 
 How do those nudges get picked? Same world as [[Train vs Test vs Validation]] when it mentions gradients—you're basically sliding weights downhill on the loss. You don't need the full math class here; just know the loss is the score you're trying to shrink.
 
 For how this fits the bigger picture (supervision, data, when to use classic ML vs deep learning), skim [[Learning Paradigms]] and [[AI vs ML vs DL]].
+
+Want to go one step further? The loss is also a surface over all possible weights, and you can map it: [[Loss Landscape Population]] is a research idea about training a crowd of small networks to map where training ends up, then letting the map choose what to train next.

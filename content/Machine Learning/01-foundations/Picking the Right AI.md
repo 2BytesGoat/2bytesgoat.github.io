@@ -1,6 +1,7 @@
 ---
 tags:
-  - ai-foundations
+  - ml-foundations
+author: Giani
 draft: false
 date: 2026-04-16
 ---
@@ -14,7 +15,7 @@ There are multiple ways to design AI systems. But usually, if someone asks you t
 - **[[Data Types for AI]]**
   - How will my AI see the world? Is it through sensors, cameras, text?
 - **[[Learning Paradigms]]**
-  - Do we have a behaviour we want to imitate? Or do we just want to look for patters?
+  - Do we have a behaviour we want to imitate? Or do we just want to look for patterns?
 
 The last question should be about available **resources** - cuz you won't be able to run a custom Large Language Model on a Raspberry Pi.
 

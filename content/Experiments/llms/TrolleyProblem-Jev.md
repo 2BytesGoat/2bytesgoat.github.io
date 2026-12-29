@@ -1,8 +1,8 @@
 ---
 title: Jev on a trolley
-description: An LLM morally scores the victims on a trolley party game, graded against a fixed fixture - writing JSON vs picking tokens, four models, same weights. Same accuracy, different failure rows.
 tags:
   - llms
+author: Giani
 draft: false
 date: 2026-10-05
 ---

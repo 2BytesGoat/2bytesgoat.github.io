@@ -1,3 +1,11 @@
+---
+tags:
+  - computer-tricks
+author: Giani
+draft: false
+date: 2026-08-30
+---
+
 ## Intro
 
 I often need to switch between two GitHub accounts:

@@ -1,3 +1,11 @@
+---
+tags:
+  - computer-tricks
+author: Giani
+draft: false
+date: 2026-08-30
+---
+
 ## Intro
 
 When you install VSCode on MacOS you won't get the "Open Folder with" option. Instead, you'll need to create a **automation** where you add the functionality yourself to MacOS.

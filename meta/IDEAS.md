@@ -66,6 +66,7 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 
 - live — meta/ standards folder (VOICE, PERSONA, POST-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
 - live — author labels on every page (`author: Giani | Giani & AI | AI`), see [ENTRIES.md](ENTRIES.md)
+- seed — How to DragonJump and Decision Tree updated for the current game (2026-12-30); the rest of the course retrofit (homework, where-next on every lesson) still open
 - seed — Prev/next footers across all course posts (path integrity sweep)
-- seed — Tag consolidation: several canonical tags floating around (intro-to-ai, ai-foundations, ai-practice, classical-ml, deep-learning) — pick one scheme
+- live — Tag consolidation: one canonical tag per page from the list in `AGENTS.md` (2026-12-30: all pages retagged)
 - seed — Custom 404 copy (Quartz generates one; make it a goat-themed one)

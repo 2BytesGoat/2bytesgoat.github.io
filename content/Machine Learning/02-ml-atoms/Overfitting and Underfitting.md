@@ -1,11 +1,19 @@
 ---
 tags:
   - ml-atoms
+author: Giani
 draft: false
 date: 2026-04-17
 ---
 
 # Overfitting and Underfitting
+
+# TL;DR
+
+<details>
+	<summary>Show Summary</summary>
+	<p><strong>Overfitting</strong> is memorising the training data and failing on anything new. <strong>Underfitting</strong> is a model too simple to learn the pattern at all. A big gap between training and held-out scores is the classic overfitting smell.</p>
+</details>
 
 Think of it like this: your AI can either be **a nerd** or **a slacker**.
 
@@ -37,3 +45,6 @@ You’ll usually see **meh scores everywhere** - training and test both look “
 ## Quick sanity check
 
 If you only stare at training metrics, you’re grading the model on the answers it already saw. Peek at **held-out data** ([[Train vs Test vs Validation|validation / test]]) too - that’s where underfitting vs overfitting actually shows up.
+
+> [!example] It bit us in Dragon Jump
+> Our AI finished 16 of 16 levels it trained on and only 6 of 10 tiny new rooms. It didn't learn the game, it learned the levels. The full story and the numbers are in [[One Specialist Per Level]].

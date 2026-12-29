@@ -1,3 +1,11 @@
+---
+tags:
+  - dragon-jump
+author: Giani & AI
+draft: false
+date: 2026-08-30
+---
+
 ~ There's also a [Discord channel](https://discord.gg/FsKQPupcVs) ~
 
 #### 2025-06-09 - NEW UPDATES [🐛]
@@ -71,7 +79,7 @@ Here's a list of the most interesting things I've added:
 - Editor and UI polish
 - Minor bug fixes and performance tweaks
 
-#### **2025-04-28 - Learderboard improvements and Steam update**
+#### **2025-04-28 - Leaderboard improvements and Steam update**
 
 I crunched this release like hell, my brain still hurts. But it was totally worth it. Now the leaderboard is a bit more stable (though not perfect - yet). The UI is a bit more cohesive, the level editor works and now there's mention of the [Discord channel](https://discord.gg/FsKQPupcVs).
 

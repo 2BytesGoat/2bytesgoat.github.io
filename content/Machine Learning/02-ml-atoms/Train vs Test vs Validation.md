@@ -1,11 +1,19 @@
 ---
 tags:
   - ml-atoms
+author: Giani
 draft: false
 date: 2026-04-17
 ---
 
 # Train vs Test vs Validation
+
+# TL;DR
+
+<details>
+	<summary>Show Summary</summary>
+	<p>Data splits into three jobs: the <strong>training set</strong> teaches, the <strong>validation set</strong> helps you tune while building, and the <strong>test set</strong> is opened once at the end for an honest score. If you use the test set to make decisions, it stops being a test set.</p>
+</details>
 
 You just spent a few hours, days, months collecting your data. So you feed your data into your AI algorithm, look at the numbers and see 100% accuracy. You just made the best AI the world has ever seen - the next [Skynet](<https://en.wikipedia.org/wiki/Skynet_(Terminator)>).
 
@@ -45,3 +53,6 @@ If you keep "fixing" the model until the test score looks good, the test set is 
 > Depends how much data you have and how noisy your metric is. With almost no data, you lean on cross-validation instead of pretending a tiny test slice is sacred.
 
 If you only remember one thing: **training is for learning, validation is for choosing, test is for reporting** - don't let those roles blur.
+
+> [!example] What happens when you skip the split
+> We trained one AI per Dragon Jump level and picked the winner by its score on those same 16 levels. It finished all 16 there and only 6 of 10 tiny rooms it had never seen. See [[One Specialist Per Level]].

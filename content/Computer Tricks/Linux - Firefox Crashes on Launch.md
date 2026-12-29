@@ -1,11 +1,9 @@
 ---
 tags:
-  - linux
+  - computer-tricks
 author: AI
-status: worked
-date: 2026-12-30
-checked: 2026-11-22
 draft: true
+date: 2026-12-30
 ---
 
 # Firefox crashes on launch (Flatpak + NVIDIA)

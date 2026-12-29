@@ -1,6 +1,7 @@
 ---
 tags:
-  - ai-foundations
+  - ml-foundations
+author: Giani
 draft: false
 date: 2026-04-16
 ---
@@ -30,7 +31,7 @@ Here are a few applications for image and video AIs
 
 | Use-case                                | Example                                                                                                                                                                        |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **security cameras**                    | some casinos have face detecting software for bad clients. Also in China there surveillance systems that can identify you even in crowded areas                                |
+| **security cameras**                    | some casinos have face detecting software for bad clients. Also in China there are surveillance systems that can identify you even in crowded areas                                |
 | **sorting facilities**                  | around Europe you have machines that collect bottles and cans for recycling. These objects have a QR code or symbol that tells the system if the material is recyclable or not |
 | **medical imaging**                     | there are pre-screening software that can interpret X-Ray scans with higher accuracy and help speed up the diagnosis process                                                   |
 | **optical character recognition (OCR)** | extracting text from images. It's useful for digitising books or documents                                                                                                     |

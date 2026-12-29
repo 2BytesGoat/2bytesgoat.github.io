@@ -1,3 +1,11 @@
+---
+tags:
+  - profile
+author: Giani
+draft: false
+date: 2026-08-30
+---
+
 ![[44785388.png]]
 
 - **Role:** Goat Herder
@@ -45,7 +53,7 @@
 
 ## 👾 Publishing my first game
 
-**In 2024** I actually finished a game which was then later used to promote the [HEITS Apuseni Ski Cup](https://apusenicup.ro/). You ca actually play the game in the browser, by accessing [this link](https://2bytesgoat.itch.io/apuseni-cup).
+**In 2024** I actually finished a game which was then later used to promote the [HEITS Apuseni Ski Cup](https://apusenicup.ro/). You can actually play the game in the browser, by accessing [this link](https://2bytesgoat.itch.io/apuseni-cup).
 
 ## 🎥 My first YouTube video
 

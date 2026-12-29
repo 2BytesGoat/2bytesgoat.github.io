@@ -1,7 +1,8 @@
 ---
 tags:
-  - godot4
-  - pixelart
+  - pixelize3d
+author: Giani
+draft: false
 date: 2023-10-18
 ---
 
@@ -9,7 +10,7 @@ Are you tired of painstakingly having to draw new assets every time your develop
 
 ## What is Pixelize3D?
 
-Pixel-Magic is a software tool that works its enchantment on your 3D characters, turning them into pixelated spritesheets fit for any old-school game. With this wizardry at your fingertips, you can bring a touch of nostalgia to your modern creations.
+Pixelize3D is a software tool that works its enchantment on your 3D characters, turning them into pixelated spritesheets fit for any old-school game. With this wizardry at your fingertips, you can bring a touch of nostalgia to your modern creations.
 
 [![image alt ><](https://markdown-videos-api.jorgenkh.no/url?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dez4lOfKzFbA)](https://www.youtube.com/watch?v=ez4lOfKzFbA)
 
@@ -21,10 +22,10 @@ Pixel-Magic is a software tool that works its enchantment on your 3D characters,
 
 ## Why Pixelize3D?
 
-- **Time-Saving Alchemy**: No more painstakingly hand-crafting pixel art frames. Pixel-Magic streamlines the process, saving you hours of work.
-- **Perfect for Indie Devs**: Ideal for indie game developers with limited resources, Pixel-Magic empowers you to create captivating retro-style games with ease.
+- **Time-Saving Alchemy**: No more painstakingly hand-crafting pixel art frames. Pixelize3D streamlines the process, saving you hours of work.
+- **Perfect for Indie Devs**: Ideal for indie game developers with limited resources, Pixelize3D empowers you to create captivating retro-style games with ease.
 - **Versatile Output**: The resulting spritesheets are versatile and can be used in a variety of game engines and platforms.
-- **Unleash Creativity**: Pixel-Magic gives you the creative freedom to experiment with the aesthetics of your characters without being bogged down by technicalities.
+- **Unleash Creativity**: Pixelize3D gives you the creative freedom to experiment with the aesthetics of your characters without being bogged down by technicalities.
 - **Retro Revival**: Pay homage to the golden era of gaming by bringing a pixelated touch to your 3D characters.
 
 ## Don't Wait, Start Conjuring Pixelated Masterpieces Today!

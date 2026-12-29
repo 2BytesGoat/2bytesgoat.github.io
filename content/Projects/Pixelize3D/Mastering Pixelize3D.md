@@ -1,8 +1,8 @@
 ---
 tags:
-  - pixelart
-  - godot4
-  - blender
+  - pixelize3d
+author: Giani
+draft: false
 date: 2023-10-19
 ---
 
@@ -29,7 +29,7 @@ Based on what game genre you want to make, you can download any number of animat
 
 There is a process documented in the references and in the video that I've uploaded that takes you step-by-step through the process of adding all animations to a single 3D model.
 
-After adding all animations to your mode, you have to export your model as a `.glb` file.
+After adding all animations to your model, you have to export your model as a `.glb` file.
 
 **Observation:** In case your animations are not "in place", you will need to download a blender extension named `In Placer` (link in references).
 
@@ -56,12 +56,13 @@ Now it's your time to let your artistic juices flow. You can import your sprites
 
 ## Rigging and animating your model
 
-- Mixamo.com - [link](www.mixamo.com)
+- Mixamo.com - [link](https://www.mixamo.com/)
 
 ## Exporting animations to Godot
 
 - Making a animation library in Blender - [YT-link](https://www.youtube.com/watch?v=cetPEHgmATA)
-- Making animations in place in Blender - [YT-link](https://www.youtube.com/watch?v=le7exScwwrQ)- [addon](https://fatihpehlevan.gumroad.com/l/InPlacer)
+- Making animations in place in Blender - [YT-link](https://www.youtube.com/watch?v=le7exScwwrQ)
+- [addon](https://fatihpehlevan.gumroad.com/l/InPlacer)
 
 ## Pixelating 3D models
 

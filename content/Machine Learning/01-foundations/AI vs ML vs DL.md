@@ -1,6 +1,7 @@
 ---
 tags:
-  - intro-to-ai
+  - ml-foundations
+author: Giani
 draft: false
 date: 2026-03-15
 ---
@@ -60,7 +61,7 @@ For instance, in the game Pong, instead of us needing to know what's the formula
 
 Now this is where things become spicy and where we delve into the **black box magic**.
 
-Machine Learning offers us algorithms that are fairly straight forward to interpret. You have a [[Decision Tree]], you know it's branches are if-else statements and you can follow the information flow and even adjust it's parameters manually.
+Machine Learning offers us algorithms that are fairly straight forward to interpret. You have a [[Decision Tree]], you know its branches are if-else statements and you can follow the information flow and even adjust its parameters manually.
 
 But these algorithms cannot capture complex relationships and non-linear relationships out of the box. In other words: you cannot do autonomous driving or build Google Translate simply through decision trees. I mean you could, but maybe not in a lifetime.
 

@@ -56,8 +56,11 @@ says which. Unknown means "we don't know", never a guess.
   (`Linux - Firefox Crashes on Launch.md`).
 - One canonical wikilink target per concept, Title Case; full paths only where two pages share a
   name. Check every wikilink you add resolves to a file (or page) in `content/`.
-- Frontmatter: `author`, one canonical `tags` entry, a deliberate `draft` flag, `date: YYYY-MM-DD`.
+- Frontmatter on **every** page: `author`, one canonical tag, `draft` (true/false), `date: YYYY-MM-DD`.
   `draft: true` hides the page from every build, including `npx quartz build --serve`.
+- The canonical tags (one per page): `ml-foundations`, `ml-atoms`, `classical-ml`, `deep-learning`,
+  `llms`, `computer-vision`, `computer-tricks`, `dragon-jump`, `dragon-jump-experiments`,
+  `ai-ideas`, `pixelize3d`, `projects`, `profile`. New pages use one of these; don't invent a new one.
 - **New pages always start as `draft: true`.** Only Giani flips it to `false`.
 - Posts grow through the pipeline: `thoughts/INBOX.md` → `meta/IDEAS.md` → `draft: true` →
   definition-of-done → he publishes.

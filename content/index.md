@@ -18,7 +18,7 @@ Behold our digital menagerie of gaming and AI creations! These projects aren't y
 
 ![image alt <](env-dj-demo.gif)
 
-Dragon Jump is a one-button precision platformer, in the likes of Super Meat Boy or Geometry Dash. The game has you play as a orange dragon that jumps it's way towards the exit. There are multiple obstacles to avoid and power-ups to help you conquer the levels.
+Dragon Jump is a one-button precision platformer, in the likes of Super Meat Boy or Geometry Dash. The game has you play as an orange dragon that jumps its way towards the exit. There are multiple obstacles to avoid and power-ups to help you conquer the levels.
 
 The game is also designed as a plAIground because you can connect to the game and control it by designing your own AI in Python.
 

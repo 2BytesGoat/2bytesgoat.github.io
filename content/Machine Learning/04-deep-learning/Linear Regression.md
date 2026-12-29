@@ -1,6 +1,7 @@
 ---
 tags:
   - deep-learning
+author: Giani
 draft: false
 date: 2026-05-01
 ---

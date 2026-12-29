@@ -22,7 +22,7 @@ There are three kinds:
 ```yaml
 ---
 tags:
-  - ai-ideas            # or dragon-jump-experiments, or linux
+  - ai-ideas            # or dragon-jump-experiments, or computer-tricks
 author: Giani & AI
 status: not tried
 date: 2025-12-30      # the day it was written

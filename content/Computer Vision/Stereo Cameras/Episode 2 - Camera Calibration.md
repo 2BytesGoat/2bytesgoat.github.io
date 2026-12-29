@@ -1,8 +1,8 @@
 ---
 tags:
-  - cameras
-  - opencv
-  - python
+  - computer-vision
+author: Giani
+draft: false
 date: 2021-09-24
 ---
 
