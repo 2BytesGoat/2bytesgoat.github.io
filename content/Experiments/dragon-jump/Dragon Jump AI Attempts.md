@@ -12,6 +12,16 @@ draft: true
 
 **In short:** every way we have tried to train the Dragon Jump AI so far, with a verdict on each. Read this before trying an idea again: the dead ends are here so we don't pay for them twice.
 
+## The three steps
+
+The work follows the same path for every level:
+
+1. **Explore** (NEAT) - find clean routes and the start cells they pass through.
+2. **Train** (PPO, DQN, DDQN) - teach a policy to finish the level from those starts.
+3. **Fine-tune** (distillation, DAgger, DDQN) - copy the experts into one student, repair a bad level, keep the old ones.
+
+The sections below follow the steps, split by algorithm.
+
 ## Verdicts
 
 - **Keep** - it worked; the AI uses it now.
@@ -23,7 +33,7 @@ draft: true
 ## At a glance
 
 - **Keep:** NEAT route search, DDQN with a fixed update ratio, expert replay, one expert per level copied into one student, DAgger repair, the clean-start and held-jump contracts, `lean_stick` 191 with one-hot 957, 8x8 topology, worker pool cap, threaded physics, packed payloads.
-- **Skip:** PPO for 1-1, time-trial reward tweaks, plain lean DQN, multi-level retention, lean 188, 794 inputs, grid encoders, `action_repeat=2`, warm-start DDQN from a student, Rapier, Box2D v3, info v2, no-cosmetics.
+- **Skip:** PPO for 1-1, time-trial reward tweaks, plain lean DQN, single-model retention, lean 188, 794 inputs, grid encoders, `action_repeat=2`, warm-start DDQN from a student, Rapier, Box2D v3, info v2, no-cosmetics.
 - **Mixed:** NEAT transfer after the first levels, high-mutation cleanup, feasible-start experts, single-route experts.
 - **Open:** temporal inputs, a wider view, dropping the specialists, test rooms first.
 
@@ -37,31 +47,68 @@ draft: true
 - **Distillation**: train one network to copy the actions of several teachers.
 - **DAgger**: let the student play, ask the teacher what it would have done, retrain on those spots.
 
-## Training methods
+## 1. Exploration
+
+**Algorithm: NEAT** (evolution of small networks).
 
 | Attempt | What happened | Verdict |
 |---|---|---|
-| NEAT route search | A few hundred networks played 1-1; the best were copied with small mutations. 452 clean routes by generation 25, best 1.6667 s (0000); the earlier 8x24 archive reached 2.15 s. It gave every level its start points. | **Keep** |
-| NEAT transfer from the previous level | 1-2 got its first 25 clean routes from the 1-1 population. 1-3 and 1-4 stalled at zero clean routes after 20 generations. 1-6 and 1-8 transferred almost immediately. | **Mixed** |
+| Route search | A few hundred networks played 1-1; the best were copied with small mutations. 452 clean routes by generation 25, best 1.6667 s (0000); the earlier 8x24 archive reached 2.15 s. It gave every level its start points. | **Keep** |
+| Transfer from the previous level | 1-2 got its first 25 clean routes from the 1-1 population. 1-3 and 1-4 stalled at zero clean routes after 20 generations (1-4 broke only after the held-jump contract, below). 1-6 and 1-8 transferred almost immediately. | **Mixed** |
 | High-mutation cleanup after a stall | Found the first 1-3 finishers, 1-4 routes and 1-6/1-10 routes; on 1-7 it found routes but zero strict-clean ones. | **Mixed** |
+| Speed search with a time penalty | 1-5 stopped at generation 95, best clean 4.40 s against a 3.11 s target (0081). 1-6 moved from 4.55 to 4.50 s in 30 generations, short of the 4.28 s gate (0093). | **Skip** for now |
 | Rebalance every 2 generations | One-shot rebalancing left 0 fast finishers in the live population. Rebalancing every 2 generations kept the speed tail and roughly doubled the clean archive (230 s for 8 generations, 0024). | **Keep** |
+
+## 2. Training
+
+The design that shipped: one DDQN expert per level from that level's NEAT starts, then copied into one student.
+
+### PPO
+
+| Attempt | What happened | Verdict |
+|---|---|---|
 | PPO clean-start (lean 188) | Learned 1-1 from NEAT starts: 225k steps gave 2.3167 s (0001), then the 1M run collapsed around 296k. The 400k and 500k checkpoints gave 2.15 s with 12/12 train and 8/8 holdout (0002, 0004) and held at 600k (0007). | **Skip** for 1-1: slower than DDQN and fragile |
-| Time-trial reward tweaks (PPO) | Three reward variants tried to prefer a 1.6-1.75 s route over the stable 2.15 s one. No speed gain in any (0008-0010). | **Skip** |
+| Time-trial reward tweaks | Three reward variants tried to prefer a 1.6-1.75 s route over the stable 2.15 s one. No speed gain in any (0008-0010). | **Skip** |
+
+### DQN and DDQN
+
+**Algorithm: DQN, then DDQN** (learn the value of jump or not from replay).
+
+| Attempt | What happened | Verdict |
+|---|---|---|
 | DQN clean-start, lean 8x8 | 1M steps: canonical timeout, 8/12 train, 7/8 holdout (0003). | **Skip** |
 | DDQN with a fixed update-to-data ratio and multi-step returns | Learned 1-1 at 1.8667 s; a 200k replay-buffer fine-tune brought it to 1.6167 s with 12/12 train and 8/8 holdout (0012, 0013). | **Keep** |
 | Multi-level DDQN (1-1 to 1-2 to 1-3) | Zero-shot 1-2 was 9.1167 s. Fine-tuning learned 1-2 and 1-3, but old levels regressed and canonical times jittered. Protected replay held the old levels better (0031). | **Mixed**; replaced by one expert per level |
-| One expert per level, copied into one student | NEAT finds the starts, a DDQN expert is trained per level, and one shared student is distilled from them. The bundled AI came from this. | **Keep** until the next retrain |
 | Expert replay for a new level | One-step replay from the NEAT routes plus a margin learned 1-4 in one DDQN run (4.4667 s at 1.555M, 0073) and 1-5 (3.1667 s at 1.655M, 0085). The plain 1-4 probe got 0/1 canonical and 1/11 train (0068). | **Keep** |
-| Feasible-start experts | 1-6 learned all 32 NEAT starts (4.60 s canonical, 32/32, 0099). 1-8 took six experiments (0106 to 0118) to reach 40/40 clean states at 4.4667 s. 1-10 reached 22/25 states; its 3.3336 s speed gate is still open. | **Mixed** |
+| Feasible-start experts | 1-6 learned all 32 NEAT starts (4.60 s canonical, 32/32, 0099). 1-8 and 1-10 needed repair runs afterwards (see 3. Fine-tuning). | **Mixed** |
 | Single-route expert (1-9) | 2.9500 s at 2.060360M, trained on one route with canonical-only starts (0122). Retention is partial: 3/9 levels finish, 2/9 pass their gate. | **Mixed**; accepted for 1-9 |
+
+## 3. Fine-tuning
+
+### Distillation and DAgger
+
+**Algorithm: supervised distillation and DAgger** (copy the experts into one student).
+
+| Attempt | What happened | Verdict |
+|---|---|---|
 | Distillation into one shared student | 216 routes, 29,081 decisions; one-hot 957 inputs, 512x512. Finishes 16/16 levels, 12/16 at the strict teacher time, 82.4833 s sum (0130). | **Keep** |
 | DAgger repair of a student | One round on 1-3 (698 transitions, 15 epochs) fixed 5.2333 to 3.2667 s: 13/16 strict, 80.2833 s sum (0134). Remaining misses: 1-8, 1-12, 1-14. | **Keep** for one bad level |
-| Warm-start DDQN from the student (1-14) | Every checkpoint timed out or died: the student's outputs are not calibrated Q-values (0133). | **Skip** |
-| Joint CNN on the 7x7 grid | Stopped at 200k after four 0/100 deterministic evals on 1-11. | **Skip** |
-| Frozen autoencoder / semantic MAE inputs | A 64-d encoder plus a 64x64 head cleared 100/100 at step 0 (3.8667 s autoencoder, 3.75 s semantic MAE); a 50k PPO fine-tune tied 3.8667 and the 100k eval regressed to 0/100. Teacher-only, never loaded by the game. | **Skip** for now |
-| 7x7 grid encoder diagnostic | Holdout 96.79% vs 96.89% flat, with 1-9/1-10/1-11 failures. | **Skip** |
+| Student repair follow-ups | Stronger 1-8 weighting and a frozen-trunk head-only fine-tune did not recover 1-8. A combined 1-3/1-12/1-14 anchored fine-tune fixed 1-3 but timed out on 1-14 and broke 1-16. A one-frame 1-12 nudge did not move 1-12. | **Skip** |
 
-## What the AI sees
+### DDQN fine-tunes
+
+**Algorithm: DDQN** (more training from an existing checkpoint).
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| Warm-start DDQN from the student (1-14) | Every checkpoint timed out or died: the student's outputs are not calibrated Q-values (0133). | **Skip** |
+| Retention runs (1-1, 1-5) | A short 1-1-heavy run kept 1-1 (0067). The single-model 1-5 retention run restored 1-2 and 1-3, but 1-4 stayed failed and 1-5 slipped to 3.50 s (0088), so 1-5 stayed a two-model chain. | **Mixed**; single-model retention **Skip** |
+| 1-6-only retrain | Did not make the 4.07 s route deterministic; the final save ran 6.3833 s (0095). | **Skip** |
+| Targeted repairs (1-8, 1-10) | 1-8 took five repair runs after the base expert: canonical repair, canonical route, two start repairs and a 500-step nudge, ending at 40/40 clean states and 4.4667 s (0109-0118). On 1-10 a start repair reached 4.70 s but covered only 20/25 states, so the slower 5.3667 s coverage expert stayed selected (0129). | **Mixed** |
+
+## Setup for all steps
+
+### Inputs and encoders
 
 | Attempt | What happened | Verdict |
 |---|---|---|
@@ -71,10 +118,13 @@ draft: true
 | Lean 188 | Raw state without the hold signals. 1-4 failed in two runs, e.g. 0/1 canonical, 1/11 train, 0/2 holdout (0048). | **Superseded** |
 | `lean_stick` 191 | 188 plus ceiling, jump-held and stick-active flags. Unlocked 1-4 and the whole expert chain. | **Keep** |
 | One-hot 957 over `lean_stick` 191 | The shipped student's input after fitted one-hot preprocessing. | **Keep** |
+| Joint CNN on the 7x7 grid | Stopped at 200k after four 0/100 deterministic evals on 1-11. | **Skip** |
+| Frozen autoencoder / semantic MAE inputs | A 64-d encoder plus a 64x64 head cleared 100/100 at step 0 (3.8667 s autoencoder, 3.75 s semantic MAE); a 50k PPO fine-tune tied 3.8667 and the 100k eval regressed to 0/100. Teacher-only, never loaded by the game. | **Skip** for now |
+| 7x7 grid encoder diagnostic | Holdout 96.79% vs 96.89% flat, with 1-9/1-10/1-11 failures. | **Skip** |
 | Temporal inputs (hold age, fall age, last action) | Not tried. The audit found the student holds jump too long and powerups are under-taught (1-2 deliberate cast examples per late level). | **Open** |
 | A wider view | Not tried. The grid shows 3 tiles each way; a full jump covers about 8. | **Open** |
 
-## Contract and timing
+### Contract and timing
 
 | Attempt | What happened | Verdict |
 |---|---|---|
@@ -84,7 +134,7 @@ draft: true
 | `action_repeat=2` (2-frame control) | The 1-5 2-frame route collection stopped, and changing action repeat breaks the old-level anchor (0082, 0083). Stay at 4. | **Skip** |
 | Movement physics change (2026-12-19) | The unified fall curve dropped the bundled model from 16/16 to 6/16 levels. Every route and expert is tied to the physics it trained on. | A constraint: expect a full retrain after a movement change |
 
-## Speed of training
+### Speed of training
 
 | Attempt | What happened | Verdict |
 |---|---|---|
