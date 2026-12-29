@@ -120,7 +120,7 @@ Times are from the normal start, and the gold medals are the ones from October. 
 
 Levels 1-1 to 1-4 are one specialist, the rest have one each.
 
-The _first AI_ is the older one, [[Dragon Jump AI Fine-Tuning#🔁 The first copy, from PPO players|copied from PPO players]]. From the normal start it's faster on seven of these ten levels. We only ever tested it from there, so we don't know how it does from other spots.
+The _first AI_ is the older one, [[Dragon Jump AI Fine-Tuning#🔁 The first copy, from PPO players|copied from PPO players]]. From the normal start it's faster on seven of these ten levels. On these levels we only ever tested it from there, so we don't know how it does from other spots. We did compare the two AIs [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|in rooms they had never seen]].
 
 ---
 

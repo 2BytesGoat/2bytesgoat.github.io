@@ -13,7 +13,9 @@ draft: false
 
 ## 🔁 58 numbers: the tiles and a few facts
 
-**Worked, then replaced.** The first list had the tile in each of the 49 squares around the dragon (3 in every direction), plus nine numbers about the dragon: which way the exit is and how far, which way it's moving, whether it touches the floor or a wall, how far into its jump it is, and whether it holds a power-up. The first AI that finished all 16 levels had only this. What it couldn't tell was how fast it was going, which power-up it was holding, or that it was touching a ceiling.
+**Worked, then replaced.** The first list had the tile in each of the 49 squares around the dragon (3 in every direction), plus nine numbers about the dragon: which way the exit is and how far, which way it's moving, whether it touches the floor or a wall, how far into its jump it is, and whether it holds a power-up. The first AI that finished all 16 levels had only this. What it couldn't tell was how fast it was going, which power-up it was holding, that it was touching a ceiling, or which way the path to the exit goes.
+
+We replaced it because that AI got stuck when something new was in its way. A longer list [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|only half fixed that]].
 
 _Details: the `legacy` list, used by [the first AI that finished every level](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/reference/deployed-model-58.md)._
 

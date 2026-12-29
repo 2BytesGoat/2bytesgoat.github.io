@@ -17,17 +17,36 @@ draft: false
 
 **Worked, then replaced.** In October we had one AI for each of the 16 levels, trained with [[Dragon Jump AI Training#PPO|PPO]]. We recorded 263,519 moments of them playing and trained one small AI to do the same. With extra help on the levels it got wrong, it finished all 16, in 78.6 seconds added up.
 
-The second copy took its place at the end of October. That one is a lot faster on levels 1-1 and 1-7, but slower on ten of the others, so it needs 80.3 seconds in total.
+But when something new was in its way, it got stuck. It also couldn't see the path: it knew in which direction the exit was and how far, but not which way to go next. So the next copy got a longer list of things to look at.
 
 _Details: distillation, [the first AI that finished every level](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/reference/deployed-model-58.md)._
 
 ### ✅ The second copy, from the specialists
 
-**Worked, this is the AI in the game.** 216 runs, 29,081 moments. On runs it had never seen, it pressed the right button 97.7% of the time. It finished all 16 levels, 12 of them as fast as the player it learned from.
+**Worked, this is the AI in the game.** 216 runs, 29,081 moments. On runs it had never seen, it pressed the right button 97.7% of the time. It finished all 16 levels, 12 of them as fast as the player it learned from. Compared to the first copy it's a lot faster on levels 1-1 and 1-7, but slower on ten of the others, so all 16 take it 80.3 seconds.
 
 It took a few tries to get there. The first try finished only 8 levels. Making every level count the same, no matter how many recordings it had, took a later one from 10 levels to 13. Better recordings, counting level 1-11 double and some [[Dragon Jump AI Randomness#🟡 Same training, different luck|luck]] did the rest.
 
 _Details: distillation, experiment [0130](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student)._
+
+### 🟡 Swapping the first copy for the second
+
+**Half worked.** At the end of October the second copy went into the game, because the first one got stuck on new things. The second one sees more, it [[Dragon Jump AI Inputs#🔁 188 numbers: only what changes a decision|knows which way the path goes]], and it did fix what we had noticed. Put a block just after the start of level 1-1 or 1-2, and the first copy gets stuck four times out of ten. The second one never does.
+
+We only compared them properly in December, in 200 small rooms neither had ever seen. This is how many they cleared on the first try:
+
+|                                     | First copy | Second copy |
+| ----------------------------------- | ---------: | ----------: |
+| 100 rooms with one thing in the way |         89 |          66 |
+| 100 rooms with two or three         |         49 |          57 |
+
+So the second copy does a little better when there's more going on, but it trips over simple things. With a single block in the room, the first copy got past it in all 20 spots we tried. The second one managed nine.
+
+The second copy can also recover from a mistake. When the first copy dies, nothing on its list is different the next time, so it does exactly the same thing and dies again. It never cleared a room after dying. The second copy has a clock on its list, so every try looks a little different to it, and it cleared 42 rooms after dying at least once.
+
+What we take from this: more to look at didn't teach it to play rooms it doesn't know. Both copies only ever practised on the same 16 levels, and that's what [[Dragon Jump AI Randomness#💡 Random rooms|the next round]] changes. They also learned from different teachers, so we can't say how much of the difference comes from the longer list.
+
+_Details: tested on December 29, 2026, on the movement both were trained on. The things in the way are a block, a two-block wall, one spike, two spikes or a spiked pit. On today's movement it's 89 against 70, and 51 against 67. With one block added after the start of 15 levels they both know (101 versions), it's 70 against 80._
 
 ### ❌ Mixing two copies
 

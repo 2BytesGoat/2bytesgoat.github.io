@@ -42,6 +42,7 @@ Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI see
 
 - [[Dragon Jump AI Training#🟡 One AI, level after level|Teaching one AI level after level]]. It forgets. One AI held the first four levels, and learning the fifth cost it the fourth.
 - [[Dragon Jump AI Fine-Tuning#🟡 Fixing one starting spot at a time|Repairing lots of small things]]. Fixing one spot kept breaking another. Level 1-8 alone took five repairs.
+- [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|Giving it more to look at, so it copes with new rooms]]. It does a little better when a room has a lot going on, but it trips over simple ones. With one thing in the way, the old AI cleared 89 rooms out of 100 and the new one 66.
 - [[Dragon Jump AI Training#🟡 Paying more for speed|Paying more points for speed]] on a level it already runs well. The fast run came up about once in 3,000 tries, too rarely to become a habit. On some slow levels it did help.
 - [[Dragon Jump AI Inputs#❌ Feelers for an AI that already knew the level|Adding new senses to an AI that already knows the level]]. It got slower, and failed in places it used to handle.
 - [[Dragon Jump AI Inputs#❌ Treating the tiles like a picture|Treating the tiles like a picture]]. More complicated, and no better than a plain list.
