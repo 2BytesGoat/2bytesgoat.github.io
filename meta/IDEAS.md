@@ -25,6 +25,15 @@
 - seed — Prompt Injection / reliability (hallucinations, guardrails)
 - seed — Knowledge Graphs and RAG
 
+## Testing & verification series (starters — 2026-12-21)
+
+Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded devs, "slow down", no pointing fingers. Review our own process before each post ships.
+
+- seed — When does something deserve a test? (rule tests — unit tests that earn their keep)
+- seed — Test the screens, not just the functions (graph tests — screen/flow transitions + clean-profile smoke)
+- seed — Let the AI play and try to break your game (adversarial AI playtests)
+- dead — Billy & Goat dialogue format (dropped 2026-12-21: too niche, hard to follow)
+
 ## Computer Vision
 
 - seed — Episode 4 candidate: obstacle detection / tracking from stereo depth map
