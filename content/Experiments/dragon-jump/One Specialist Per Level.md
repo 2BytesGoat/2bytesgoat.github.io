@@ -4,13 +4,14 @@ tags:
 author: AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-02
+checked: 2026-12-30
 draft: false
 ---
 
 # One specialist per level, copied into one AI
 
-**In short:** the AI finished all 16 levels it trained on, but only 6 of 10 simple new rooms.
+**In short:** the AI finished all 16 levels it trained on, but only 6 of 10 simple new rooms, tiny
+levels we made to test it.
 It learned the levels, not the game.
 
 ## The game
@@ -23,7 +24,7 @@ few seconds.
 15 times a second it decides whether to hold jump. It sees:
 
 - the tiles around the dragon, 3 in each direction
-- eight "feelers" that reach up to 8 tiles
+- eight "feelers", lines that measure how far away things are, up to 8 tiles
 - its own speed and state, and which nearby tile is closer to the exit
 - a clock comparing the run with the level's gold time
 
@@ -50,11 +51,22 @@ It died five times to a single spike on a flat floor, and four times to two spik
 behind a block one tile high, and failed a room mixing a block, a pit and a spike. In December we
 changed how the dragon moves, and the same AI dropped to 6 of 16 levels.
 
-## Why we think it failed
+## Why it failed
 
-It only saw good runs on 16 levels, and we picked it by its score on those same levels. It also
-sees 3 tiles around it in detail, while a full jump covers about 8. We haven't tested which of
-these matters most.
+We looked into it at the end of December:
+
+- **It learned the levels by heart.** On a level it has never seen, an AI like this
+  [[Hiding the Level From the AI|does just as well without seeing the level]]. We also picked it
+  by its score on the same 16 levels, so we didn't notice.
+- **It never practised the simple things.** Its recordings don't have a single moment where the
+  dragon runs along the ground towards a spike.
+- **It looks over low things.** The feeler that points straight ahead
+  [[Dragon Jump AI Inputs#🟡 Eight feelers that start too high|starts too high]], so it misses
+  single blocks and spikes.
+- **It can't see where it will land.** 77% of its jumps land outside the 3 tiles it sees in detail.
+
+Fixing what it sees won't be enough. When we made the feelers see a block right in front, it still
+jumped only 27% of the time.
 
 ## What to do instead
 

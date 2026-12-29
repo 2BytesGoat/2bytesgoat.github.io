@@ -47,6 +47,14 @@ _Details: the persistent evaluator, October 2026._
 
 _Details: experiment [0031](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0031_ddqn_protected_1_1_1_2_1_3)._
 
+### ✅ Trying inputs out on recordings
+
+**Worked, we use it.** To find out if the AI needs something on [[Dragon Jump AI Inputs|its list]], you'd normally train a new AI in the game. But we have recordings that say what the AI saw at every moment and which button was pressed. So we take something off the list, train a small AI on the recordings, and check if it still presses the right button. We tried ten lists this way in ten minutes, without opening the game.
+
+It only tells you what you can remove. The recordings don't have the new things we'd like to add, so they can't say if those would help. And it counts button presses, not finished levels, so the best list still has to prove itself in the game.
+
+_Details: 29,081 recorded moments from experiment [0130](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student), small networks (128 x 128), December 30, 2026. What came out of it: [[Hiding the Level From the AI|we hid the level from our AI]]._
+
 ### 🔁 Smaller packages
 
 **Worked, for a list we don't use anymore.** We packed the [[Dragon Jump AI Inputs#🔁 754 numbers fifteen questions about every square|754-number list]] more tightly before sending it to the AI. That made the game's part 7 to 14% faster.

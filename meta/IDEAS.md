@@ -6,7 +6,7 @@
 
 ## Picked from the diary for short entries (2026-12-29)
 
-Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The 14 entries were written on 2026-12-29. They are set to `draft: false` only so Giani can read them in the local preview. He hasn't approved them yet, so ask him before pushing `v5`. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The 14 entries were written on 2026-12-29. They, and [[Hiding the Level From the AI]] from 2026-12-30, are set to `draft: false` only so Giani can read them in the local preview. He hasn't approved them yet, so ask him before pushing `v5`. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
 
 ### AI ideas (`content/Experiments/ai/`)
 
@@ -31,6 +31,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 ## Dragon Jump AI attempts (2026-12-29)
 
 - seeded → `content/Experiments/dragon-jump/attempts/` — everything tried for the Dragon Jump AI: a main page (what we did, what worked, what didn't, what's left) and seven sub-pages in plain words. Built from PLaiGROUND experiments 0000-0134 and the game's training notes. Read it before re-running a dead end; how to add to it is in [ENTRIES.md](ENTRIES.md) § Attempts pages.
+- seeded → [[Hiding the Level From the AI]] — the AI does as well on a new level without seeing it, so it learned the levels by heart (AI's test, 2026-12-30). What it means for the inputs is on the attempts pages.
 
 ## Course posts (Machine Learning)
 

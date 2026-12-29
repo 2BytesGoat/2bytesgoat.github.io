@@ -56,3 +56,6 @@ If you only remember one thing: **training is for learning, validation is for ch
 
 > [!example] What happens when you skip the split
 > We trained one AI per Dragon Jump level and picked the winner by its score on those same 16 levels. It finished all 16 there and only 6 of 10 tiny rooms it had never seen. See [[One Specialist Per Level]].
+
+> [!example] How big should the test be?
+> Bigger than you think. We compared two Dragon Jump AIs in ten rooms (tiny levels made only for testing), and one won 9 to 6. In 200 rooms it was 138 to 123, and it depended on the room: one AI was better with a single obstacle, the other did a bit better with two or three. In a test of ten, a few lucky rooms pick the winner. See [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|the full comparison]].

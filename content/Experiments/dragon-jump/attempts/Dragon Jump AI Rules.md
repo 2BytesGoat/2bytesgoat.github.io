@@ -47,6 +47,26 @@ _Details: `action_repeat=2`, experiments [0081](https://github.com/2BytesGoat/PL
 
 _Details: experiment [0091](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0091_ddqn_expert_replay_1_6_lean_stick), and [the check that found it](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-29-run-reliability.md)._
 
+## ✅ Testing in 200 rooms instead of ten
+
+**Worked, we use it.** A room is a tiny level we made only for testing. It fits on one screen, the dragon always starts on the left, the exit is on the right, and one to three things stand in the way:
+
+```
+#..............#.....#.........#
+#..D..#........#.....#......E..#
+################################
+```
+
+(D is the dragon and E is the exit. This one has a block and two taller walls.)
+
+With ten rooms, our first AI looked better than the one that replaced it, 9 to 6. With 200 it wasn't that simple: [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|better with one thing in the way, not with two or three]]. When there are only ten rooms, two or three lucky ones decide who wins.
+
+The 200 rooms never change, and no AI ever practises on them. Playing them all takes about three minutes.
+
+The number to beat is 158. That's how many rooms a simple script with fixed rules gets through on the first try. Our first AI clears 140, and the one in the game 137.
+
+_Details: 100 rooms with one obstacle and 100 with two or three. Counted on December 30, 2026, on the way the dragon moves today._
+
 ## ✅ Counting properly
 
 **Worked, we use it.** Three mistakes that made our results look better or worse than they were:

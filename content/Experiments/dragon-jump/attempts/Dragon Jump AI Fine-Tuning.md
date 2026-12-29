@@ -33,7 +33,7 @@ _Details: distillation, experiment [0130](https://github.com/2BytesGoat/PLaiGROU
 
 **Half worked.** At the end of October the second copy went into the game, because the first one got stuck on new things. The second one sees more, it [[Dragon Jump AI Inputs#🔁 188 numbers: only what changes a decision|knows which way the path goes]], and it did fix what we had noticed. Put a block just after the start of level 1-1 or 1-2, and the first copy gets stuck four times out of ten. The second one never does.
 
-We only compared them properly in December, in 200 small rooms neither had ever seen. This is how many they cleared on the first try:
+We only compared them properly in December, in 200 [[Dragon Jump AI Rules#✅ Testing in 200 rooms instead of ten|small rooms]]: tiny levels we made for the test, which neither had ever seen. This is how many they cleared on the first try:
 
 |                                     | First copy | Second copy |
 | ----------------------------------- | ---------: | ----------: |

@@ -61,11 +61,13 @@ _Details: random seeds, experiment [0130](https://github.com/2BytesGoat/PLaiGROU
 
 ## 💡 Flipping the levels
 
-**Not tried yet.** Mirror the 16 levels left to right and you have 32. There's also a quick check to do first: let today's AI play the mirrored levels. If it fails most of them, it learned the levels by heart. That check needs the game from before the December change, because that's the movement this AI knows.
+**Not tried yet.** Mirror the 16 levels left to right and you have 32. There may be an easier way to get the same thing: [[Dragon Jump AI Inputs#💡 Always running the same way|flip what the AI sees]] whenever the dragon runs left.
 
 ## 💡 Random rooms
 
 **Not tried yet, and it's the plan for the next round.** A program builds small rooms that can always be finished, a new one every time, so there's nothing to learn by heart. We also keep a set of test rooms the AI never practises on, and pick the AI that finishes the most of those.
+
+There are two good reasons to think it will help. On a level it has never seen, an AI trained on our 16 levels [[Hiding the Level From the AI|does just as well without seeing the level]]. And its recordings don't have a single moment where the dragon runs along the ground towards a spike, so it never learned what to do there.
 
 There was a first try at a level generator in August. It made big levels for people to look at and it didn't work too well. A practice room is easier: it's small, and it only has to be possible to finish.
 

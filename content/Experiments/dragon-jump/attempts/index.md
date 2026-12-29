@@ -15,7 +15,7 @@ draft: false
 
 In [[How to DragonJump|Dragon Jump]] the dragon runs by itself and you only choose when to jump. A level takes a few seconds. We want an AI that does the jumping, on any level, including ones it has never seen.
 
-**Where we are:** the AI in the game finished all 16 levels it practised on, but only six out of ten small rooms it had never seen. Then in December we changed how the dragon moves, and now the same AI finishes just 6 of the 16 levels. So there's another round of training coming, and we'd like it to go faster than the last one.
+**Where we are:** the AI in the game finished all 16 levels it practised on, but only six out of ten small rooms, tiny test levels it had never seen. It [[Hiding the Level From the AI|learned those levels by heart]]. Then in December we changed how the dragon moves, and now the same AI finishes just 6 of the 16 levels. So there's another round of training coming, and we'd like it to go faster than the last one.
 
 ## What we did
 
@@ -36,7 +36,9 @@ Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI see
 - [[Dragon Jump AI Rules#✅ Letting it hold the button|Letting it hold the jump button]]. It couldn't, and that made level 1-4 a lot harder than it is.
 - [[Dragon Jump AI Fine-Tuning#✅ Asking the specialist on the spot|Asking the specialist for help]]. When the single AI got lost on level 1-3, that took it from 5.23 seconds back to 3.27.
 - [[Dragon Jump AI Rules#✅ Testing every saved version|Testing every saved version]], because the last one is rarely the best.
+- [[Dragon Jump AI Rules#✅ Testing in 200 rooms instead of ten|Testing in 200 rooms instead of ten]]. With ten, a few lucky rooms decide which AI looks better.
 - [[Dragon Jump AI Speed#✅ Many dragons in one game|Running 64 dragons at once]], eight in each of eight games.
+- [[Dragon Jump AI Speed#✅ Trying inputs out on recordings|Trying inputs out on recordings]]. Ten versions in ten minutes, without opening the game.
 
 ## What didn't work
 
@@ -45,6 +47,7 @@ Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI see
 - [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|Giving it more to look at, so it copes with new rooms]]. It does a little better when a room has a lot going on, but it trips over simple ones. With one thing in the way, the old AI cleared 89 rooms out of 100 and the new one 66.
 - [[Dragon Jump AI Training#🟡 Paying more for speed|Paying more points for speed]] on a level it already runs well. The fast run came up about once in 3,000 tries, too rarely to become a habit. On some slow levels it did help.
 - [[Dragon Jump AI Inputs#❌ Feelers for an AI that already knew the level|Adding new senses to an AI that already knows the level]]. It got slower, and failed in places it used to handle.
+- [[Dragon Jump AI Inputs#🟡 Eight feelers that start too high|Feelers that start too high]]. The AI measures how far away things are, but it looks right over single blocks and spikes.
 - [[Dragon Jump AI Inputs#❌ Treating the tiles like a picture|Treating the tiles like a picture]]. More complicated, and no better than a plain list.
 - [[Dragon Jump AI Rules#❌ Deciding twice as often|Deciding twice as often]], half-way through. Everything the AI knew was tied to the old rhythm.
 - [[Dragon Jump AI Fine-Tuning#❌ Letting the copy practise on its own|Letting the finished AI practise on its own]]. It forgot how to finish the level.
@@ -54,7 +57,8 @@ Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI see
 
 - [[Dragon Jump AI Randomness#💡 Random rooms|Training one AI on random rooms]], instead of a specialist per level. That's the plan for the next round, together with test rooms it never practises on.
 - [[Dragon Jump AI Randomness#💡 Flipping the levels|Flipping the levels]] left to right, which gives us twice as many for free.
-- [[Dragon Jump AI Inputs#💡 Seeing further|Letting it see further]]. It sees 3 tiles around it, and a jump covers about 8.
+- [[Dragon Jump AI Inputs#💡 Seeing further|Letting it see further]]. It sees 3 tiles around it, and 77% of its jumps land outside that.
+- [[Dragon Jump AI Inputs#💡 A shorter list|Cleaning up what it sees]]. A list with a third of the numbers did just as well on recordings.
 - [[Dragon Jump AI Inputs#💡 A bit of memory|Giving it a bit of memory]], so it knows how long it has been holding jump.
 - [[Dragon Jump AI Rules#💡 Points for running in circles|Fixing the points]], so running in circles doesn't pay. Today a messy 17-second run can score more than a clean one of 5 seconds.
 - [[Dragon Jump AI Speed#💡 Speeding up the learning part|Speeding up the learning part]]. About two thirds of a training run is the AI adjusting itself, not the game.

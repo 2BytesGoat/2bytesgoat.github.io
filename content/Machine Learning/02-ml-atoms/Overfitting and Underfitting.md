@@ -47,4 +47,6 @@ You’ll usually see **meh scores everywhere** - training and test both look “
 If you only stare at training metrics, you’re grading the model on the answers it already saw. Peek at **held-out data** ([[Train vs Test vs Validation|validation / test]]) too - that’s where underfitting vs overfitting actually shows up.
 
 > [!example] It bit us in Dragon Jump
-> Our AI finished 16 of 16 levels it trained on and only 6 of 10 tiny new rooms. It didn't learn the game, it learned the levels. The full story and the numbers are in [[One Specialist Per Level]].
+> Our AI finished 16 of 16 levels it trained on and only 6 of 10 tiny test levels it had never seen. It didn't learn the game, it learned the levels. The full story and the numbers are in [[One Specialist Per Level]].
+>
+> Then we [[Hiding the Level From the AI|hid the level from it]]. On a new level it did just as well without seeing it. You can run the same check on your own AI.

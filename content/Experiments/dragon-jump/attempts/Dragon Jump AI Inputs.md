@@ -27,7 +27,7 @@ _Details: the `multi_hot` list, October 2026._
 
 ## ❌ Feelers for an AI that already knew the level
 
-**Didn't work.** We added 20 feelers around the dragon's head that measure how far away the nearest thing is, up to 8 tiles. It's like waking up with an extra hand: you already know how to do everything without it, so you probably won't use it. The AI got slower, and on level 1-3 it failed from 13 starting spots it used to handle.
+**Didn't work.** We added 20 feelers around the dragon's head. A feeler is a straight line (a raycast) that measures how far away the nearest thing is, up to 8 tiles. It's like waking up with an extra hand: you already know how to do everything without it, so you probably won't use it. The AI got slower, and on level 1-3 it failed from 13 starting spots it used to handle.
 
 When we hid parts of the tiles to force it to use the feelers, it did use them, and took a slower route: 2.40 seconds instead of 1.63.
 
@@ -36,8 +36,6 @@ _Details: the `multi_hot_sensor` list, 794 numbers, October 2026._
 ## 🟡 Feelers from the first day
 
 **Half worked.** An AI that learned with the feelers from the beginning does depend on them. Switch them off and it finishes from 22 of 60 starting spots instead of all 60. But it was still slower than the one without (2.13 seconds on level 1-1 against 1.63), and on level 1-3 it never finished from the normal start.
-
-Today's list has eight feelers instead of 20, and they also say what they're touching.
 
 _Details: the same `multi_hot_sensor` list, trained from zero._
 
@@ -54,6 +52,16 @@ _Details: the `lean` list, experiments [0031](https://github.com/2BytesGoat/PLai
 **Worked, we use it.** Three more numbers: are you touching the ceiling, are you holding jump, are you stuck to something. They weren't enough on their own, the AI still finished from only 2 of 11 spots. Together with [[Dragon Jump AI Training#✅ Showing it good runs while it practises|good runs to learn from]], it finished from all of them. This is the list the AI in the game uses.
 
 _Details: `lean_stick`, experiments [0053](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0053_ddqn_protected_1_4_lean_stick), [0068](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0068_ddqn_fresh_1_4_lean_stick) and [0073](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0073_ddqn_expert_replay_1_4_lean_stick). Every list is written out [here](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/reference/observation-contracts.md)._
+
+## 🟡 Eight feelers that start too high
+
+**Half worked.** Today's list has eight feelers instead of 20, and they also say what they're touching. But when the dragon is on the ground, they start exactly as high as the top of a one-tile block. So the one that looks straight ahead passes right over it. In the recordings there are 74 moments where the dragon runs towards a single block, and it didn't see the block in any of them. It did see walls that are two tiles tall, 87% of the time.
+
+That fits what we see in new rooms. The AI gets past every two-tile wall, and trips over single blocks and spikes. The old 20 feelers started just as high, but they fanned out, so a few of them pointed down at the block.
+
+We'll move them in the next round of training. The AI in the game learned with them at this height, so moving them now would only show it things it doesn't know. And it wouldn't be enough: when we made the feelers see a block right in front, the AI still jumped only 27% of the time.
+
+_Details: the rays start 16 pixels above the ground, and a tile is 16 pixels. Counted in the recordings of experiment [0130](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student), December 30, 2026._
 
 ## 🟡 Turning names into switches
 
@@ -75,19 +83,43 @@ _Details: a frozen autoencoder, and a masked one, October 2026._
 
 ## 💡 A bit of memory
 
-**Not tried yet.** The AI only sees this moment. It doesn't know how long it has been holding jump, how long it has been falling, or what it pressed just before. When we watched it play, it held jump for too long and almost never used a power-up on purpose. Most of that it copied from the AIs it learned from, but three extra numbers would at least let it tell those moments apart.
+**Not tried yet.** The AI only sees this moment. It doesn't know how long it has been holding jump, how long it has been falling, or what it pressed just before. When we watched it play, it held jump for too long and almost never used a power-up on purpose. Most of that it copied from the AIs it learned from, but three extra numbers would at least let it tell those moments apart. We'd try the other ideas on this page first, because the list already says how far into a jump it is and whether jump is held.
 
 _Details: [what we saw when we watched it play](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-31-student-hold-and-powerups.md)._
 
 ## 💡 Seeing further
 
-**Not tried yet.** It sees 3 tiles in every direction, and a full jump covers about 8. The feelers do reach 8 tiles, but only along eight straight lines, so most of the time it can't see where it will land.
+**Not tried yet.** It sees 3 tiles in every direction, and most jumps land further away than that. We measured 326 jumps in the recordings. When the dragon took off, 77% of the landing spots were outside what the AI could see, and a quarter were more than 8 tiles away. The feelers do reach 8 tiles, but only along eight straight lines.
 
 ## 💡 Hiding the medal clock
 
 **Not tried yet.** One of the numbers compares the run with the level's gold medal time. Levels that people build have no gold time, so there the AI gets a made-up 10 seconds. It can also learn "jump when the clock says so" instead of "jump when there's a spike".
 
+We've seen signs of that. With a block right in front of it, the AI jumps 10% of the time when the run has just started, and 29% when the run is old. In new rooms with a single block it either got past it right away, or got stuck and only made it after 9 to 20 seconds.
+
+There's a catch. The clock is also the only thing that makes the AI's second try different from its first. Our first AI had no clock, and after dying it did exactly the same thing again, every time. So without the clock, the AI needs a bit of luck after a death: sometimes it should press the button it finds second best.
+
 _Details: the input is called `gold_ratio`. The points can keep using it, only the AI would stop seeing it._
+
+## 💡 A shorter list
+
+**Only tried on recordings.** Of the 957 numbers the AI gets, 376 never changed once while it was learning, so it learned nothing from them. Another 98 are a rotation and a timer for every square, and only bounce pads and vanishing blocks need those. When we swapped them for random ones, fewer than 1% of its decisions changed.
+
+So we [[Dragon Jump AI Speed#✅ Trying inputs out on recordings|tried a cleaned-up list on the recordings]]: no clock, no feelers, no rotations and timers, and tiles that do the same thing grouped together. With 310 numbers it did slightly better than the full list on levels it knew, 86% of the right buttons against 82%. On a new level it was [[Hiding the Level From the AI|no better and no worse]].
+
+_Details: this list also leaves out the power-ups the dragon holds, because the recordings barely have any. A list for the game needs them back._
+
+## 💡 Always running the same way
+
+**Only tried on recordings.** The dragon runs left 40% of the time, so the AI has to learn everything twice. If we flip what it sees whenever the dragon runs left, everything it learns counts for both directions. That would also do the job of [[Dragon Jump AI Randomness#💡 Flipping the levels|flipping the levels]].
+
+## 💡 Where in the square the dragon is
+
+**Not tried yet.** The AI knows which square the dragon is in, but not where in that square. At full speed the dragon crosses almost a whole square between two decisions. So at the edge of a pit, "there's still room" and "jump now" can look exactly the same.
+
+## 💡 Whether it can still jump in the air
+
+**Not tried yet.** When the dragon runs off a ledge it gets one free jump in the air. Nothing on the list says whether it still has it.
 
 ---
 
