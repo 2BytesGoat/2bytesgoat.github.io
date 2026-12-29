@@ -19,6 +19,18 @@ In this blog post, I'll show you how to connect a basic AI "brain" that takes ra
 > [!info] Updated for the current build
 > This page was rewritten at the end of 2026 to match the current game and PLaiGROUND. If you trained on the old 57-value observations from 2024, those models no longer fit: the vector changed and you'll need to retrain.
 
+## The game today
+
+The latest build is **v0.2.0** (December 2026), free on [itch.io](https://2bytesgoat.itch.io/dragon-jump) for the browser, Windows and Linux, and on Steam's prerelease branch. It includes:
+
+- **16 campaign levels** with the remastered movement: the dragon runs by itself and one button does the rest - jump, double-jump, dash, stomp or grapple, depending on the power-ups you picked up.
+- **Arcade mode:** three lives and a run through the campaign for a score, with a global leaderboard.
+- **Practice mode:** race your best time against a ghost of your best run; earning a level's bronze medal unlocks the ghost, silver unlocks shortcut hints, and each run is scored on speed, timing, route and economy.
+- **Level editor:** build rooms from the same tiles as the campaign, test them with the bundled AI, and share them with a code.
+- **AI:** a small neural network plays inside the game (the editor's Test with AI button), and the CLI training mode this guide covers talks to PLaiGROUND.
+
+The full game is still in development. You can wishlist it on [Steam](https://store.steampowered.com/app/2471710/Dragon_Jump/).
+
 ## Before You Start
 
 This page focuses on Dragon Jump specific setup and explains what data the game sends to your AI.
