@@ -12,6 +12,7 @@ touching anything.
 | `content/Assets/` | Images and gifs. **Never move or delete**; `![[file]]` embeds resolve against it | ✅ |
 | `content/Experiments/ai/` | Short AI idea entries (`meta/ENTRIES.md`) | ✅ |
 | `content/Experiments/dragon-jump/` | Short Dragon Jump experiment entries | ✅ |
+| `content/Experiments/dragon-jump/attempts/` | Everything tried for the Dragon Jump AI: `index.md` is the main page, one sub-page per topic (`meta/ENTRIES.md` § Attempts pages) | ✅ |
 | `content/Computer Tricks/` | Short tech notes (fixes, setups) | ✅ |
 | `meta/` | Writing standards and plans for agents + Giani | ❌ never published, **public on GitHub** |
 | `thoughts/` | Brain dump (`INBOX.md`). Not built, but **public on GitHub** | ❌ |

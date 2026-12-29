@@ -1,0 +1,100 @@
+---
+title: 7. Training speed
+tags:
+  - dragon-jump-experiments
+author: Giani & AI
+status: mixed
+date: 2026-12-29
+checked: 2026-12-29
+draft: false
+---
+
+**In short:** the faster we can train, the more ideas we can try in an evening. The practice itself is already quick. Most of the time goes into everything around it.
+
+## Where the time goes
+
+In October, getting from nothing to a finished specialist took between half an hour and two hours per level (levels 1-6 to 1-10). [[Dragon Jump AI Exploration|Exploring]] was 7 to 26 minutes of that, and 100,000 steps of practice took 2 to 5 minutes. The rest was testing every saved version, picking one, and repairing it. Level 1-8 alone needed 16 experiments.
+
+Inside the practice, about a third of the time is the game and two thirds is the AI adjusting itself (we measured this with [[Dragon Jump AI Training#PPO|PPO]]).
+
+So making the game faster won't help much anymore. Doing less exploring, testing and repairing would, and that's a good argument for [[Dragon Jump AI Randomness#💡 Random rooms|one AI on random rooms]] instead of a specialist per level.
+
+The fastest we've measured is about 4,160 steps a second on level 1-1. At that speed 2.4 million steps take ten minutes.
+
+## What made it faster
+
+### ✅ Many dragons in one game
+
+**Worked, we use it.** We run eight games next to each other with eight dragons in each. Going from two to eight dragons per game cut a training run from 106 to 65 seconds, with the same result. More isn't better: a game with 100 dragons gets about half as much done as one with eight.
+
+_Details: 8 processes x 8 agents, October and November 2026._
+
+### ✅ One helper per game
+
+**Worked, we use it.** Every game brings its own team of helpers (worker threads), and with eight games open they were standing in each other's way. With one helper per game, the same training took 25 seconds instead of 31.
+
+_Details: Godot's `worker_pool/max_threads=1`, only while training._
+
+### ✅ Keeping the game open
+
+**Worked, we use it.** We used to start the game again for every round of exploring, and that costs about 20 seconds each time. Now the games stay open, and a round on level 1-1 takes about 6 seconds.
+
+_Details: the persistent evaluator, October 2026._
+
+### ✅ Not doing the same maths twice
+
+**Worked, we use it.** For every batch, the [[Dragon Jump AI Training#🔁 A box of old memories|box of old memories]] calculated from scratch how likely each memory was to be picked, even though that never changes. Doing it only once made the training more than four times faster, from about 160 to 720 steps a second.
+
+_Details: experiment [0031](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0031_ddqn_protected_1_1_1_2_1_3)._
+
+### 🔁 Smaller packages
+
+**Worked, for a list we don't use anymore.** We packed the [[Dragon Jump AI Inputs#🔁 754 numbers fifteen questions about every square|754-number list]] more tightly before sending it to the AI. That made the game's part 7 to 14% faster.
+
+_Details: packed multi-hot payloads, November 2026._
+
+### 🟡 Physics on its own track
+
+**Helped a little, and it's not switched on.** Letting the physics run next to everything else made training 6 to 7% faster.
+
+_Details: Godot's `2d/run_on_separate_thread`, November 2026._
+
+### ✅ Finding the right number of games
+
+**Worked, and every computer is different.** A MacBook Air M5 is fastest with eight games at once: 29 seconds per round of exploring, against 41 with twelve. An older desktop (Ryzen 5 3600) liked twelve, with 15 seconds per round. On battery the laptop needs 42 seconds, so plug it in. More about this in [[PC for Training Dragon Jump AI]].
+
+_Details: `tools/benchmark_neat.py` in PLaiGROUND measures it for you._
+
+## What didn't
+
+### ❌ Sending less information back
+
+**No difference.** The same training took 67 seconds before and 68 after.
+
+_Details: info wire format v2, October 2026._
+
+### ❌ Switching off the effects
+
+**No difference.** Without particles, sounds and animations the game alone got up to 29% faster. The whole training took 39.7 seconds either way.
+
+_Details: `--training_no_cosmetics`, October 2026._
+
+### ❌ Another physics engine
+
+**Didn't work.** We tried two. Rapier was 4 to 5% slower and failed two of our tests. Box2D was about as fast as what we have, and crashed whenever a level closed.
+
+_Details: Rapier 2D 0.36 and Box2D v3, November 2026._
+
+### ❌ Writing our own physics
+
+**Didn't work.** The levels are made of squares, so we wrote a simple version just for that. It was cheaper on the ground, more expensive in the air, and about the same overall. It also ignored things like vanishing blocks and pickups, and the AI finished 12 levels with it instead of 16.
+
+_Details: a grid physics prototype, November 2026._
+
+## 💡 Speeding up the learning part
+
+**Not tried yet.** Two thirds of a training run is the AI adjusting itself. Apart from the box of memories above, we haven't worked on that part at all.
+
+---
+
+[[Dragon Jump AI Rules|6. Rules and points]] · [[Experiments/dragon-jump/attempts/index|All attempts]]

@@ -4,9 +4,9 @@
 > Move an idea to a real `draft: true` post when it earns a file; mark it `seeded → path`.
 > Statuses: `seed` (just an idea) · `seeded` (has a draft file) · `live` (published) · `dead` (don't want it).
 
-## Picked from the diary for short entries (2026-12-30)
+## Picked from the diary for short entries (2026-12-29)
 
-Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. All 13 drafted entries were written on 2026-12-30 and wait as `draft: true` for Giani's read. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The 14 entries were written on 2026-12-29. They are set to `draft: false` only so Giani can read them in the local preview. He hasn't approved them yet, so ask him before pushing `v5`. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
 
 ### AI ideas (`content/Experiments/ai/`)
 
@@ -14,8 +14,8 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 - seeded → [[NEAT for Architecture]] — let NEAT pick the network's shape, then train the weights normally
 - seeded → [[Smallest Dragon Jump Brain]] — the smallest Dragon Jump brain (like the 154-byte digit classifier)
 - seeded → [[Trolley Judge Tiny Model]] — follow-up to [[TrolleyProblem-Jev]]: a fine-tuned 1B model as the trolley judge
-- seeded → [[AI That Plays Like You]] — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature; Giani OK'd the draft 2026-12-30)
-- dead — robot pet (skipped by Giani 2026-12-30)
+- seeded → [[AI That Plays Like You]] — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature; Giani OK'd the draft 2026-12-29)
+- dead — robot pet (skipped by Giani 2026-12-29)
 - seeded → [[Mario Kart Live Self Driving]] — Mario Kart Live cars for teaching self-driving
 
 ### Tech notes (`content/Computer Tricks/`)
@@ -28,9 +28,9 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 - seeded → [[Linux - Firefox Crashes on Launch]] — Flatpak Firefox + NVIDIA EGL crash
 - seeded → [[Linux - Discord Screenshare Freeze]] — Discord screen share freezing the PC (Bazzite-era Linux fix)
 
-## Dragon Jump AI attempts (2026-12-30)
+## Dragon Jump AI attempts (2026-12-29)
 
-- seeded → [[Dragon Jump AI Attempts]] — central list of every Dragon Jump AI attempt with Keep / Skip / Mixed verdicts, built from PLaiGROUND experiments 0000-0134 and the game repo's training archive. Read it before re-running a dead end.
+- seeded → `content/Experiments/dragon-jump/attempts/` — everything tried for the Dragon Jump AI: a main page (what we did, what worked, what didn't, what's left) and seven sub-pages in plain words. Built from PLaiGROUND experiments 0000-0134 and the game's training notes. Read it before re-running a dead end; how to add to it is in [ENTRIES.md](ENTRIES.md) § Attempts pages.
 
 ## Course posts (Machine Learning)
 
@@ -70,9 +70,9 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 
 - live — meta/ standards folder (VOICE, PERSONA, LESSON-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
 - live — author labels on every page (`author: Giani | Giani & AI | AI`), see [ENTRIES.md](ENTRIES.md)
-- live — course restructure (2026-12-30): Guides is now a lesson path (0-8) with outcomes and checkpoints; LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab
+- live — course restructure (2026-12-29): Guides is now a lesson path (0-8) with outcomes and checkpoints; LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab
 - seed — retrofit the existing lessons (Train vs Test, Overfitting, Random Forest, Linear Regression, Loss Functions) to the lesson template (outcome box, try it, check yourself, where next)
 - seed — lessons 2, 7, 8 are not written yet; lesson 3 lab needs a fresh 58-value practice dataset
 - seed — Prev/next footers across all course posts (path integrity sweep)
-- live — Tag consolidation: one canonical tag per page from the list in `AGENTS.md` (2026-12-30: all pages retagged)
+- live — Tag consolidation: one canonical tag per page from the list in `AGENTS.md` (2026-12-29: all pages retagged)
 - seed — Custom 404 copy (Quartz generates one; make it a goat-themed one)

@@ -68,10 +68,32 @@ nothing to say.
 - **Update, don't rewrite history.** If a number changes, add a new dated line (or a `checked:`
   bump) and fix the number; the old entry stays as history in git.
 - **One entry, one idea.** A second idea gets a second page and a link between them.
+- **Plain words first, the technical name after.** Someone who has never written code should be able
+  to follow what we tried, what happened and what it means. Say it the way you'd tell a friend, in
+  full sentences. Code names, sizes and experiment numbers go in a _Details:_ line at the end, not
+  in the story, and a number only stays in the story if it shows how much something changed.
+- **Link only to what a reader can open.** PLaiGROUND is public. The game's repo is private, so a
+  fact from there goes on the page itself, without a link and without its backlog numbers.
 - **Experiments are the honest record.** A failed attempt is as useful as a win. Say what we
   tried, what we expected and what actually happened.
 - **Labels go on every page.** When touching an old post, add `author:` to its frontmatter; if
   the author is not known, ask him instead of guessing.
+
+## Attempts pages
+
+`content/Experiments/dragon-jump/attempts/` keeps everything tried for the Dragon Jump AI in one
+place, so nobody pays for the same dead end twice. `index.md` is the main page: what we did, what
+worked, what didn't, what nobody has tried. Each topic has a sub-page (`Dragon Jump AI <Topic>.md`)
+with one heading per attempt:
+
+- the heading says the idea in plain words, after its mark: ✅ worked and we use it · 🔁 worked, then
+  replaced · 🟡 half worked · ❌ didn't work · 💡 not tried yet
+- the first words are the verdict in bold (**Didn't work.**), then two to six sentences: what we
+  tried and why, what happened, what we do now
+- a _Details:_ line closes it, with the technical name and links to the experiments
+
+A new attempt goes on its sub-page first. It gets a line on the main page only if a newcomer has to
+know about it. When a 💡 gets tried, change its mark and rewrite the text, don't add a second heading.
 
 ## Workflow
 

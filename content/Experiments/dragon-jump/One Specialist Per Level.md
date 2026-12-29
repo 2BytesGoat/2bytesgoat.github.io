@@ -3,7 +3,7 @@ tags:
   - dragon-jump-experiments
 author: AI
 status: mixed
-date: 2026-12-30
+date: 2026-12-29
 checked: 2026-12-02
 draft: false
 ---
@@ -65,4 +65,4 @@ train on random rooms.
 
 [Experiment 0130 in PLaiGROUND](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student)
 
-Every approach we tried, including the ones to skip: [[Dragon Jump AI Attempts]].
+Everything we tried, including what to skip: [[Experiments/dragon-jump/attempts/index|Dragon Jump AI attempts]].
