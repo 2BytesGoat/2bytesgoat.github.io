@@ -12,15 +12,17 @@ draft: false
 
 **In short:** every way we have tried to train the Dragon Jump AI so far, with a verdict on each. Read this before trying an idea again: the dead ends are here so we don't pay for them twice.
 
-## The three steps
+## Contents
 
-The work follows the same path for every level:
+1. **Inputs and input processing** - what the AI sees.
+2. **Adding randomness to training** - what changes between runs: starts, mixes, noise.
+3. **Exploration** (NEAT) - find clean routes and the start cells they pass through.
+4. **Training** (PPO, DQN, DDQN) - teach a policy to finish the level from those starts.
+5. **Fine-tuning** (distillation, DAgger, DDQN) - copy the experts into one student, repair a bad level, keep the old ones.
+6. **Contract and timing** - reset, action and reward rules.
+7. **Speed of training** - throughput work.
 
-1. **Explore** (NEAT) - find clean routes and the start cells they pass through.
-2. **Train** (PPO, DQN, DDQN) - teach a policy to finish the level from those starts.
-3. **Fine-tune** (distillation, DAgger, DDQN) - copy the experts into one student, repair a bad level, keep the old ones.
-
-Sections 1-3 follow these steps, split by algorithm. Sections 4-7 cut across all of them: inputs, randomness, contract and speed.
+Sections 3-5 are the three steps, split by algorithm. The rest cut across all of them.
 
 ## Verdicts
 
@@ -47,7 +49,43 @@ Sections 1-3 follow these steps, split by algorithm. Sections 4-7 cut across all
 - **Distillation**: train one network to copy the actions of several teachers.
 - **DAgger**: let the student play, ask the teacher what it would have done, retrain on those spots.
 
-## 1. Exploration
+## 1. Inputs and input processing
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| 58-value legacy inputs | 49 tile IDs plus 9 values. The old `student_obs58_256` model still loads and is the committed fallback (16/16, 78.583 s sum). | **Superseded** |
+| 754 multi-hot inputs | 7x7x15 grid plus a 19-value tail. PPO at 200k reached 1.6667 / 2.9667 / 5.2333 s on 1-1/1-2/1-3. | **Superseded** |
+| 794 sensor inputs | The 754 input plus 20 head-ray distances and 20 hit flags. 1-1 2.1333 s, 1-2 3.0667 s; 1-3 not solved (0/1 canonical, 25/46 medium, 5/27 hard). A distilled 1-3 reached 3.9 s. A 15% grid-dropout canary made the rays matter, but the route was slower (2.40 vs 1.633 s). | **Skip** |
+| Lean 188 | Raw state without the hold signals. 1-4 failed in two runs, e.g. 0/1 canonical, 1/11 train, 0/2 holdout (0048). | **Superseded** |
+| `lean_stick` 191 | 188 plus ceiling, jump-held and stick-active flags. Unlocked 1-4 and the whole expert chain. | **Keep** |
+| One-hot preprocessing | The raw 188/191 values go through a fitted one-hot step (188 to 954, 191 to 957) stored in the model metadata; the game applies it at inference. The shipped student uses 191 to 957. | **Keep** |
+| Joint CNN on the 7x7 grid | Stopped at 200k after four 0/100 deterministic evals on 1-11. | **Skip** |
+| Frozen autoencoder / semantic MAE inputs | A 64-d encoder plus a 64x64 head cleared 100/100 at step 0 (3.8667 s autoencoder, 3.75 s semantic MAE); a 50k PPO fine-tune tied 3.8667 and the 100k eval regressed to 0/100. Teacher-only, never loaded by the game. | **Skip** for now |
+| 7x7 grid encoder diagnostic | Holdout 96.79% vs 96.89% flat, with 1-9/1-10/1-11 failures. | **Skip** |
+| Temporal inputs (hold age, fall age, last action) | Not tried. The audit found the student holds jump too long and powerups are under-taught (1-2 deliberate cast examples per late level). | **Open** |
+| A wider view | Not tried. The grid shows 3 tiles each way; a full jump covers about 8. | **Open** |
+| Drop `gold_ratio` from the inputs | Not tried. Only campaign levels have a gold time; a custom level gets a stand-in. The reward can keep using it while the AI stops seeing it. | **Open** |
+
+## 2. Adding randomness to training
+
+Ways to show the AI more than the same canonical run: different starts, start mixes, noise and replay weighting.
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| Mid-run starts (clean-start reset) | Reset from a grounded NEAT checkpoint: position, velocity, run clock, held powerups and dynamic world state. Replaced cell-only resets that zeroed the clock and inflated the time reward. | **Keep** |
+| Start pools from NEAT routes | Every grounded cell a clean NEAT route passes through becomes a start. Routes are clustered (Jaccard 0.5) and whole clusters split train/holdout; state cells can still overlap between the splits (1-6 had 15 shared state keys). 1-1 had 12 train / 8 holdout states; 1-8 had 37 / 14 states from 26 strict routes. | **Keep** |
+| Start mix (canonical vs states) | The 1-1 PPO pool sampled canonical 70% / train states 30% (0001); an earlier 754/794 pool used canonical 15 / medium 30 / hard 30 / NEAT prefix 25. Per-level experts used 50/50 (0097), and 1-6 learned all 32 starts at 4.60 s (0099). | **Keep** |
+| Canonical-only starts | Used for the 1-9 single-route expert (2.9500 s, accepted, 0122) and the PPO time-trial runs (no gain, 0008-0010). The 1-6 canonical-only expert covered only 11/32 starts. | **Mixed** |
+| Focus cells at 5% start weight | Added one random facing from each failed 1-1 cell at 5% weight, mirror held out. Canonical stayed 1.633 s; all four mirror starts still timed out and the four trained focus starts finished 0/4 deterministically. 5% was too weak and sparse. | **Skip** |
+| Start-jump reset convention | Pressing jump once on the first reset decision fixed 8/8 failed 1-1 starts and took the 48-start suite to 48/48. Retired on 2026-10-28 when the reset itself force-starts the run. | **Superseded** |
+| Exploration noise (epsilon-greedy) | DQN/DDQN starts at epsilon 1.0 and decays to 0.02 over the first 50% of steps (0012, 0058); expert-replay runs used a final epsilon of 0.1 (0073). DAgger collection used epsilon 0.1. | **Keep** |
+| Rare replay sampling | `RareReplayBuffer` weights transitions by state rarity and by positive Q-gap (above the 0.90 quantile). `ProtectedReplayBuffer` mixes a fixed 200k anchor 25% with online 75% (0031): 1-2 canonical went from 3.8667 to 2.9667 s while 1-1 and 1-3 held. | **Keep** |
+| Multi-seed restarts | Rerun from the champion with 3 seeds after a plateau. Tried in the early teacher pass: the 1-11 restart plateaued at 8.25 s. Not run as a general pass. | **Mixed** |
+| Mirroring the levels | Not tried. A cheap check: mirror the 16 levels left to right and run the current AI on them. If it fails many, it memorised the levels. Facing-mirror and neighbouring-cell holdouts are not built yet. | **Open** |
+| Random rooms | Not tried. A46 adds random practice rooms from the `trying-proc-gen` branch; A45 adds test rooms the AI never trains on; then A43 trains on random rooms plus the 16 levels and picks on the test rooms. | **Open** |
+| Env-seed variation and randomized starts | Not implemented. Proposed: separate the policy seed from the env seed, evaluate one frozen policy across env seeds; if times move, add env-seed variation as a robustness pass, if not, use randomized starts or takeover/DAgger states. | **Open** |
+
+## 3. Exploration
 
 **Algorithm: NEAT** (evolution of small networks).
 
@@ -59,7 +97,7 @@ Sections 1-3 follow these steps, split by algorithm. Sections 4-7 cut across all
 | Speed search with a time penalty | 1-5 stopped at generation 95, best clean 4.40 s against a 3.11 s target (0081). 1-6 moved from 4.55 to 4.50 s in 30 generations, short of the 4.28 s gate (0093). | **Skip** for now |
 | Rebalance every 2 generations | One-shot rebalancing left 0 fast finishers in the live population. Rebalancing every 2 generations kept the speed tail and roughly doubled the clean archive (230 s for 8 generations, 0024). | **Keep** |
 
-## 2. Training
+## 4. Training
 
 The design that shipped: one DDQN expert per level from that level's NEAT starts, then copied into one student.
 
@@ -80,10 +118,10 @@ The design that shipped: one DDQN expert per level from that level's NEAT starts
 | DDQN with a fixed update-to-data ratio and multi-step returns | Learned 1-1 at 1.8667 s; a 200k replay-buffer fine-tune brought it to 1.6167 s with 12/12 train and 8/8 holdout (0012, 0013). | **Keep** |
 | Multi-level DDQN (1-1 to 1-2 to 1-3) | Zero-shot 1-2 was 9.1167 s. Fine-tuning learned 1-2 and 1-3, but old levels regressed and canonical times jittered. Protected replay held the old levels better (0031). | **Mixed**; replaced by one expert per level |
 | Expert replay for a new level | One-step replay from the NEAT routes plus a margin learned 1-4 in one DDQN run (4.4667 s at 1.555M, 0073) and 1-5 (3.1667 s at 1.655M, 0085). The plain 1-4 probe got 0/1 canonical and 1/11 train (0068). | **Keep** |
-| Feasible-start experts | 1-6 learned all 32 NEAT starts (4.60 s canonical, 32/32, 0099). 1-8 and 1-10 needed repair runs afterwards (see 3. Fine-tuning). | **Mixed** |
+| Feasible-start experts | 1-6 learned all 32 NEAT starts (4.60 s canonical, 32/32, 0099). 1-8 and 1-10 needed repair runs afterwards (see 5. Fine-tuning). | **Mixed** |
 | Single-route expert (1-9) | 2.9500 s at 2.060360M, trained on one route with canonical-only starts (0122). Retention is partial: 3/9 levels finish, 2/9 pass their gate. | **Mixed**; accepted for 1-9 |
 
-## 3. Fine-tuning
+## 5. Fine-tuning
 
 ### Distillation and DAgger
 
@@ -105,42 +143,6 @@ The design that shipped: one DDQN expert per level from that level's NEAT starts
 | Retention runs (1-1, 1-5) | A short 1-1-heavy run kept 1-1 (0067). The single-model 1-5 retention run restored 1-2 and 1-3, but 1-4 stayed failed and 1-5 slipped to 3.50 s (0088), so 1-5 stayed a two-model chain. | **Mixed**; single-model retention **Skip** |
 | 1-6-only retrain | Did not make the 4.07 s route deterministic; the final save ran 6.3833 s (0095). | **Skip** |
 | Targeted repairs (1-8, 1-10) | 1-8 took five repair runs after the base expert: canonical repair, canonical route, two start repairs and a 500-step nudge, ending at 40/40 clean states and 4.4667 s (0109-0118). On 1-10 a start repair reached 4.70 s but covered only 20/25 states, so the slower 5.3667 s coverage expert stayed selected (0129). | **Mixed** |
-
-## 4. Inputs and input processing
-
-| Attempt | What happened | Verdict |
-|---|---|---|
-| 58-value legacy inputs | 49 tile IDs plus 9 values. The old `student_obs58_256` model still loads and is the committed fallback (16/16, 78.583 s sum). | **Superseded** |
-| 754 multi-hot inputs | 7x7x15 grid plus a 19-value tail. PPO at 200k reached 1.6667 / 2.9667 / 5.2333 s on 1-1/1-2/1-3. | **Superseded** |
-| 794 sensor inputs | The 754 input plus 20 head-ray distances and 20 hit flags. 1-1 2.1333 s, 1-2 3.0667 s; 1-3 not solved (0/1 canonical, 25/46 medium, 5/27 hard). A distilled 1-3 reached 3.9 s. A 15% grid-dropout canary made the rays matter, but the route was slower (2.40 vs 1.633 s). | **Skip** |
-| Lean 188 | Raw state without the hold signals. 1-4 failed in two runs, e.g. 0/1 canonical, 1/11 train, 0/2 holdout (0048). | **Superseded** |
-| `lean_stick` 191 | 188 plus ceiling, jump-held and stick-active flags. Unlocked 1-4 and the whole expert chain. | **Keep** |
-| One-hot preprocessing | The raw 188/191 values go through a fitted one-hot step (188 to 954, 191 to 957) stored in the model metadata; the game applies it at inference. The shipped student uses 191 to 957. | **Keep** |
-| Joint CNN on the 7x7 grid | Stopped at 200k after four 0/100 deterministic evals on 1-11. | **Skip** |
-| Frozen autoencoder / semantic MAE inputs | A 64-d encoder plus a 64x64 head cleared 100/100 at step 0 (3.8667 s autoencoder, 3.75 s semantic MAE); a 50k PPO fine-tune tied 3.8667 and the 100k eval regressed to 0/100. Teacher-only, never loaded by the game. | **Skip** for now |
-| 7x7 grid encoder diagnostic | Holdout 96.79% vs 96.89% flat, with 1-9/1-10/1-11 failures. | **Skip** |
-| Temporal inputs (hold age, fall age, last action) | Not tried. The audit found the student holds jump too long and powerups are under-taught (1-2 deliberate cast examples per late level). | **Open** |
-| A wider view | Not tried. The grid shows 3 tiles each way; a full jump covers about 8. | **Open** |
-| Drop `gold_ratio` from the inputs | Not tried. Only campaign levels have a gold time; a custom level gets a stand-in. The reward can keep using it while the AI stops seeing it. | **Open** |
-
-## 5. Adding randomness to training
-
-Ways to show the AI more than the same canonical run: different starts, start mixes, noise and replay weighting.
-
-| Attempt | What happened | Verdict |
-|---|---|---|
-| Mid-run starts (clean-start reset) | Reset from a grounded NEAT checkpoint: position, velocity, run clock, held powerups and dynamic world state. Replaced cell-only resets that zeroed the clock and inflated the time reward. | **Keep** |
-| Start pools from NEAT routes | Every grounded cell a clean NEAT route passes through becomes a start. Routes are clustered (Jaccard 0.5) and whole clusters split train/holdout; state cells can still overlap between the splits (1-6 had 15 shared state keys). 1-1 had 12 train / 8 holdout states; 1-8 had 37 / 14 states from 26 strict routes. | **Keep** |
-| Start mix (canonical vs states) | The 1-1 PPO pool sampled canonical 70% / train states 30% (0001); an earlier 754/794 pool used canonical 15 / medium 30 / hard 30 / NEAT prefix 25. Per-level experts used 50/50 (0097), and 1-6 learned all 32 starts at 4.60 s (0099). | **Keep** |
-| Canonical-only starts | Used for the 1-9 single-route expert (2.9500 s, accepted, 0122) and the PPO time-trial runs (no gain, 0008-0010). The 1-6 canonical-only expert covered only 11/32 starts. | **Mixed** |
-| Focus cells at 5% start weight | Added one random facing from each failed 1-1 cell at 5% weight, mirror held out. Canonical stayed 1.633 s; all four mirror starts still timed out and the four trained focus starts finished 0/4 deterministically. 5% was too weak and sparse. | **Skip** |
-| Start-jump reset convention | Pressing jump once on the first reset decision fixed 8/8 failed 1-1 starts and took the 48-start suite to 48/48. Retired on 2026-10-28 when the reset itself force-starts the run. | **Superseded** |
-| Exploration noise (epsilon-greedy) | DQN/DDQN starts at epsilon 1.0 and decays to 0.02 over the first 50% of steps (0012, 0058); expert-replay runs used a final epsilon of 0.1 (0073). DAgger collection used epsilon 0.1. | **Keep** |
-| Rare replay sampling | `RareReplayBuffer` weights transitions by state rarity and by positive Q-gap (above the 0.90 quantile). `ProtectedReplayBuffer` mixes a fixed 200k anchor 25% with online 75% (0031): 1-2 canonical went from 3.8667 to 2.9667 s while 1-1 and 1-3 held. | **Keep** |
-| Multi-seed restarts | Rerun from the champion with 3 seeds after a plateau. Tried in the early teacher pass: the 1-11 restart plateaued at 8.25 s. Not run as a general pass. | **Mixed** |
-| Mirroring the levels | Not tried. A cheap check: mirror the 16 levels left to right and run the current AI on them. If it fails many, it memorised the levels. Facing-mirror and neighbouring-cell holdouts are not built yet. | **Open** |
-| Random rooms | Not tried. A46 adds random practice rooms from the `trying-proc-gen` branch; A45 adds test rooms the AI never trains on; then A43 trains on random rooms plus the 16 levels and picks on the test rooms. | **Open** |
-| Env-seed variation and randomized starts | Not implemented. Proposed: separate the policy seed from the env seed, evaluate one frozen policy across env seeds; if times move, add env-seed variation as a robustness pass, if not, use randomized starts or takeover/DAgger states. | **Open** |
 
 ## 6. Contract and timing
 
