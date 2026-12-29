@@ -1,6 +1,7 @@
 ---
 tags:
   - classical-ml
+author: Giani
 draft: false
 date: 2026-04-23
 ---
@@ -28,7 +29,7 @@ The prediction target (sometimes called **y**) is:
 
 Then, you'll then keep a journal of weather conditions and what in fact happened that day.
 
-Finally, you pug the information from your journal into the decision tree. It will then:
+Finally, you plug the information from your journal into the decision tree. It will then:
 
 1. build multiple conditions for each feature
 2. check which condition is able to best classify your data
@@ -38,14 +39,14 @@ Once it's done, you'll be able to go through the chain of `if-else` statements t
 
 # Tiny example
 
-In your [[How to DragonJump|Dragon Jump]] setup, each frame you feed the tree a `state` vector and it guesses an `action`.
+In your [[How to DragonJump|Dragon Jump]] setup, each decision you feed the tree an observation vector and it guesses an `action`.
 
-That state vector is **57 inputs** total:
+The current default observation is **58 inputs** total:
 
 - **7×7** game grid flattened (49 numbers)
-- plus **8** small extras (direction, velocity, floor/wall flags, progress to peak, power-up)
+- plus **9** small extras: direction to the exit (2), distance to the exit along the flow field (1), velocity direction (2), floor/wall flags (2), progress to jump peak (1), has power-up (1)
 
-Below is an example of an AI using decision trees: each box is a question, **True** / **False** is left / right, and the `[a, b]` counts are how many training samples landed there for each action.
+Below is an example of an AI using decision trees: each box is a question, **True** / **False** is left / right, and the `[a, b]` counts are how many training samples landed there for each action. It was trained on an older recording of the **57-value** vector (before the flow-field distance was added), so the extra feature isn't among its questions, but the shape of the tree is the same.
 
 ```mermaid
 flowchart TD
