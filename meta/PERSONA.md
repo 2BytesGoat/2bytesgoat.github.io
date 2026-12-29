@@ -2,7 +2,7 @@
 
 > Never built by Quartz. Read this before writing anything that ships.
 > Raw source of truth: `../thoughts/interview-2026-08-29.md` (verbatim, private names inside — do not publish).
-> Companion docs: `VOICE.md` (how to write), `POST-TEMPLATE.md` (skeleton), `IDEAS.md` (pipeline).
+> Companion docs: `VOICE.md` (how to write), `LESSON-TEMPLATE.md` (lesson template), `IDEAS.md` (pipeline).
 
 ## Mission stack
 

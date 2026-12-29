@@ -1,7 +1,7 @@
 # Testing series — starter plan
 
 > Created 2026-12-21. Status: `seed` — a planning note, not published.
-> Companion files: `VOICE.md`, `PERSONA.md`, `POST-TEMPLATE.md`, `ENTRIES.md`, `IDEAS.md`.
+> Companion files: `VOICE.md`, `PERSONA.md`, `LESSON-TEMPLATE.md`, `ENTRIES.md`, `IDEAS.md`.
 > This folder is not built into the site, but the repo is public — keep everything here public-safe.
 
 ## What this is
@@ -16,7 +16,7 @@ Framing rules:
 
 - **No pointing fingers.** "AI writes all your code" is out — it sounds like an accusation and loses half the audience. The audience is both hand-coded devs and fully vibecoded devs; the invitation is to slow down, not to confess.
 - Each post is a practice, the thing that broke (or almost did), and a short "do this" checklist.
-- Practitioner, not guru: "may not be the best, but it should get you started". Follow `VOICE.md` and `POST-TEMPLATE.md`.
+- Practitioner, not guru: "may not be the best, but it should get you started". Follow `VOICE.md` and `LESSON-TEMPLATE.md`.
 - No dialogue/gimmick formats — Billy & Goat is dropped (2026-12-21: too niche, hard to follow).
 
 ## The three starter layers

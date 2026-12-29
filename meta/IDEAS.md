@@ -64,9 +64,11 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 
 ## Site / meta
 
-- live — meta/ standards folder (VOICE, PERSONA, POST-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
+- live — meta/ standards folder (VOICE, PERSONA, LESSON-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
 - live — author labels on every page (`author: Giani | Giani & AI | AI`), see [ENTRIES.md](ENTRIES.md)
-- seed — How to DragonJump and Decision Tree updated for the current game (2026-12-30); the rest of the course retrofit (homework, where-next on every lesson) still open
+- live — course restructure (2026-12-30): Guides is now a lesson path (0-8) with outcomes and checkpoints; LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab
+- seed — retrofit the existing lessons (Train vs Test, Overfitting, Random Forest, Linear Regression, Loss Functions) to the lesson template (outcome box, try it, check yourself, where next)
+- seed — lessons 2, 7, 8 are not written yet; lesson 3 lab needs a fresh 58-value practice dataset
 - seed — Prev/next footers across all course posts (path integrity sweep)
 - live — Tag consolidation: one canonical tag per page from the list in `AGENTS.md` (2026-12-30: all pages retagged)
 - seed — Custom 404 copy (Quartz generates one; make it a goat-themed one)

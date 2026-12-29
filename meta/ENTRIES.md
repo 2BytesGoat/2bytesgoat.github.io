@@ -1,7 +1,7 @@
 # Entries — AI ideas, experiments and tech notes
 
 > How the short pages under `content/Experiments/**` and `content/Computer Tricks/**` are written.
-> Companion to `VOICE.md` (long posts) and `POST-TEMPLATE.md` (course lessons). Never built by Quartz.
+> Companion to `VOICE.md` (long posts) and `LESSON-TEMPLATE.md` (course lessons). Never built by Quartz.
 
 ## What an entry is
 

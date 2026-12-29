@@ -5,7 +5,7 @@
 > The evidence file is private and does not live in this repo. What follows is the description,
 > stripped of anything that can't be published.
 >
-> Companion: `PERSONA.md` (who + why + boundaries — facts), `POST-TEMPLATE.md` (course skeleton),
+> Companion: `PERSONA.md` (who + why + boundaries — facts), `LESSON-TEMPLATE.md` (course lesson template),
 > `ENTRIES.md` (short entries: AI ideas, experiments, tech notes, and who wrote what).
 
 ## The one rule
@@ -72,7 +72,7 @@ on a moral, and never on a summary of what the reader just read.
 
 ## Structure
 
-**Course posts** (`Machine Learning/**`) keep the anatomy in `POST-TEMPLATE.md`. It's scaffolding
+**Course posts** (`Machine Learning/**`) keep the anatomy in `LESSON-TEMPLATE.md`. It's scaffolding
 for teaching, and it works. Scope it there and nowhere else.
 
 **Entries** (`Experiments/**`, `Computer Tricks/**`). Short and plain: one idea, fix or

@@ -6,13 +6,20 @@ draft: false
 date: 2026-04-23
 ---
 
-# What is it
+# Lesson 3 - Your first decision tree
+
+> [!abstract] You'll be able to ...
+> Explain how a decision tree turns examples into nested if-else rules, and read a real tree trained on Dragon Jump states.
+
+**Time:** 10 min read · **Needs:** [[How to DragonJump]]
+
+## The idea
 
 It's basically an algorithm that generates nested `if-else` statements based on the data you give it. So instead of you having to do hand-written rules, you plug them into this algorithm and it makes them from examples.
 
 > **How hard can Machine Learning be?** _said that Mr. Bean-looking friend while watching you do if-else statements with extra steps_
 
-# How it works
+## How it works
 
 Imagine you want to build an AI that helps you decide whether you should take an umbrella. First, you'll need to define what information you have access to and what you want to predict.
 
@@ -37,7 +44,7 @@ Finally, you plug the information from your journal into the decision tree. It w
 
 Once it's done, you'll be able to go through the chain of `if-else` statements to determine if you should take your umbrella or not.
 
-# Tiny example
+## A real tree
 
 In your [[How to DragonJump|Dragon Jump]] setup, each decision you feed the tree an observation vector and it guesses an `action`.
 
@@ -83,9 +90,9 @@ flowchart TD
     L2RR -->|False| F8
 ```
 
-Not perfect. Still super useful, and you can inspect exactly why it picked each action.
+Not perfect. Still super useful, and you can inspect exactly why it picked each action. The root question, for example, asks "am I early in my jump (`perc_to_peak <= 0.162`)?" before it looks at anything else.
 
-# What makes a "good split"
+## What makes a "good split"
 
 At each step, the algorithm tries a bunch of possible splits and picks the one that separates outcomes best.
 
@@ -103,17 +110,18 @@ If you want to dive deeper, check out [StatQuest](https://www.youtube.com/@statq
 - The series on Decision and Classification Trees - [YouTube - Part 1](https://www.youtube.com/watch?v=_L39rN6gz7Y) and [YouTube - Part 2](https://www.youtube.com/watch?v=wpNl-JwwplA)
 - Regression Trees, Clearly Explained - [YouTube](https://www.youtube.com/watch?v=g9c66TUylZ4)
 
-# Classification vs Regression Trees
+## Classification vs regression trees
 
-## Classification Tree
+### Classification tree
 
 Use this when your output is a category:
 
 - spam / not spam
 - fraud / not fraud
 - cat / dog
+- jump / don't jump
 
-## Regression Tree
+### Regression tree
 
 Use this when your output is a number:
 
@@ -126,14 +134,14 @@ Use this when your output is a number:
 >
 > **For example:** Say in your training data, three houses that landed on the same leaf sold for 200k, 220k, and 240k. A new house that lands there gets a guess around **220k** - the average of those sale prices.
 
-# Why trees are awesome
+## Why trees are awesome
 
 - **Interpretability**: you can inspect the actual logic.
 - **Low prep overhead**: often works without heavy feature scaling.
 - **Non-linear behaviour**: can model decision boundaries that linear models miss.
 - **Fast baseline**: gives you a quality reference quickly.
 
-# Where they struggle
+## Where they struggle
 
 - They can **[[Overfitting and Underfitting|overfit]]** if you let them grow too deep.
 - Small data changes can produce a different tree (they're kinda unstable).
@@ -142,39 +150,29 @@ Use this when your output is a number:
 
 That's why people often move to Random Forests or Gradient Boosted Trees later - same idea, just many trees working together.
 
-# Anti-overfitting knobs (the important ones)
+## Try it
 
-When a tree memorizes training data, it looks smart in training and goofy in production.
+Look at the diagram above. Pick the path a sample would take if `perc_to_peak` is low, `grid[3][0]` is empty and `dir_y` is high. Which action comes out, and how many training samples voted for it?
 
-Common control knobs:
+## Check yourself
 
-- `max_depth` - limits the number of branches a tree can have
-- `min_samples_split` - minimum samples to create a new split
-- `min_samples_leaf` - minimum samples in each final leaf
-- `max_leaf_nodes` - limits total number of leaves
+- In one sentence: what does a decision tree produce?
+- What is the difference between a classification tree and a regression tree?
 
-If training performance is great but [[Train vs Test vs Validation|validation]] drops, your tree is probably [[Overfitting and Underfitting|overfitting]].
+<details>
+<summary>Answers</summary>
 
-# Quick starter code (scikit-learn)
+1. Nested if-else questions chosen from the data, ending in a leaf that predicts a class or a number.
+2. A classification tree predicts a category (jump / don't jump); a regression tree predicts a number and its leaf guesses the average of its training examples.
 
-If one label shows up way more than the others, `class_weight="balanced"` is worth a shot - otherwise the tree can get away with always voting the common one.
+</details>
 
-```python
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.model_selection import train_test_split
+## Going deeper
 
-# X = your feature matrix, y = labels
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+- [StatQuest - Decision Trees](https://www.youtube.com/watch?v=_L39rN6gz7Y)
+- Want to train one yourself, with code and the overfitting knobs? Go to [[Decision Tree Lab]].
 
-model = DecisionTreeClassifier(
-    max_depth=4,
-    min_samples_leaf=10,
-    # class_weight="balanced",  # uncomment if classes are imbalanced
-)
+## Where next
 
-model.fit(X_train, y_train)
-accuracy = model.score(X_test, y_test)
-print(f"Accuracy: {accuracy:.2f}")
-```
+- Backward: [[How to DragonJump]] (Lesson 1)
+- Forward: [[Decision Tree Lab]], then Lesson 4 - [[Train vs Test vs Validation]]

@@ -10,85 +10,54 @@ date: 2026-08-30
 
 Suitable for beginners with coding experience. A hands-on approach on how machine learning and neural networks work.
 
-> [!info] How to read this page
-> Lessons with a link are live. Topics without a link are planned and don't have a post yet - they'll come as the course grows.
+The whole course is one project: **train an AI to play [[How to DragonJump|Dragon Jump]]**. You start with a random agent, then teach an AI with examples, then with rewards.
 
-## **Phase 1** - Rules and Data (the basics)
+## How this course works
 
-### **Session 1** - What's Machine Learning
+Every lesson has the same shape:
 
-**Topics**
+1. **Read** the idea (about 10 minutes).
+2. **Do** one small thing you can run.
+3. **Try it** with a quick change of your own.
+4. **Check yourself** - a question or two to see if it stuck.
+5. Move to the next lesson.
 
-- [[AI vs ML vs DL]] - understand the difference between these acronyms
-- [[Picking the Right AI]] - what tasks can AI solve and when to use each
-- Setup [[How to DragonJump|Dragon Jump]] - setting up your Dragon Jump environment
-- Running a random agent - once the environment is set up we run an AI that only does random inputs (see the smoke test in the Dragon Jump setup)
+Do them in order. A lesson assumes the one before it. The reference shelf at the bottom is for looking things up, not for reading front to back.
 
-**Optional Homework**
+## The path
 
-- Building an If-Else agent - read the documentation on what the signals do and try to make an AI that can finish the first level using only if-else statements
+| # | Lesson | By the end you can | Status |
+|---|---|---|---|
+| 0 | Play the game | Feel the one-button loop: the dragon runs by itself, you only decide when to jump | Live - just play a few runs |
+| 1 | Your first brain: a random agent | Get the game and Python talking, and watch an agent jump at random | Read [[How to DragonJump]] (setup + what the AI sees) |
+| 2 | Hand-written rules: the if-else agent | Feel why hardcoded rules get ugly fast | Not written yet |
+| 3 | Your first decision tree | Explain how a tree turns examples into if-else, and train one | [[Decision Tree]] then [[Decision Tree Lab]] |
+| 4 | Train vs test | Grade an AI honestly and explain why ours failed on new rooms | [[Train vs Test vs Validation]], [[Overfitting and Underfitting]], [[One Specialist Per Level]] |
+| 5 | Wisdom of crowds: random forest | Train a better model with the same data | [[Random Forest]] |
+| 6 | Predicting a number and its loss | Use weights, bias, MSE and MAE | [[Linear Regression]], [[Loss Functions]] |
+| 7 | From a neuron to a small network | Build your first multilayer perceptron | Not written yet |
+| 8 | Learning by playing (optional) | Know the three ways we trained Dragon Jump: NEAT, PPO and DQN | [[One Specialist Per Level]], [[Loss Landscape Population]] |
 
-### **Session 2** - Imitation Learning
+## Checkpoints
 
-**Topics**
+Tick them off as you go. If you can't explain one out loud, go back to that lesson.
 
-- [[Learning Paradigms|Supervised Learning]] - what is it and how we do it
-- [[Decision Tree|Decision Trees]] - how do they work
-- [[Overfitting and Underfitting|Overfitting]] - what is it and how to catch it
-- Recording gameplay from Dragon Jump - how to record and read gameplay (coming soon)
-- Training decision trees - how to train decision trees using scikit-learn (coming soon)
+- [ ] **0:** I can say what the player controls and what the dragon does on its own.
+- [ ] **1:** I can run the random agent and I know how many values the AI sees (58 in the default view).
+- [ ] **3:** I know what the root question of a tree means, and I trained one in the lab.
+- [ ] **4:** I can explain why an AI that scores 16/16 on its training levels can still fail new ones.
+- [ ] **5:** I can explain why many trees beat one tree.
+- [ ] **6:** I can say what MSE punishes harder than MAE, and what the weights and bias do.
 
-**Optional Homework**
+## The reference shelf
 
-- Explore decision trees - record more data and train more models to see if you can improve the AI
+Look these up when a lesson mentions them. They are background, not homework.
 
-### **Session 3** - Wisdom of Crowds
+- [[AI vs ML vs DL]] - what the three terms actually mean
+- [[Data Types for AI]] - images, text, tables and time series, and how each is modelled
+- [[Picking the Right AI]] - when a problem needs ML at all, and which kind
+- [[How to DragonJump]] - the full setup guide and the current observation/reward contract
 
-**Topics**
+## Finish
 
-- [[Random Forest]] - how they compare to decision trees
-- Feature engineering - how to make AIs borrow your wisdom (i.e. distance to nearest spike) (coming soon)
-- Comparing results - metrics that enable you to choose the best performer (coming soon)
-- Training random forests - how to train a random forest using scikit-learn (coming soon)
-- Matplotlib basics - how to visualize results using matplotlib (coming soon)
-
-**Optional Homework**
-
-- Compare approaches - see which AI behaves better and after how many examples
-
-# **Phase 2** - Neural Networks
-
-### **Session 4** - Intro to Deep Learning
-
-**Topics**
-
-- [[Linear Regression]] - predicting a number; same backbone as one neuron before activations
-- What are activation functions - nonlinearity to describe complex functions (coming soon)
-- What are [[Loss Functions|losses]] and optimisers - the things that make deep learning algorithms learn
-- Running a single-layer network - familiarizing yourselves with PyTorch (coming soon)
-
-**Optional Homework**
-
-- Experimenting with parameters - try out a different number of neurons
-
-### **Session 5** - Adding temporal information
-
-**Topics**
-
-- Adding hidden layers - multilayer perceptron and why activations matter (coming soon)
-- The problem of single-frame states - will it learn better with temporal data (coming soon)
-- Running a multi-layer network - enabling the AI to develop complex functions (coming soon)
-- Stacking states - giving your AI temporal information (coming soon)
-
-**Optional Homework**
-
-- Experiment with parameters - try out different architectures
-
-## **Finish** - Let's compete
-
-This is the final session in the series, where we'll compete for the best time on an unseen level of the game. We do lessons learned and decide where to go next.
-
-## Going further
-
-- [[Train vs Test vs Validation]] - how to grade your AI honestly
-- [[One Specialist Per Level]] - what happened when we trained an AI on all 16 Dragon Jump levels
+Once you have an AI that plays, the game is to get the best time on a level it has never seen. When you're done, read [[One Specialist Per Level]] to see how much work that actually took us - and what we got wrong along the way.

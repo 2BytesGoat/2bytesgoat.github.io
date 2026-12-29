@@ -23,7 +23,8 @@ touching anything.
 2. `meta/PERSONA.md` — who is writing, for whom, boundaries.
 3. `meta/ENTRIES.md` — the short-entry format, author labels, status values and diary rules.
    Read this for any page under `Experiments/**` or `Computer Tricks/**`.
-4. `meta/POST-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
+4. `meta/LESSON-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
+   The course map and lesson order live in `content/Machine Learning/Guides.md`.
 
 ## Labels: who wrote what
 
