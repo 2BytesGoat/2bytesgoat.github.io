@@ -6,27 +6,27 @@
 
 ## Picked from the diary for short entries (2026-12-30)
 
-Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary.
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. All 13 drafted entries were written on 2026-12-30 and wait as `draft: true` for Giani's read. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
 
 ### AI ideas (`content/Experiments/ai/`)
 
 - seeded → [[Loss Landscape Population]] — map the loss landscape with a crowd of networks, then let the map pick what to train next
-- seed — Let NEAT pick the network's shape, then train the weights normally
-- seed — The smallest Dragon Jump brain (like the 154-byte digit classifier)
-- seed → follow-up to [[TrolleyProblem-Jev]]: a fine-tuned 1B model as the trolley judge
-- seed — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature: ask Giani first)
-- seed — the robot pet that learns to stand up after a bonk (from a work folder: ask Giani if it is his to share)
-- seed — Mario Kart Live cars for teaching self-driving
+- seeded → [[NEAT for Architecture]] — let NEAT pick the network's shape, then train the weights normally
+- seeded → [[Smallest Dragon Jump Brain]] — the smallest Dragon Jump brain (like the 154-byte digit classifier)
+- seeded → [[Trolley Judge Tiny Model]] — follow-up to [[TrolleyProblem-Jev]]: a fine-tuned 1B model as the trolley judge
+- seeded → [[AI That Plays Like You]] — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature; Giani OK'd the draft 2026-12-30)
+- dead — robot pet (skipped by Giani 2026-12-30)
+- seeded → [[Mario Kart Live Self Driving]] — Mario Kart Live cars for teaching self-driving
 
 ### Tech notes (`content/Computer Tricks/`)
 
-- seed — what PC you need to train Dragon Jump's AI (CPU cores, not a big graphics card)
-- seed — a local coding model on two ordinary graphics cards
-- seed — talking to your coding agent by voice, with the voice stack on your own PC
-- seed — trimming a coding agent's memory (tool output was 51-89% of the tokens)
-- seed — the arcade: Joy-Con input, the Docker contract simulator, the fixes
+- seeded → [[PC for Training Dragon Jump AI]] — what PC you need to train Dragon Jump's AI (CPU cores, not a big graphics card)
+- seeded → [[Local Coding Model on Two GPUs]] — a local coding model on two ordinary graphics cards
+- seeded → [[Talk to Your Coding Agent by Voice]] — talking to your coding agent by voice, with the voice stack on your own PC
+- seeded → [[Trimming a Coding Agent's Memory]] — trimming a coding agent's memory (tool output was 51-89% of the tokens)
+- seeded → [[Arcade Kiosk]] — the arcade: Joy-Con input, the Docker contract simulator, the fixes
 - seeded → [[Linux - Firefox Crashes on Launch]] — Flatpak Firefox + NVIDIA EGL crash
-- seed — Discord screen share freezing the PC (Bazzite-era Linux fix)
+- seeded → [[Linux - Discord Screenshare Freeze]] — Discord screen share freezing the PC (Bazzite-era Linux fix)
 
 ## Course posts (Machine Learning)
 
