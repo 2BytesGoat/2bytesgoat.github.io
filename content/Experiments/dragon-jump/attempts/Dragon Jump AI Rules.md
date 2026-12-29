@@ -61,9 +61,16 @@ _Details: experiment [0091](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/e
 
 With ten rooms, our first AI looked better than the one that replaced it, 9 to 6. With 200 it wasn't that simple: [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|better with one thing in the way, not with two or three]]. When there are only ten rooms, two or three lucky ones decide who wins.
 
-The 200 rooms never change, and no AI ever practises on them. Playing them all takes about three minutes.
+The 200 rooms never change, no AI ever practises on them, and we checked that each one can be finished. This is how many they clear on the first try:
 
-The number to beat is 158. That's how many rooms a simple script with fixed rules gets through on the first try. Our first AI clears 140, and the one in the game 137.
+|                                  | Rooms cleared |
+| -------------------------------- | ------------: |
+| Pressing the button at random    |           118 |
+| The AI in the game               |           137 |
+| Our first AI                     |           140 |
+| A simple script with fixed rules |           158 |
+
+So on levels it doesn't know, our AI is only a bit better than luck. It also means these rooms are too easy, and the next ones have to be rooms that luck rarely gets through.
 
 _Details: 100 rooms with one obstacle and 100 with two or three. Counted on December 30, 2026, on the way the dragon moves today._
 

@@ -35,12 +35,14 @@ _Details: distillation, experiment [0130](https://github.com/2BytesGoat/PLaiGROU
 
 We only compared them properly in December, in 200 [[Dragon Jump AI Rules#✅ Testing in 200 rooms instead of ten|small rooms]]: tiny levels we made for the test, which neither had ever seen. This is how many they cleared on the first try:
 
-|                                     | First copy | Second copy |
-| ----------------------------------- | ---------: | ----------: |
-| 100 rooms with one thing in the way |         89 |          66 |
-| 100 rooms with two or three         |         49 |          57 |
+|                                     | Pressing at random | First copy | Second copy |
+| ----------------------------------- | -----------------: | ---------: | ----------: |
+| 100 rooms with one thing in the way |                 67 |         89 |          66 |
+| 100 rooms with two or three         |                 43 |         49 |          57 |
 
 So the second copy does a little better when there's more going on, but it trips over simple things. With a single block in the room, the first copy got past it in all 20 spots we tried. The second one managed nine.
+
+Pressing the button at random shows what these numbers are worth. In the simple rooms the second copy is no better than luck, and in the busy ones the first copy is only a little better.
 
 The second copy can also recover from a mistake. When the first copy dies, nothing on its list is different the next time, so it does exactly the same thing and dies again. It never cleared a room after dying. The second copy has a clock on its list, so every try looks a little different to it, and it cleared 42 rooms after dying at least once.
 

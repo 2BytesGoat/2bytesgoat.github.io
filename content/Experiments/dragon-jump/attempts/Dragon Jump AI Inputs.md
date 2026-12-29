@@ -97,7 +97,7 @@ _Details: [what we saw when we watched it play](https://github.com/2BytesGoat/PL
 
 We've seen signs of that. With a block right in front of it, the AI jumps 10% of the time when the run has just started, and 29% when the run is old. In new rooms with a single block it either got past it right away, or got stuck and only made it after 9 to 20 seconds.
 
-There's a catch. The clock is also the only thing that makes the AI's second try different from its first. Our first AI had no clock, and after dying it did exactly the same thing again, every time. So without the clock, the AI needs a bit of luck after a death: sometimes it should press the button it finds second best.
+There's a catch. The clock is also what makes the AI's second try different from its first. When we set it back to zero at every try, the AI got through 2 rooms after dying, instead of 36. Our first AI had no clock at all, and after dying it did exactly the same thing again, every time. So without the clock, the AI needs a bit of luck after a death: sometimes it should press the button it finds second best.
 
 _Details: the input is called `gold_ratio`. The points can keep using it, only the AI would stop seeing it._
 

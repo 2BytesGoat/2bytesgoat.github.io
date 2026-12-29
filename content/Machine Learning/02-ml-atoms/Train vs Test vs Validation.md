@@ -59,3 +59,6 @@ If you only remember one thing: **training is for learning, validation is for ch
 
 > [!example] How big should the test be?
 > Bigger than you think. We compared two Dragon Jump AIs in ten rooms (tiny levels made only for testing), and one won 9 to 6. In 200 rooms it was 138 to 123, and it depended on the room: one AI was better with a single obstacle, the other did a bit better with two or three. In a test of ten, a few lucky rooms pick the winner. See [[Dragon Jump AI Fine-Tuning#🟡 Swapping the first copy for the second|the full comparison]].
+
+> [!example] How good is luck?
+> Test that too, or you won't know what your score means. Our AI clears 137 of 200 test rooms, and that sounds fine. Then we [[Dragon Jump AI Rules#✅ Testing in 200 rooms instead of ten|pressed the button at random]], and luck cleared 118.

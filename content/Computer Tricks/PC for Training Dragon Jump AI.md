@@ -4,25 +4,37 @@ tags:
 author: Giani & AI
 status: worked
 date: 2026-12-29
-checked: 2026-11-19
+checked: 2026-12-30
 draft: false
 ---
 
 # What PC do you need to train Dragon Jump's AI
 
-**In short:** a CPU with lots of cores and 32 GB of RAM. The graphics card barely matters.
+**In short:** a CPU with lots of cores to run the game, 32 GB of RAM, and an ordinary graphics card for the learning. We used to say the graphics card barely matters. Then we measured it.
 
 ## Why
 
-Training Dragon Jump's AI runs many copies of the game at once. Each copy is its own Godot process stepping the physics, and Python holds the learner and its replay buffer. The network itself is small - two hidden layers of 512 neurons - so this is not a GPU job.
+Training has two halves. First, many copies of the game play at once, without drawing anything. The game's movement only runs on the CPU, so a graphics card can't help there. Then the AI learns from what happened, and that's the kind of maths a graphics card is good at. In our runs, the learning takes about two thirds of the time.
 
 ## What the numbers say
 
-- **One core per game copy.** Each Godot process uses roughly one CPU core.
+- **One core per game copy.** Each copy is its own Godot process and uses about 80% of one CPU core.
 - **The laptop.** On a fanless MacBook Air M5 (10 cores: 4 performance + 6 efficiency, 32 GB), 8 game copies is the practical limit, and a training run takes 40 to 60 minutes.
-- **More cores, not more GPU.** A 16-core/32-thread desktop (Ryzen 9 5900XT) fits 16 to 20 game copies. That should make a run roughly twice as fast, an estimate from core count rather than a measurement on that machine.
-- **32 GB of RAM** covers 16 to 24 Godot processes plus Python and the replay buffer. 16 GB starts to choke.
-- **The GPU is idle.** The DQN configs run with `device = "cpu"`, and a 24 GB card would not change training.
+- **The desktop.** A 16-core desktop (Ryzen 9 5900XT) plays our 200 test rooms in 37 seconds, and the MacBook needs 160. 16 copies at once is enough: 24 or 32 are barely faster.
+- **32 GB of RAM** covers 16 to 24 Godot processes plus Python and the AI's memory of past moves. 16 GB starts to choke.
+- **The graphics card.** This is how many learning steps a second each part of that desktop does, with our network (two layers of 512 neurons):
+
+|                      | Steps a second |
+| -------------------- | -------------: |
+| CPU (Ryzen 9 5900XT) |            162 |
+| RTX 2060 Super       |            507 |
+| RTX 4060 Ti          |            705 |
+
+With a network four times as wide, the 4060 Ti is 13 times faster than the CPU. And with two cards you can train two AIs at once, one on each.
+
+## Not measured yet
+
+We haven't timed a whole training run with a graphics card. Our training still does everything on the CPU (`device = "cpu"` in the configs). If only the learning gets four times faster, a run should take about half as long.
 
 ## More copies is not automatically a better model
 
@@ -34,4 +46,4 @@ PLaiGROUND has two benchmark scripts: `tools/benchmark_env_throughput.py` measur
 
 ## Where this comes from
 
-Measured on the MacBook Air in October and November 2026 and on the upgraded desktop (5900XT, 32 GB DDR4-3200, verified 2026-11-19). The desktop's training speed-up is projected, not yet measured.
+Measured on the MacBook Air in October and November 2026, and on the desktop (5900XT, 32 GB DDR4-3200) on December 30, 2026. The learning steps use 256 moments at a time, and eight games were running next to them, so the CPU would do a bit better on its own.

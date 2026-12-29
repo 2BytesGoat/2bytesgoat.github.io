@@ -33,7 +33,7 @@ Earlier in the month the same box ran Inkling-2-Mini at 56.7 tokens/second. On t
 - **Don't split one model across both cards.** It measured 12 to 22% slower; the second card is more useful for a separate job (it can hold the vision projector).
 - **Expect driver fights.** On CachyOS the first decode crashed at `cudaGraphInstantiate` (an out-of-memory in the CUDA graph path). The quick test is `GGML_CUDA_DISABLE_GRAPHS=1`; the durable fix is moving to a smaller quant.
 - **It's a lab, not a replacement.** For hard work the cloud model was still cheaper and faster per token; the local one is for privacy, offline use and experiments.
-- **A 24 GB card would not have changed the training runs**; it only matters for models like this.
+- **A 24 GB card is for models like this.** Dragon Jump's own AI is tiny and fits on any card ([[PC for Training Dragon Jump AI]]).
 
 ## Tested on
 
