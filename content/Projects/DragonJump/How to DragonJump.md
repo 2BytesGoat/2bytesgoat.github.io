@@ -217,4 +217,4 @@ The **done** flag becomes true when the agent either reaches the exit or dies. F
 
 PLaiGROUND is where the real training code lives: random smoke test, NEAT, PPO, Double DQN, and the supervised distillation scripts that produced the AI bundled in the game. Start from the [README](https://github.com/2BytesGoat/PLaiGROUND/tree/neat) and the `experiments/` folder, where each experiment has a config and a written result.
 
-Want to see how far this can go - and where it broke? Read [[One Specialist Per Level]]: the story of how one AI was trained on all 16 levels and still couldn't beat 6 of 10 simple new rooms.
+Want to see how far this can go - and where it broke? Read [[One Specialist Per Level]]: the story of how one AI was trained on all 16 levels and still couldn't beat 6 of 10 simple new rooms. For every approach we tried and which ones to skip, read [[Dragon Jump AI Attempts]].

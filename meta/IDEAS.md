@@ -28,6 +28,10 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 - seeded → [[Linux - Firefox Crashes on Launch]] — Flatpak Firefox + NVIDIA EGL crash
 - seeded → [[Linux - Discord Screenshare Freeze]] — Discord screen share freezing the PC (Bazzite-era Linux fix)
 
+## Dragon Jump AI attempts (2026-12-30)
+
+- seeded → [[Dragon Jump AI Attempts]] — central list of every Dragon Jump AI attempt with Keep / Skip / Mixed verdicts, built from PLaiGROUND experiments 0000-0134 and the game repo's training archive. Read it before re-running a dead end.
+
 ## Course posts (Machine Learning)
 
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")

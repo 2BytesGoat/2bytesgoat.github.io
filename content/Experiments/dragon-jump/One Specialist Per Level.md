@@ -64,3 +64,5 @@ train on random rooms.
 ## Full notes and settings
 
 [Experiment 0130 in PLaiGROUND](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student)
+
+Every approach we tried, including the ones to skip: [[Dragon Jump AI Attempts]].

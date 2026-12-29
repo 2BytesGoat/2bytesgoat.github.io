@@ -1,0 +1,135 @@
+---
+tags:
+  - dragon-jump-experiments
+author: Giani & AI
+status: mixed
+date: 2026-12-30
+checked: 2026-12-30
+draft: true
+---
+
+# Dragon Jump AI attempts
+
+**In short:** every way we have tried to train the Dragon Jump AI so far, with a verdict on each. Read this before trying an idea again: the dead ends are here so we don't pay for them twice.
+
+## Verdicts
+
+- **Keep** - it worked; the AI uses it now.
+- **Mixed** - worked in part, or only after a fix.
+- **Skip** - tried and did not work. Don't retry without a new reason.
+- **Superseded** - was replaced by a later attempt; kept for history.
+- **Open** - not tried yet.
+
+## At a glance
+
+- **Keep:** NEAT route search, DDQN with a fixed update ratio, expert replay, one expert per level copied into one student, DAgger repair, the clean-start and held-jump contracts, `lean_stick` 191 with one-hot 957, 8x8 topology, worker pool cap, threaded physics, packed payloads.
+- **Skip:** PPO for 1-1, time-trial reward tweaks, plain lean DQN, multi-level retention, lean 188, 794 inputs, grid encoders, `action_repeat=2`, warm-start DDQN from a student, Rapier, Box2D v3, info v2, no-cosmetics.
+- **Mixed:** NEAT transfer after the first levels, high-mutation cleanup, feasible-start experts, single-route experts.
+- **Open:** temporal inputs, a wider view, dropping the specialists, test rooms first.
+
+## Terms
+
+- **Canonical**: the level's normal start.
+- **Coverage**: how many different starting cells the AI finishes from (the starts come from NEAT routes).
+- **Clean route**: a NEAT finish with few revisits and backtracks. Strict-clean is the normal gate; near-clean is the fallback.
+- **NEAT**: evolution of small networks, used here to find routes and start points.
+- **PPO, DQN, DDQN**: three ways to train a network by playing. PPO is policy gradient; DQN learns the value of jumping or not from past runs; DDQN is the double-estimator fix.
+- **Distillation**: train one network to copy the actions of several teachers.
+- **DAgger**: let the student play, ask the teacher what it would have done, retrain on those spots.
+
+## Training methods
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| NEAT route search | A few hundred networks played 1-1; the best were copied with small mutations. 452 clean routes by generation 25, best 1.6667 s (0000); the earlier 8x24 archive reached 2.15 s. It gave every level its start points. | **Keep** |
+| NEAT transfer from the previous level | 1-2 got its first 25 clean routes from the 1-1 population. 1-3 and 1-4 stalled at zero clean routes after 20 generations. 1-6 and 1-8 transferred almost immediately. | **Mixed** |
+| High-mutation cleanup after a stall | Found the first 1-3 finishers, 1-4 routes and 1-6/1-10 routes; on 1-7 it found routes but zero strict-clean ones. | **Mixed** |
+| Rebalance every 2 generations | One-shot rebalancing left 0 fast finishers in the live population. Rebalancing every 2 generations kept the speed tail and roughly doubled the clean archive (230 s for 8 generations, 0024). | **Keep** |
+| PPO clean-start (lean 188) | Learned 1-1 from NEAT starts: 225k steps gave 2.3167 s (0001), then the 1M run collapsed around 296k. The 400k and 500k checkpoints gave 2.15 s with 12/12 train and 8/8 holdout (0002, 0004) and held at 600k (0007). | **Skip** for 1-1: slower than DDQN and fragile |
+| Time-trial reward tweaks (PPO) | Three reward variants tried to prefer a 1.6-1.75 s route over the stable 2.15 s one. No speed gain in any (0008-0010). | **Skip** |
+| DQN clean-start, lean 8x8 | 1M steps: canonical timeout, 8/12 train, 7/8 holdout (0003). | **Skip** |
+| DDQN with a fixed update-to-data ratio and multi-step returns | Learned 1-1 at 1.8667 s; a 200k replay-buffer fine-tune brought it to 1.6167 s with 12/12 train and 8/8 holdout (0012, 0013). | **Keep** |
+| Multi-level DDQN (1-1 to 1-2 to 1-3) | Zero-shot 1-2 was 9.1167 s. Fine-tuning learned 1-2 and 1-3, but old levels regressed and canonical times jittered. Protected replay held the old levels better (0031). | **Mixed**; replaced by one expert per level |
+| One expert per level, copied into one student | NEAT finds the starts, a DDQN expert is trained per level, and one shared student is distilled from them. The bundled AI came from this. | **Keep** until the next retrain |
+| Expert replay for a new level | One-step replay from the NEAT routes plus a margin learned 1-4 in one DDQN run (4.4667 s at 1.555M, 0073) and 1-5 (3.1667 s at 1.655M, 0085). The plain 1-4 probe got 0/1 canonical and 1/11 train (0068). | **Keep** |
+| Feasible-start experts | 1-6 learned all 32 NEAT starts (4.60 s canonical, 32/32, 0099). 1-8 took six experiments (0106 to 0118) to reach 40/40 clean states at 4.4667 s. 1-10 reached 22/25 states; its 3.3336 s speed gate is still open. | **Mixed** |
+| Single-route expert (1-9) | 2.9500 s at 2.060360M, trained on one route with canonical-only starts (0122). Retention is partial: 3/9 levels finish, 2/9 pass their gate. | **Mixed**; accepted for 1-9 |
+| Distillation into one shared student | 216 routes, 29,081 decisions; one-hot 957 inputs, 512x512. Finishes 16/16 levels, 12/16 at the strict teacher time, 82.4833 s sum (0130). | **Keep** |
+| DAgger repair of a student | One round on 1-3 (698 transitions, 15 epochs) fixed 5.2333 to 3.2667 s: 13/16 strict, 80.2833 s sum (0134). Remaining misses: 1-8, 1-12, 1-14. | **Keep** for one bad level |
+| Warm-start DDQN from the student (1-14) | Every checkpoint timed out or died: the student's outputs are not calibrated Q-values (0133). | **Skip** |
+| Joint CNN on the 7x7 grid | Stopped at 200k after four 0/100 deterministic evals on 1-11. | **Skip** |
+| Frozen autoencoder / semantic MAE inputs | A 64-d encoder plus a 64x64 head cleared 100/100 at step 0 (3.8667 s autoencoder, 3.75 s semantic MAE); a 50k PPO fine-tune tied 3.8667 and the 100k eval regressed to 0/100. Teacher-only, never loaded by the game. | **Skip** for now |
+| 7x7 grid encoder diagnostic | Holdout 96.79% vs 96.89% flat, with 1-9/1-10/1-11 failures. | **Skip** |
+
+## What the AI sees
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| 58-value legacy inputs | 49 tile IDs plus 9 values. The old `student_obs58_256` model still loads and is the committed fallback (16/16, 78.583 s sum). | **Superseded** |
+| 754 multi-hot inputs | 7x7x15 grid plus a 19-value tail. PPO at 200k reached 1.6667 / 2.9667 / 5.2333 s on 1-1/1-2/1-3. | **Superseded** |
+| 794 sensor inputs | 1-1 2.1333 s, 1-2 3.0667 s; 1-3 not solved (0/1 canonical, 25/46 medium, 5/27 hard). A distilled 1-3 reached 3.9 s. | **Skip** |
+| Lean 188 | Raw state without the hold signals. 1-4 failed in two runs, e.g. 0/1 canonical, 1/11 train, 0/2 holdout (0048). | **Superseded** |
+| `lean_stick` 191 | 188 plus ceiling, jump-held and stick-active flags. Unlocked 1-4 and the whole expert chain. | **Keep** |
+| One-hot 957 over `lean_stick` 191 | The shipped student's input after fitted one-hot preprocessing. | **Keep** |
+| Temporal inputs (hold age, fall age, last action) | Not tried. The audit found the student holds jump too long and powerups are under-taught (1-2 deliberate cast examples per late level). | **Open** |
+| A wider view | Not tried. The grid shows 3 tiles each way; a full jump covers about 8. | **Open** |
+
+## Contract and timing
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| Clean-start reset | Reset from a grounded state snapshot: position, velocity, run clock, held powerups and dynamic world state. Fixed cell-only resets that zeroed the clock and inflated the time reward. | **Keep** |
+| Held-jump action contract | 1-4 was stuck at zero clean routes until the action could hold a jump and the observation showed ceiling and hold state (`legacy_stick` 61). The seeded search then hit its target in generation 1 (0038). | **Keep** |
+| Force-start, terminal death, fixed finish reward | The reset starts the run itself, a death ends the episode, and the finish reward is a fixed +500 with a clamped `gold_ratio` time term. | **Keep** |
+| `action_repeat=2` (2-frame control) | The 1-5 2-frame route collection stopped, and changing action repeat breaks the old-level anchor (0082, 0083). Stay at 4. | **Skip** |
+| Movement physics change (2026-12-19) | The unified fall curve dropped the bundled model from 16/16 to 6/16 levels. Every route and expert is tied to the physics it trained on. | A constraint: expect a full retrain after a movement change |
+
+## Speed of training
+
+| Attempt | What happened | Verdict |
+|---|---|---|
+| 8 agents per process | 8 was the throughput knee (792 decisions/s, vs 754 at 16 and 627 at 32). 16x2 won early short PPO runs; later 8x8 became the 754 PPO default: 2.30x faster in the loop, 1.63x end to end. | **Keep** |
+| Worker pool cap (`max_threads=1`) | Environment only, 8x8: 10,176 to 12,815 decisions/s (+25.9%). 105,600 PPO steps: 30.71 to 25.37 s (-17.4%). Training-only override, never in the game. | **Keep** |
+| Threaded 2D physics | +6-7% PPO end to end; training-only override. | **Keep** (training only) |
+| Packed multi-hot payloads | Pack time 1.33 to 0.27 s (-79%); 1,569 to 1,742-1,788 decisions/s at 16 agents. | **Keep** |
+| Info wire format v2 | 30k PPO smoke about 66.8 s vs 68.3 s: no measurable win. | **Skip** |
+| No-cosmetics training flag | +29% environment throughput at 16 agents, but neutral in the PPO A/B (median 39.71 vs 39.65 s). Off by default. | **Skip** |
+| Rapier 2D physics backend | -3.6% at 8x2, -4.9% at 8x8, 118/120 tests, plus a 159 MB extension. | **Skip** |
+| Box2D v3 backend | Parity at best (+6.4% at 8x8 with the worker cap, -1.3% at 8x2) and a crash on level teardown. | **Skip** |
+| Grid physics prototype | A prototype only, not the player backend. | **Open** |
+| NEAT parallelism benchmark | Ryzen 5 3600: 12 processes x speedup 12 is 15.1-15.6 s per generation. MacBook Air M5 on AC: 8 x 12 is 28.81 s per generation. Re-run on new hardware. | **Keep** |
+| Best measured training speed | About 4,160 steps/s on 1-1 (105,600 in 25.37 s), so 2.4M steps is about 10 minutes on a fixed level. New rooms are slower by an unknown amount. | A fact, not a verdict |
+
+## Per-level result
+
+| Level | Selected expert | Canonical | Coverage |
+|---|---|---:|---|
+| 1-1 | 0073 1.555M chain | 1.5667 s | 12/12 train, 8/8 holdout |
+| 1-2 | 0073 1.555M chain | 3.1500 s | 31/31 train, 20/20 holdout |
+| 1-3 | 0073 1.555M chain | 3.2667 s | 45/45 train, 23/23 holdout |
+| 1-4 | 0073 1.555M chain | 4.4667 s | 11/11 train, 2/2 holdout |
+| 1-5 | 0085 1.655M | 3.1667 s | canonical only; kept by a two-model chain |
+| 1-6 | 0099 1.815M | 4.6000 s | 32/32 feasible starts; speed gate 4.28 s open |
+| 1-7 | 0103 1.877432M | 5.2333 s | near-clean 10/10; all-success 18/20 |
+| 1-8 | 0118 1.960392M | 4.4667 s | strict-clean 40/40; all-success 106/107 |
+| 1-9 | 0122 2.060360M | 2.9500 s | single route; retention partial |
+| 1-10 | 0126 2.122840M | 5.3667 s | 22/25 eval states; speed gate 3.3336 s open |
+| 1-11 to 1-16 | early PPO teachers | - | never got a per-level DDQN expert |
+
+## Still open
+
+- **Drop the specialists.** Train one PPO network from scratch on random rooms plus the 16 levels, and pick the winner on rooms it has never seen. After a movement change that is one rerun instead of a rebuild of every expert. 2.4M steps is about 10 minutes on a fixed level. See the [game repo's research ideas](https://github.com/2BytesGoat/dragon-jump-remaster/blob/main/docs/future/research-ideas.md).
+- **Build the test rooms first** and never train on them.
+- **Score every saved model**, not only the last: on 1-6 the last save ran 7.25 s and an earlier one 4.57 s.
+- **Take `gold_ratio` out of the inputs**; only campaign levels have a gold time.
+- **Let the AI see further**, and give it the temporal inputs and powerup demonstrations.
+- **A cheap check first:** mirror the 16 levels left to right and run the current AI on them. Not run yet.
+- The AI idea drafts: [[Smallest Dragon Jump Brain]], [[NEAT for Architecture]], [[AI That Plays Like You]], [[Loss Landscape Population]].
+
+## Full notes
+
+- [PLaiGROUND experiments](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments) - 135 numbered experiments (0000-0134), October 2026. Each folder has a config and a written result.
+- [Game repo: training experiments archive](https://github.com/2BytesGoat/dragon-jump-remaster/blob/main/docs/archive/training-experiments-2026.md) - throughput, physics backends and the earlier teacher runs.
+- [[One Specialist Per Level]] - the story of the AI that shipped, and why it fails on new rooms.
+- [[PC for Training Dragon Jump AI]] - what hardware the training actually uses.
+- [[How to DragonJump]] - how to connect and train your own AI on the game.
