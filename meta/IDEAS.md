@@ -4,6 +4,30 @@
 > Move an idea to a real `draft: true` post when it earns a file; mark it `seeded → path`.
 > Statuses: `seed` (just an idea) · `seeded` (has a draft file) · `live` (published) · `dead` (don't want it).
 
+## Picked from the diary for short entries (2026-12-30)
+
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary.
+
+### AI ideas (`content/Experiments/ai/`)
+
+- seeded → [[Loss Landscape Population]] — map the loss landscape with a crowd of networks, then let the map pick what to train next
+- seed — Let NEAT pick the network's shape, then train the weights normally
+- seed — The smallest Dragon Jump brain (like the 154-byte digit classifier)
+- seed → follow-up to [[TrolleyProblem-Jev]]: a fine-tuned 1B model as the trolley judge
+- seed — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature: ask Giani first)
+- seed — the robot pet that learns to stand up after a bonk (from a work folder: ask Giani if it is his to share)
+- seed — Mario Kart Live cars for teaching self-driving
+
+### Tech notes (`content/Computer Tricks/`)
+
+- seed — what PC you need to train Dragon Jump's AI (CPU cores, not a big graphics card)
+- seed — a local coding model on two ordinary graphics cards
+- seed — talking to your coding agent by voice, with the voice stack on your own PC
+- seed — trimming a coding agent's memory (tool output was 51-89% of the tokens)
+- seed — the arcade: Joy-Con input, the Docker contract simulator, the fixes
+- seeded → [[Linux - Firefox Crashes on Launch]] — Flatpak Firefox + NVIDIA EGL crash
+- seed — Discord screen share freezing the PC (Bazzite-era Linux fix)
+
 ## Course posts (Machine Learning)
 
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
@@ -13,7 +37,7 @@
 - seed — Stacking states / giving the AI memory of the last N frames (Session 5)
 - seed — Optimizers (SGD → Adam) — Session 4 mentions optimisers, no dedicated post
 - seed — [[Using Machine Learning Models]] is a TODO stub: needs "difference between ML recipe and ML model"
-- seed — Gradient descent intuition: "sliding weights downhill on the loss" (Loss Functions promises this)
+- seeded → [[Loss Landscape Population]] (AI idea entry) — gradient descent intuition: "sliding weights downhill on the loss" (Loss Functions promises this)
 
 ## LLM track (resurrected from archive/LLMs)
 
@@ -40,7 +64,8 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 
 ## Site / meta
 
-- live — meta/ standards folder (VOICE, POST-TEMPLATE, IDEAS, RESTRUCTURE)
+- live — meta/ standards folder (VOICE, PERSONA, POST-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
+- live — author labels on every page (`author: Giani | Giani & AI | AI`), see [ENTRIES.md](ENTRIES.md)
 - seed — Prev/next footers across all course posts (path integrity sweep)
 - seed — Tag consolidation: several canonical tags floating around (intro-to-ai, ai-foundations, ai-practice, classical-ml, deep-learning) — pick one scheme
 - seed — Custom 404 copy (Quartz generates one; make it a goat-themed one)

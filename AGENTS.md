@@ -1,66 +1,89 @@
 # AGENTS.md — 2bytesgoat.github.io
 
-This repo is Giani's public blog (Quartz 4, deployed to 2bytesgoat.com via GitHub Actions on push to `v4`).
-Agents (opencode, Cline, anything that reads this file): follow the rules below before touching anything.
+This repo is Giani's public blog (Quartz v5, deployed to 2bytesgoat.com by GitHub Actions on push
+to `v5`). Agents (opencode, Cline, anything that reads this file): follow these rules before
+touching anything.
 
 ## Repo map
 
-| Path | What it is | Buildable? |
+| Path | What it is | Built into the site? |
 |---|---|---|
-| `content/` | The actual site. Course posts, projects, CV series. | ✅ built by Quartz |
-| `content/Assets/` | Images/gifs — **never move or delete**, Obsidian embeds (`![[file]]`) resolve against it | ✅ |
-| `meta/` | Writing standard docs (for agents + Giani, never published) | ❌ not in `content/` |
-| `thoughts/` | Brain dump: `INBOX.md`, interview transcripts. **Public on GitHub** (repo is public!), just not built into the site | ❌ in `ignorePatterns` |
-| `archive/` | Old content kept for reference, never built | ❌ |
-| `docs/`, `quartz/` | Upstream Quartz docs + engine | don't touch unless asked |
+| `content/` | The actual site: course lessons, entries, projects, CV series | ✅ |
+| `content/Assets/` | Images and gifs. **Never move or delete**; `![[file]]` embeds resolve against it | ✅ |
+| `content/Experiments/ai/` | Short AI idea entries (`meta/ENTRIES.md`) | ✅ |
+| `content/Experiments/dragon-jump/` | Short Dragon Jump experiment entries | ✅ |
+| `content/Computer Tricks/` | Short tech notes (fixes, setups) | ✅ |
+| `meta/` | Writing standards and plans for agents + Giani | ❌ never published, **public on GitHub** |
+| `thoughts/` | Brain dump (`INBOX.md`). Not built, but **public on GitHub** | ❌ |
+| `docs/`, `quartz/` | Upstream Quartz docs and engine | ❌ don't touch unless asked |
 
-## Build & verify
+## Read before writing
 
-- `npx quartz build` — must end clean: no broken wikilink/image warnings, correct file count
-- `npm run check` — tsc + prettier (pre-existing `ExplorerBurger.tsx` TS errors are NOT yours to fix)
-- `npm run format` — prettier sweep; **only stage files you intended to touch** (the sweep
-  reformats unrelated files — revert those with `git checkout --`)
-- `draft: true` posts are hidden from **all** builds including local `--serve` (RemoveDrafts filter)
+1. `meta/VOICE.md` — how Giani writes (long posts and the contract).
+2. `meta/PERSONA.md` — who is writing, for whom, boundaries.
+3. `meta/ENTRIES.md` — the short-entry format, author labels, status values and diary rules.
+   Read this for any page under `Experiments/**` or `Computer Tricks/**`.
+4. `meta/POST-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
+
+## Labels: who wrote what
+
+Every page shows who wrote it. Put `author:` in the frontmatter, one of exactly three values:
+
+- `Giani` — he wrote it. May say "I", uses the voice in `VOICE.md`.
+- `Giani & AI` — his idea or notes, written up by AI.
+- `AI` — written by AI from logs, notes or papers, checked by him before it ships.
+
+`Giani & AI` and `AI` entries use plain, short sentences: no "I", no guessed feelings, no voice
+tics. When touching an old post, add `author:`; if you don't know who wrote it, ask him. Do not
+guess.
+
+## Short entries (the default for new pages)
+
+One idea, fix or experiment per page, in `meta/ENTRIES.md`'s shape. They have to stand on their
+own: explain every term, give the setup, the numbers and why, and end with the next step.
+
+- AI ideas: `content/Experiments/ai/` with `status: not tried | trying | stopped`.
+- Experiments: `content/Experiments/dragon-jump/` with `status: worked | didn't work | mixed | stopped`
+  and a `checked:` date.
+- Tech notes: `content/Computer Tricks/` with `status: worked` (or `stopped`) and `checked:`.
+
+Every number comes from a run log, experiment folder, diary note or linked paper, and the page
+says which. Unknown means "we don't know", never a guess.
 
 ## Content conventions
 
-- Filenames: **Title Case** (`Linear Regression.md`, not `linear-regression.md`)
-- One canonical wikilink target per concept, Title Case
-- Frontmatter: one canonical tag, deliberate `draft` flag, `date: YYYY-MM-DD`
-- Before writing any post: read `meta/VOICE.md` (how to write) and `meta/PERSONA.md` (who's writing, for whom)
-- When ghostwriting in Giani's voice (posts, bites, replies): also read `meta/FINGERPRINT.md` (sentence-level style spec) — never fake typos, respect the register table
-- Posts grow through the pipeline: `thoughts/INBOX.md` → `meta/IDEAS.md` → `draft: true` seed → definition-of-done → ship
+- Filenames: **Title Case** (`Linear Regression.md`). A platform prefix is fine for tricks
+  (`Linux - Firefox Crashes on Launch.md`).
+- One canonical wikilink target per concept, Title Case; full paths only where two pages share a
+  name. Check every wikilink you add resolves to a file (or page) in `content/`.
+- Frontmatter: `author`, one canonical `tags` entry, a deliberate `draft` flag, `date: YYYY-MM-DD`.
+  `draft: true` hides the page from every build, including `npx quartz build --serve`.
+- **New pages always start as `draft: true`.** Only Giani flips it to `false`.
+- Posts grow through the pipeline: `thoughts/INBOX.md` → `meta/IDEAS.md` → `draft: true` →
+  definition-of-done → he publishes.
 
-## ⚠️ Personal-content routing rule (the important one)
+## Personal content: routing rule
 
-This repo is **public on GitHub**. The `../diary/` vault (separate repo) is where genuinely
-private material lives — but agents don't read or touch `../diary` unless explicitly asked
-in that session.
+This repo is **public on GitHub**.
 
-**If something is too personal for a public post, do not leave it in this repo at all**
-(not even in `thoughts/` — that's public-on-GitHub, only unlisted from the site).
-Instead: **write it as a diary entry** — `../diary/thoughts/YYYY-MM-DD.md` — and keep only
-the public-safe version here. When in doubt, draft in diary first, then redact outward.
+- **No personal posts.** The site does not carry feelings pieces, vents, diary excerpts or mock
+  interviews. If something is too personal for a public page, it does not belong in this repo at
+  all, not even in `thoughts/` or as a draft.
+- The diary lives in a separate private vault on Giani's other PC (SSH host `cachyos`,
+  `~/Documents/other/diary`). Agents read it only when he asks in that session, never write to
+  it, and follow its own `AGENTS.md` while reading.
+- From the diary only what he picked comes over, rewritten in our own words as a plain entry.
+  Nothing is copied. No people, employers, addresses, LAN IPs, tokens, health or family material.
+  Work-folder ideas only after he confirms they are his to share.
+- `thoughts/` is public on GitHub. Never put private material there.
 
-### ✅ Blog-safe personal content
+## Build, verify and publish
 
-- Career lessons, jank-wins, "I built this" stories
-- ADHD solidarity ("you're not alone, it's hard af, but I believe in you")
-- Goofiness, memes, community/TAGAP stories
-- Anonymized work lessons (no employer names, no politics)
-- Founding story: audience-builder, "hard shouldn't be this hard", "be the friend I needed"
-
-### 🔒 Diary-only (never migrates to this repo, not even `thoughts/`)
-
-- Family/trauma/history, bullying, `#thorn`-tagged anything
-- Medical (meds, burnout history), finances (mortgage etc.)
-- Relationship details, workplace politics/credit wounds
-- Mentor names (nenea Ionica / Vali / Paul — recorded verbatim only in blog `thoughts/interview-*.md`, never in `content/`)
-- The diary exists entirely in its own repo; it is never a source for public posts unless Giani explicitly approves a sanitized extract
-
-### Voice guardrails (from meta/PERSONA.md)
-
-- GenAI: skeptic with taste — punch at hype culture, never at people exploring tools or artists hurt by it
-- Self-deprecation is the signature; never brag straight
-- "May not be the best, but it should get you started" — practitioner, not guru
-- Sign-off "Peace 🐐"; humor budget 0–2 jokes per course post (3 max personal/build-logs)
+- `npx quartz build` — must end clean: no broken wikilink or image warnings, right file count.
+  Needs `node_modules` (`npm install`); if dependencies are not installed, say so and list every
+  wikilink you added or changed instead.
+- `npm run check` — tsc + prettier (pre-existing `ExplorerBurger.tsx` TS errors are not yours).
+- `npm run format` — prettier sweep; **only stage files you meant to touch**.
+- **Pushing to `v5` publishes the live site.** Commit locally and leave the push for Giani, or ask
+  him first. Never push someone's diary material or an unreviewed `draft: false`.
+- One commit per change, clear message. Don't squash unrelated edits into it.
