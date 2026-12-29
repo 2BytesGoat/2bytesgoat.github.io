@@ -3,7 +3,7 @@ tags:
   - computer-tricks
 author: AI
 draft: false
-date: 2026-12-30
+date: 2026-12-29
 ---
 
 # Firefox crashes on launch (Flatpak + NVIDIA)

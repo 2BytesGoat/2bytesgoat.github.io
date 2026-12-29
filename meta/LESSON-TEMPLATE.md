@@ -81,7 +81,7 @@ date: { YYYY-MM-DD }
 - Forward: [[{next lesson}]]
 ```
 
-## Lesson map (2026-12-30)
+## Lesson map (2026-12-29)
 
 Live: 0 (in this page), 1, 3, 4, 5, 6. Planned: 2, 7, 8. Details in [[Guides]].
 

@@ -9,7 +9,7 @@
 - Guides.md: fix broken link `[[Understanding Loss Functions]]` → `[[Loss Functions]]`; add missing `[[Random Forest]]` link (Session 3)
 - Guides.md: trim Sessions 5+ placeholders — move topics to `meta/IDEAS.md` (posts don't exist yet)
 - Rename `Picking the right AI.md` → `Picking the Right AI.md` (Title Case, matches inbound wikilinks)
-- ~~Delete empty `content/.gif.md` (it builds a junk page)~~ done 2026-12-30
+- ~~Delete empty `content/.gif.md` (it builds a junk page)~~ done 2026-12-29
 - Rewrite `content/index.md` around three doors (ML crash course / CV series / Projects)
 - archive/: group by era (`2024-ml/`, `2024-llms/`); mark Rewrite Blueprint superseded by this folder
 - Demo retrofit of the standard on ONE post (suggested: Loss Functions) once the standard is approved

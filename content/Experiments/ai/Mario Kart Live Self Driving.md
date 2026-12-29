@@ -3,7 +3,7 @@ tags:
   - ai-ideas
 author: Giani & AI
 status: not tried
-date: 2026-12-30
+date: 2026-12-29
 draft: false
 ---
 
@@ -46,4 +46,4 @@ One car, one track, one behaviour: lane following, demoed in two evenings of wor
 
 ## Full notes
 
-Recorded as an idea on 2026-12-30, after the workshop and competition experience with Dragon Jump.
+Recorded as an idea in December 2026, after the workshop and competition experience with Dragon Jump.
