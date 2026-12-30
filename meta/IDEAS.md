@@ -15,6 +15,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 - seeded → [[Smallest Dragon Jump Brain]] — the smallest Dragon Jump brain (like the 154-byte digit classifier)
 - seeded → [[Trolley Judge Tiny Model]] — follow-up to [[TrolleyProblem-Jev]]: a fine-tuned 1B model as the trolley judge
 - seeded → [[AI That Plays Like You]] — an AI that plays like you, and a blind test to tell it apart (reveals a planned game feature; Giani OK'd the draft 2026-12-29)
+- seeded → [[Learn Where Models Disagree]] — Giani's idea: line up how several AIs see the world, and learn where they contradict each other; for distilling models and for driving (2026-12-30)
 - dead — robot pet (skipped by Giani 2026-12-29)
 - seeded → [[Mario Kart Live Self Driving]] — Mario Kart Live cars for teaching self-driving
 
@@ -36,6 +37,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 ## Course posts (Machine Learning)
 
 - live → [[Transfer Learning]] — a general page other posts can link to (2026-12-30)
+- seeded → [[JEPA]] — the general page, links to [[Learn Where Models Disagree]]: publish the two together, then add JEPA to the shelf in `Guides.md` (2026-12-30)
 - live → [[LoRA]] — the general page next to [[Transfer Learning]] (2026-12-30)
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
 - seed — Running a single-layer network in PyTorch (Session 4 gap: hands-on first DL training loop)
