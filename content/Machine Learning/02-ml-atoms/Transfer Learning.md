@@ -33,6 +33,8 @@ Now you want it to recognise flowers. The last part is useless, but flowers have
 
 You can also combine them: freeze first, then fine-tune once the new part works.
 
+For really big models there's something in between: [[LoRA]] freezes the whole model and trains a small add-on next to it.
+
 ## When to use it
 
 - you have little data, but someone already trained a model on a lot of similar data
