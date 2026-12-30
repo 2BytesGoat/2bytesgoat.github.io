@@ -32,10 +32,10 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 
 - seeded → `content/Experiments/dragon-jump/attempts/` — everything tried for the Dragon Jump AI: a main page (what we did, what worked, what didn't, what's left) and seven sub-pages in plain words. Built from PLaiGROUND experiments 0000-0134 and the game's training notes. Read it before re-running a dead end; how to add to it is in [ENTRIES.md](ENTRIES.md) § Attempts pages.
 - seeded → [[Hiding the Level From the AI]] — the AI does as well on a new level without seeing it, so it learned the levels by heart (AI's test, 2026-12-30). What it means for the inputs is on the attempts pages.
-- seeded → [[Transfer Learning]] — going on from a trained AI instead of starting from zero, and giving it new inputs (2026-12-30)
 
 ## Course posts (Machine Learning)
 
+- seeded → [[Transfer Learning]] — a general page other posts can link to (2026-12-30). The links to it on live pages, and our results on the fine-tuning page, wait on the local branch `transfer-learning-links`: merge it when the page goes live.
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
 - seed — Running a single-layer network in PyTorch (Session 4 gap: hands-on first DL training loop)
 - seed — Adding hidden layers / MLP (Session 5: why activations matter, multilayer perceptron)

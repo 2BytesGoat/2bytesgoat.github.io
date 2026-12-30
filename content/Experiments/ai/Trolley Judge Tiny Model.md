@@ -22,7 +22,7 @@ The judge also has a personality (utilitarian, bureaucrat, soft-hearted) that nu
 
 ## The idea
 
-Fine-tune an open model of about 1 billion parameters to do the judging, and export it to ONNX so it can run on a player's PC from inside the game.
+[[Transfer Learning|Fine-tune]] an open model of about 1 billion parameters to do the judging, and export it to ONNX so it can run on a player's PC from inside the game.
 
 - Train it on the labels from the existing judge and the curated fixture, so it learns the same scale and the same card-reading task.
 - Make it answer in Jev mode: one token per field from the fixed list, keeping the probabilities that come with each pick.
