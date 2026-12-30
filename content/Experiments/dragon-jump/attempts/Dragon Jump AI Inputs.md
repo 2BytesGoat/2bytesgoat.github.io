@@ -15,7 +15,7 @@ draft: false
 
 The AI gets no picture, only numbers, and that's hard to imagine. So we took one moment on level 1-4 and drew it three times: the way you see it, and twice using only the numbers an AI gets. The dragon is about to jump over a pit of spikes.
 
-![[what-the-ai-sees.png|The same moment three times: the game, what the AI in the game sees, and what the new AI sees]]
+![[what-the-ai-sees.png|The same moment three times: the game, what the AI in the game sees, and what the new AI sees|1480x2188]]
 
 - **Squares:** what's in each of the 49 squares around the dragon. The light ones are solid, the red ones are spikes.
 - **Blue:** the feelers. Each line says how far away the first thing is in that direction. A white dot is something solid, a red one is something that hurts.
@@ -27,11 +27,11 @@ The AI in the game sees where the spikes start, but not where they end. The new 
 
 When the dragon runs left, the new AI gets everything flipped, so ahead is always on the right. This is level 1-7, just before a pit on the left. To the AI it looks almost like the pit above, so what it learned there works here too.
 
-![[what-the-ai-sees-flipped.png|The dragon runs left towards a pit, and the AI sees the same pit on its right]]
+![[what-the-ai-sees-flipped.png|The dragon runs left towards a pit, and the AI sees the same pit on its right|1480x1462]]
 
 And this is a whole run on level 1-4, at half speed. The AI gets a new look 15 times a second, and all it ever answers is whether to hold jump.
 
-![[what-the-ai-sees-run.webp|A whole run on level 1-4: the game above, what the new AI sees below]]
+![[what-the-ai-sees-run.webp|A whole run on level 1-4: the game above, what the new AI sees below|804x736]]
 
 ## What it should see
 
@@ -84,7 +84,7 @@ The AI can get a number and still ignore it. So we checked which parts of its li
 
 We expected the feelers that point down to be useless, because the squares already show what's below. So we tried all 16, one at a time:
 
-![[which-feelers-it-uses.png|The dragon with its 16 feelers. Only two are thick, the ones that point ahead and down, and each of them costs about 6 rooms in a hundred|440]]
+![[which-feelers-it-uses.png|The dragon with its 16 feelers. Only two are thick, the ones that point ahead and down, and each of them costs about 6 rooms in a hundred|440x496]]
 
 Two of them do most of the work: the ones that point ahead and down, to where the dragon is going to land. They only matter while it's still going up. That's when it usually lets go of jump, and that decides how far it flies. And they matter because they're long. What they see beyond the squares is worth three times as much as what they see inside them.
 

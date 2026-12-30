@@ -129,6 +129,12 @@ img[alt="drawing"] {
   margin: auto;
 }
 
+// A picture with its size written down (![[file|text|1480x800]]) keeps its place free until it has
+// loaded. Without that, a link to a section below it lands too high.
+img[width][height] {
+  height: auto;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
