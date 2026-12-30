@@ -5,11 +5,48 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
-**In short:** the AI doesn't look at the screen. 15 times a second the game sends it a list of numbers about what's around the dragon, and it answers "hold jump" or "don't". This page is about what goes on that list. The one we use today has 191 numbers.
+**In short:** the AI doesn't look at the screen. 15 times a second the game sends it a list of numbers about what's around the dragon, and it answers "hold jump" or "don't". This page is about what goes on that list. The AI in the game today gets 191 numbers. In December we tried 28 other lists, and the best ones do a lot better.
+
+## What it should see
+
+We trained the same AI with different lists, three times each, always from zero and always in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]]. Then each one got one try at about 1,400 rooms it had never seen. This is how many it cleared:
+
+| What it sees                                                                               | New rooms cleared |
+| ------------------------------------------------------------------------------------------ | ----------------: |
+| Only the dragon and the way to the exit                                                    |               39% |
+| The list the AI in the game uses                                                           |               72% |
+| [[Dragon Jump AI Inputs#✅ A shorter list\|A cleaned-up list]], 3 tiles in every direction |               77% |
+| [[Dragon Jump AI Inputs#✅ Seeing further\|The same, but it sees further ahead]]           |     **83 to 86%** |
+
+So the short answer: **let it see further, and always show it the level in the direction it's running.** You need both. The dragon runs left almost as often as right, so we flip what the AI sees and "ahead" is always on the same side. This is the cleaned-up list with and without those two:
+
+|                              | 3 tiles in every direction | 12 tiles ahead |
+| ---------------------------- | -------------------------: | -------------: |
+| Left is left, right is right |                        74% |            75% |
+| "Ahead" is always one side   |                        77% |        **86%** |
+
+Each one alone does almost nothing. Together they're worth 12 points. Our guess is that without the flip, a bigger window mostly means more to learn twice.
+
+Everything else we took away made a small difference or none:
+
+| We took away                                                                                | New rooms cleared | Winding caves only |
+| ------------------------------------------------------------------------------------------- | ----------------: | -----------------: |
+| nothing                                                                                     |               86% |                62% |
+| which way the exit is                                                                       |               82% |                48% |
+| the power-ups it holds                                                                      |               82% |                58% |
+| its speed                                                                                   |               85% |                60% |
+| touching the floor, a wall, the ceiling                                                     |               85% |                61% |
+| how far into a jump it is                                                                   |               85% |                61% |
+| [[Dragon Jump AI Inputs#🟡 Whether it can still jump in the air\|the free jump in the air]] |               85% |                61% |
+| [[Dragon Jump AI Inputs#🟡 Where in the square the dragon is\|where in the square it is]]   |               85% |                64% |
+
+Training has luck in it, so don't read too much into small gaps. The three AIs with the list from the game cleared 68%, 70% and 80%, although everything but the luck was the same. A gap of less than about 3.6 points could be nothing.
+
+_Details: PPO, 8 million decisions per AI, 78 AIs. The caves nobody could finish don't count. December 30, 2026._
 
 ## 🔁 58 numbers: the tiles and a few facts
 
@@ -59,7 +96,7 @@ _Details: `lean_stick`, experiments [0053](https://github.com/2BytesGoat/PLaiGRO
 
 That fits what we see in new rooms. The AI gets past every two-tile wall, and trips over single blocks and spikes. The old 20 feelers started just as high, but they fanned out, so a few of them pointed down at the block.
 
-We'll move them in the next round of training. The AI in the game learned with them at this height, so moving them now would only show it things it doesn't know. And it wouldn't be enough: when we made the feelers see a block right in front, the AI still jumped only 27% of the time.
+In the [[Dragon Jump AI Inputs#✅ Seeing further|new lists]] they start at the dragon's middle. The AI in the game learned with them at this height, so moving them there would only show it things it doesn't know. And it wouldn't be enough: when we made the feelers see a block right in front, the AI still jumped only 27% of the time.
 
 _Details: the rays start 16 pixels above the ground, and a tile is 16 pixels. Counted in the recordings of experiment [0130](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student), December 30, 2026._
 
@@ -81,45 +118,59 @@ _Details: a joint CNN (October 2026) and the grid encoder in experiment [0130](h
 
 _Details: a frozen autoencoder, and a masked one, October 2026._
 
-## 💡 A bit of memory
+## 🟡 A bit of memory
 
-**Not tried yet.** The AI only sees this moment. It doesn't know how long it has been holding jump, how long it has been falling, or what it pressed just before. When we watched it play, it held jump for too long and almost never used a power-up on purpose. Most of that it copied from the AIs it learned from, but three extra numbers would at least let it tell those moments apart. We'd try the other ideas on this page first, because the list already says how far into a jump it is and whether jump is held.
+**Hardly helped.** The AI only sees this moment. When it runs in circles it has no way of knowing, and in the winding caves that's how half of the failures we looked at end. So we gave it one number to remember: how long ago it last got closer to the exit. The two AIs with that number clear 90% of new rooms, and the three without it 89%. That's too close to call. For now it's enough to [[Dragon Jump AI Rules#✅ When it's stuck, let it gamble|let it gamble when it's stuck]].
 
-_Details: [what we saw when we watched it play](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-31-student-hold-and-powerups.md)._
+There are other things it could remember, and we haven't tried those: how long it has been holding jump, how long it has been falling, and what it pressed just before.
 
-## 💡 Seeing further
+## ✅ Seeing further
 
-**Not tried yet.** It sees 3 tiles in every direction, and most jumps land further away than that. We measured 326 jumps in the recordings. When the dragon took off, 77% of the landing spots were outside what the AI could see, and a quarter were more than 8 tiles away. The feelers do reach 8 tiles, but only along eight straight lines.
+**Worked, and it's one of the biggest steps we've made.** The AI in the game sees 3 tiles in every direction, and most jumps land further away than that. In 326 recorded jumps, 77% of the landing spots were outside what it could see when the dragon took off.
 
-## 💡 Hiding the medal clock
+So we let it see further, in three ways:
 
-**Not tried yet.** One of the numbers compares the run with the level's gold medal time. Levels that people build have no gold time, so there the AI gets a made-up 10 seconds. It can also learn "jump when the clock says so" instead of "jump when there's a spike".
+- **A bigger window:** 12 tiles ahead, 4 behind, and 6 up and down.
+- **Feelers:** the small window, plus 16 straight lines that say how far away things are, up to 12 tiles.
+- **Ground heights:** the small window, plus how high the ground and the ceiling are in each of the next 14 columns, and whether they hurt.
 
-We've seen signs of that. With a block right in front of it, the AI jumps 10% of the time when the run has just started, and 29% when the run is old. In new rooms with a single block it either got past it right away, or got stuck and only made it after 9 to 20 seconds.
+All three clear 83 to 86% of new rooms, against 77% with the small window alone. The big window was the best and the steadiest. The feelers had one bad training out of three. Using two of them at once didn't help, and an even bigger window (16 ahead, 9 up and down) did a little worse, 83%.
 
-There's a catch. The clock is also what makes the AI's second try different from its first. When we set it back to zero at every try, the AI got through 2 rooms after dying, instead of 36. Our first AI had no clock at all, and after dying it did exactly the same thing again, every time. So without the clock, the AI needs a bit of luck after a death: sometimes it should press the button it finds second best.
+It only works together with [[Dragon Jump AI Inputs#✅ Always running the same way|always running the same way]].
 
-_Details: the input is called `gold_ratio`. The points can keep using it, only the AI would stop seeing it._
+Then we gave the best ones four times as much practice, and one more list: the small window with the feelers, the ground heights and the next eight steps of the way to the exit. That's 440 numbers, and it did best in the winding caves and with bounce pads. Over all rooms the good lists are within a point of each other now, at 88 to 89%. The list from the game got to 82%, so more practice alone doesn't fix it.
 
-## 💡 A shorter list
+_Details: 1,345 inputs for the window, 361 with the feelers, 388 with the ground heights. In the game, all of them need about half as long to think as today's AI. The longer trainings had 30 million decisions, and rooms with bounce pads in the practice._
 
-**Only tried on recordings.** Of the 957 numbers the AI gets, 376 never changed once while it was learning, so it learned nothing from them. Another 98 are a rotation and a timer for every square, and only bounce pads and vanishing blocks need those. When we swapped them for random ones, fewer than 1% of its decisions changed.
+## ✅ Hiding the medal clock
 
-So we [[Dragon Jump AI Speed#✅ Trying inputs out on recordings|tried a cleaned-up list on the recordings]]: no clock, no feelers, no rotations and timers, and tiles that do the same thing grouped together. With 310 numbers it did slightly better than the full list on levels it knew, 86% of the right buttons against 82%. On a new level it was [[Hiding the Level From the AI|no better and no worse]].
+**Worked, it's gone.** One of the numbers compares the run with the level's gold medal time. Levels that people build have no gold time, so there the AI gets a made-up 10 seconds. It also learned to jump by the clock instead of by what's in front of it: with a block right ahead, it jumps 10% of the time when the run has just started, and 29% when the run is old.
 
-_Details: this list also leaves out the power-ups the dragon holds, because the recordings barely have any. A list for the game needs them back._
+An AI without the clock does just as well, 86% of new rooms against 85% with it. There was one catch. The clock was also what made its second try different from the first, so without it, it needs [[Dragon Jump AI Rules#✅ When it's stuck, let it gamble|a bit of luck when it's stuck]].
 
-## 💡 Always running the same way
+_Details: the input is called `gold_ratio`._
 
-**Only tried on recordings.** The dragon runs left 40% of the time, so the AI has to learn everything twice. If we flip what it sees whenever the dragon runs left, everything it learns counts for both directions. That would also do the job of [[Dragon Jump AI Randomness#💡 Flipping the levels|flipping the levels]].
+## ✅ A shorter list
 
-## 💡 Where in the square the dragon is
+**Worked.** Of the 957 numbers the AI in the game gets, 376 never changed once while it was learning. So we cleaned up: no clock, no rotations and timers for every square, and one question for all the tiles that do the same thing. For each square the AI now gets six answers: is it solid, does it hurt, is it crumbling and how soon, is it a power-up, a bounce pad, or the exit.
 
-**Not tried yet.** The AI knows which square the dragon is in, but not where in that square. At full speed the dragon crosses almost a whole square between two decisions. So at the edge of a pit, "there's still room" and "jump now" can look exactly the same.
+With the same small window, that took it from 72% of new rooms to 77%, with a third of the numbers. That's a small step, and part of it may be luck. But it makes room for the big one, [[Dragon Jump AI Inputs#✅ Seeing further|seeing further]].
 
-## 💡 Whether it can still jump in the air
+We had tried a list like this [[Dragon Jump AI Speed#✅ Trying inputs out on recordings|on recordings]] first, and there it was a little better too.
 
-**Not tried yet.** When the dragon runs off a ledge it gets one free jump in the air. Nothing on the list says whether it still has it.
+## ✅ Always running the same way
+
+**Worked, and it costs nothing.** The dragon runs left 40% of the time, so the AI had to learn everything twice. Now we flip what it sees whenever the dragon runs left. To the AI, "ahead" is always on the same side, and everything it learns counts for both directions.
+
+Without this, an AI with the big window clears 75% of new rooms instead of 86%. With the small window it hardly matters, 74% against 77%.
+
+## 🟡 Where in the square the dragon is
+
+**Made no difference we could measure.** The AI in the game knows which square the dragon is in, but not where in that square. At full speed the dragon crosses almost a whole square between two decisions, so at the edge of a pit "there's still room" and "jump now" can look exactly the same. It sounded important. But without it the AI clears 85% of new rooms, and with it 86%. We keep it anyway, it's only two numbers.
+
+## 🟡 Whether it can still jump in the air
+
+**Made no difference we could measure.** When the dragon runs off a ledge it gets one free jump in the air, and nothing on the old list says whether it still has it. With that one extra number the AI clears 86% of new rooms, and without it 85%.
 
 ---
 

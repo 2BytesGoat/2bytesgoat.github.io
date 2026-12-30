@@ -5,11 +5,11 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
-**In short:** an AI that always starts from the same spot learns one run by heart. If it lands one tile off, it's lost. So we mix things up: where it starts, which buttons it presses, and - not yet - the levels themselves.
+**In short:** an AI that always starts from the same spot learns one run by heart. If it lands one tile off, it's lost. So we mix things up: where it starts, which buttons it presses, and - what helped the most - the levels themselves.
 
 ## ✅ Starting from the middle of a level
 
@@ -59,17 +59,34 @@ _Details: epsilon-greedy exploration, experiments [0012](https://github.com/2Byt
 
 _Details: random seeds, experiment [0130](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0130_distill_campaign_student)._
 
-## 💡 Flipping the levels
+## ✅ Flipping the levels
 
-**Not tried yet.** Mirror the 16 levels left to right and you have 32. There may be an easier way to get the same thing: [[Dragon Jump AI Inputs#💡 Always running the same way|flip what the AI sees]] whenever the dragon runs left.
+**Worked, we use it.** Mirror a level left to right and you get a second one for free. We do it in two ways: half of the random rooms are mirrored, and the AI [[Dragon Jump AI Inputs#✅ Always running the same way|sees everything as if the dragon always ran to the right]]. We only measured the second one. Without it, the AI clears 75% of new rooms instead of 86%.
 
-## 💡 Random rooms
+## ✅ Random rooms
 
-**Not tried yet, and it's the plan for the next round.** A program builds small rooms that can always be finished, a new one every time, so there's nothing to learn by heart. We also keep a set of test rooms the AI never practises on, and pick the AI that finishes the most of those.
+**Worked, and better than we hoped.** We used to train an AI on our 16 levels, and it [[Hiding the Level From the AI|learned them by heart]]. So we turned it around. A program builds small rooms out of the same pieces our levels are made of, and the AI gets a new one for every single try. There's nothing to remember, so it has to learn to look. It starts from zero, with no recorded runs and no specialists to copy.
 
-There are two good reasons to think it will help. On a level it has never seen, an AI trained on our 16 levels [[Hiding the Level From the AI|does just as well without seeing the level]]. And its recordings don't have a single moment where the dragon runs along the ground towards a spike, so it never learned what to do there.
+Then it plays levels and rooms it has never practised on, one try each:
 
-There was a first try at a level generator in August. It made big levels for people to look at and it didn't work too well. A practice room is easier: it's small, and it only has to be possible to finish.
+|                                        | The AI in the game | Practised in random rooms |
+| -------------------------------------- | -----------------: | ------------------------: |
+| 200 easy rooms                         |                137 |                       196 |
+| 100 rooms where luck doesn't help      |                  2 |                        95 |
+| Our 16 levels                          |                  5 |                        14 |
+| Our 16 levels, one minute with retries |                  7 |                        15 |
+
+The last two rows are our favourite. The AI in the game practised on exactly those 16 levels (before we [[Dragon Jump AI Rules#Changing how the dragon moves|changed how the dragon moves]]), and the new one had never seen them.
+
+It takes an hour to train. After the first 12 minutes it already gets through most of the hard rooms.
+
+One thing we learned on the way: when the AI fails at something, first check if it has ever practised it. The first ones almost never finished our last two levels, and those need bounce pads. It turned out that only 1 in 9 of our random rooms had a pad, and you hardly ever needed it. So we added hills and caves where a normal jump is too short. The first ones cleared about 65% of rooms like that, this one clears 84%.
+
+It isn't perfect. In winding caves it sometimes runs in the same circle until the time is up, and level 1-16, which is full of bounce pads, still beats it.
+
+For the game itself, we let another one practise on our 16 levels as well, a fifth of the time. It finishes all 16 on the first try, 14 of them in gold time, and it still clears 95 of the 100 hard rooms.
+
+_Details: PPO from scratch, 30 million decisions, an hour on a desktop with seven other trainings next to it. Two more AIs trained the same way, with other luck, finish 13 and 12 levels on the first try. The one that also knows the levels had twice the practice. The rooms are the four kinds from the test, winding caves, caves with bounce pads, and hills. Practice rooms and test rooms never mix, not even as mirror images. December 30, 2026._
 
 ## 💡 Rolling different dice inside the game
 

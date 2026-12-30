@@ -5,7 +5,7 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
@@ -17,11 +17,21 @@ In October, getting from nothing to a finished specialist took between half an h
 
 Inside the practice, about a third of the time is the game and two thirds is the AI adjusting itself (we measured this with [[Dragon Jump AI Training#PPO|PPO]]).
 
-So making the game faster won't help much anymore. Doing less exploring, testing and repairing would, and that's a good argument for [[Dragon Jump AI Randomness#💡 Random rooms|one AI on random rooms]] instead of a specialist per level.
+So making the game faster wasn't going to help much anymore. Doing less exploring, testing and repairing would, and [[Dragon Jump AI Randomness#✅ Random rooms|one AI on random rooms]] needs none of it: from nothing to an AI that plays levels it has never seen takes an hour.
 
-The fastest we've measured is about 4,160 steps a second on level 1-1. At that speed 2.4 million steps take ten minutes.
+The fastest the old training got was about 4,160 steps a second, on level 1-1. The [[Dragon Jump AI Speed#✅ A gym just for rooms|new one]] makes about 80,000, for eight AIs at once.
 
 ## What made it faster
+
+### ✅ A gym just for rooms
+
+**Worked, we use it.** In the old training the game itself worked out everything the AI sees, for one level at a time. The new one only asks the game where the dragon is and what the crumbling blocks are doing. Everything else is worked out on the graphics card, for hundreds of rooms at once. That also means we can change [[Dragon Jump AI Inputs|what the AI sees]] without touching the game, and that's how we could try 28 lists in one night.
+
+On our desktop eight AIs train next to each other and make about 80,000 decisions a second between them. One AI gets through 8 million decisions in about 12 minutes. That's six days of play.
+
+It's only useful if it plays exactly like the game, so we checked. The AI from the game now ends all 300 test rooms the same way in both. The first time it was only 281. When a room was over the dragon went straight into the next one, and for one moment it still counted as standing on the old floor.
+
+_Details: the PC has 16 cores and two graphics cards, an RTX 4060 Ti and an RTX 2060 Super. December 30, 2026._
 
 ### ✅ Many dragons in one game
 
@@ -99,9 +109,9 @@ _Details: Rapier 2D 0.36 and Box2D v3, November 2026._
 
 _Details: a grid physics prototype, November 2026._
 
-## 💡 Speeding up the learning part
+## ✅ Speeding up the learning part
 
-**Not tried yet.** Two thirds of a training run is the AI adjusting itself. Apart from the box of memories above, we haven't worked on that part at all.
+**Worked, we use it.** Two thirds of a training run was the AI adjusting itself, and all of that ran on the processor. A graphics card does those adjustments [[PC for Training Dragon Jump AI|about four times faster]], so in the [[Dragon Jump AI Speed#✅ A gym just for rooms|new gym]] it does all of them.
 
 ---
 

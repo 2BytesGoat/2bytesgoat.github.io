@@ -7,7 +7,7 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
@@ -15,20 +15,29 @@ draft: false
 
 In [[How to DragonJump|Dragon Jump]] the dragon runs by itself and you only choose when to jump. A level takes a few seconds. We want an AI that does the jumping, on any level, including ones it has never seen.
 
-**Where we are:** the AI in the game finished all 16 levels it practised on, but only six out of ten small rooms, tiny test levels it had never seen. It [[Hiding the Level From the AI|learned those levels by heart]]. Then in December we changed how the dragon moves, and now the same AI finishes just 6 of the 16 levels. So there's another round of training coming, and we'd like it to go faster than the last one.
+**Where we are:** the AI in the game [[Hiding the Level From the AI|learned our 16 levels by heart]]. It finished all of them, but not much else, and since we changed how the dragon moves in December it can't even do that. At the end of December we found something that works a lot better. An AI that [[Dragon Jump AI Randomness#✅ Random rooms|practises in random rooms]] clears 95 of our 100 hard test rooms, and the one in the game clears 2. It isn't in the game yet. First the dragon's movement has to be final.
 
 ## What we did
 
-A level goes through three steps:
+So far, a level went through three steps:
 
 1. **[[Dragon Jump AI Exploration|Explore]].** A few hundred tiny AIs play the level at once. The ones that do best are copied with small random changes and go again, until some of them reach the exit.
 2. **[[Dragon Jump AI Training|Train]].** A bigger AI practises the level thousands of times, starting from spots the explorers passed through, and gets points for finishing fast. It becomes a specialist: good at one level, bad at the others.
 3. **[[Dragon Jump AI Fine-Tuning|Fine-tune]].** The game ships with only one AI, so we record the specialists playing and teach a single AI to press the same buttons. Then we repair the levels it got wrong.
 
-Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI sees]], [[Dragon Jump AI Randomness|how much randomness it gets]], [[Dragon Jump AI Rules|the rules it plays by]] and [[Dragon Jump AI Speed|how fast we can train]].
+The new AI skips all three. It starts from zero and practises in random rooms.
+
+Four more things affect every way of training: [[Dragon Jump AI Inputs|what the AI sees]], [[Dragon Jump AI Randomness|how much randomness it gets]], [[Dragon Jump AI Rules|the rules it plays by]] and [[Dragon Jump AI Speed|how fast we can train]].
 
 ## What worked
 
+- [[Dragon Jump AI Randomness#✅ Random rooms|Practising in random rooms]] instead of on our levels. It finishes 14 of our 16 levels on the first try, without ever having seen them.
+- [[Dragon Jump AI Inputs#✅ Seeing further|Letting it see further]]. It used to see 3 tiles around it, and 77% of its jumps landed outside that.
+- [[Dragon Jump AI Inputs#✅ Always running the same way|Flipping what it sees]] when the dragon runs left, so it doesn't have to learn everything twice.
+- [[Dragon Jump AI Inputs#✅ A shorter list|Cleaning up what it sees]]. A shorter list with better questions beat the long one.
+- [[Dragon Jump AI Rules#✅ When it's stuck, let it gamble|Letting it gamble when it's stuck]], instead of repeating the same mistake.
+- [[Dragon Jump AI Rules#✅ 100 harder rooms, where luck doesn't help|Testing in rooms where luck doesn't help]]. In our first 200 test rooms, pressing the button at random got through more than half.
+- [[Dragon Jump AI Speed#✅ A gym just for rooms|A gym just for rooms]]. Training an AI from nothing takes an hour now, and we can train eight at once.
 - [[Dragon Jump AI Randomness#✅ Starting from the middle of a level|Starting from the middle of a level]], not only from the beginning. On level 1-6 the AI went from finishing 11 of 32 starting spots to all 32.
 - [[Dragon Jump AI Training#✅ Showing it good runs while it practises|Showing it good runs while it practises]]. On level 1-4 it hadn't finished once in 310 tries from the normal start. With 21 good runs to learn from, it got there.
 - [[Dragon Jump AI Training#✅ DQN, learning more often|Learning more from the same practice]]. The AI used to adjust itself 3,900 times in a million steps and never learned level 1-1. With 123,000 adjustments and a bigger memory, it did.
@@ -55,13 +64,9 @@ Four more things affect all three steps: [[Dragon Jump AI Inputs|what the AI see
 
 ## What we haven't tried
 
-- [[Dragon Jump AI Randomness#💡 Random rooms|Training one AI on random rooms]], instead of a specialist per level. That's the plan for the next round, together with test rooms it never practises on.
-- [[Dragon Jump AI Randomness#💡 Flipping the levels|Flipping the levels]] left to right, which gives us twice as many for free.
-- [[Dragon Jump AI Inputs#💡 Seeing further|Letting it see further]]. It sees 3 tiles around it, and 77% of its jumps land outside that.
-- [[Dragon Jump AI Inputs#💡 A shorter list|Cleaning up what it sees]]. A list with a third of the numbers did just as well on recordings.
-- [[Dragon Jump AI Inputs#💡 A bit of memory|Giving it a bit of memory]], so it knows how long it has been holding jump.
-- [[Dragon Jump AI Rules#💡 Points for running in circles|Fixing the points]], so running in circles doesn't pay. Today a messy 17-second run can score more than a clean one of 5 seconds.
-- [[Dragon Jump AI Speed#💡 Speeding up the learning part|Speeding up the learning part]]. About two thirds of a training run is the AI adjusting itself, not the game.
+- Teaching it to be fast. The one that also practised our levels beats the gold time on 14 of 16, but nobody ever told it to hurry.
+- More memory, like how long it has been holding jump. The one number we did try, [[Dragon Jump AI Inputs#🟡 A bit of memory|how long it has been stuck]], hardly changed anything.
+- A program that makes levels for people, learning from the 1,000 rooms we kept, the impossible ones too.
 
 ## The details
 

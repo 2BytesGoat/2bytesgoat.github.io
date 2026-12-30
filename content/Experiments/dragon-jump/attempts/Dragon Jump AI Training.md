@@ -5,7 +5,7 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
@@ -17,11 +17,19 @@ A "step" on this page is one decision. The AI makes 15 of them a second, so a mi
 
 ## PPO
 
+### ✅ PPO on random rooms
+
+**Worked, and it's how we want to train the next AI.** One AI starts from zero and practises in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]] instead of levels. While it learns, a second AI judges how well it's doing. The judge may see everything, even things the player can't, like how far the exit still is. It's only there for the training, the game never needs it.
+
+There's no exploring first, no specialists, and no repairs afterwards. After an hour it clears 95 of the 100 hard test rooms. If the dragon's movement changes again, we start the training again and wait an hour. The last AI took 134 experiments.
+
+_Details: a privileged critic, 30 million decisions, two layers of 512 neurons. One with layers half that size, and a quarter of the weights of the AI in the game, did just as well._
+
 ### 🟡 PPO on level 1-1
 
 **Worked, but DQN was faster.** It ran level 1-1 in 2.15 seconds and finished from every starting spot. It was shaky, though. One AI that was fine after 400,000 steps kept jumping into a wall after 575,000, until the time ran out. Letting it play longer before each adjustment made it steady, but no faster.
 
-This isn't a dead end. It's one of the ideas for the next round, on random rooms.
+It wasn't a dead end. The same method works a lot better [[Dragon Jump AI Training#✅ PPO on random rooms|on random rooms]].
 
 _Details: experiments [0001](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0001_ppo_clean_start_1_1), [0002](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0002_ppo_clean_start_1_1_horizon_1m), [0004](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0004_ppo_clean_start_1_1_fresh), [0006](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0006_ppo_clean_start_1_1_stability_sweep) and [0007](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0007_ppo_clean_start_1_1_stability_100k), and [why it kept hitting the wall](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-28-ppo-timeout-root-cause.md)._
 

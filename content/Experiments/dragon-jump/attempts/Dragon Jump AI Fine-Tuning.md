@@ -5,7 +5,7 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
@@ -46,7 +46,7 @@ Pressing the button at random shows what these numbers are worth. In the simple 
 
 The second copy can also recover from a mistake. When the first copy dies, nothing on its list is different the next time, so it does exactly the same thing and dies again. It never cleared a room after dying. The second copy has a clock on its list, so every try looks a little different to it, and it cleared 42 rooms after dying at least once.
 
-What we take from this: more to look at didn't teach it to play rooms it doesn't know. Both copies only ever practised on the same 16 levels, and that's what [[Dragon Jump AI Randomness#💡 Random rooms|the next round]] changes. They also learned from different teachers, so we can't say how much of the difference comes from the longer list.
+What we take from this: more to look at didn't teach it to play rooms it doesn't know. Both copies only ever practised on the same 16 levels, and that's what [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]] changed. They also learned from different teachers, so we can't say how much of the difference comes from the longer list.
 
 _Details: tested on December 29, 2026, on the movement both were trained on. The things in the way are a block, a two-block wall, one spike, two spikes or a spiked pit. On today's movement it's 89 against 70, and 51 against 67. With one block added after the start of 15 levels they both know (101 versions), it's 70 against 80._
 

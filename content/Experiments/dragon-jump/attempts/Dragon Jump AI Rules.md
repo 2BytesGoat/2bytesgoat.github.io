@@ -5,7 +5,7 @@ tags:
 author: Giani & AI
 status: mixed
 date: 2026-12-29
-checked: 2026-12-29
+checked: 2026-12-30
 draft: false
 ---
 
@@ -29,9 +29,11 @@ _Details: `reassert_held_jump`, experiments [0037](https://github.com/2BytesGoat
 
 _Details: [all the points, written out](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/reference/reward-contract.md)._
 
-## 💡 Points for running in circles
+## ✅ No points for running in circles
 
-**Not fixed yet.** Every step towards the exit earns a few points. Over a long run with detours they add up to more than a clean run gets. On level 1-4, 17.6 seconds of going back and forth scored 629 points, and a clean run of 4.98 seconds scored 601. For now we throw the messy runs out afterwards. It would be better to fix the points, so the explorers don't waste time on them.
+**Fixed in the new training.** Every step towards the exit used to earn a few points. Over a long run with detours they added up to more than a clean run gets. On level 1-4, 17.6 seconds of going back and forth scored 629 points, and a clean run of 4.98 seconds scored 601.
+
+In the [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]] a step away from the exit costs exactly what a step towards it earns, so a circle is worth nothing.
 
 _Details: [why the slow run won](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-29-reward-fitness-audit.md)._
 
@@ -70,9 +72,55 @@ The 200 rooms never change, no AI ever practises on them, and we checked that ea
 | Our first AI                     |           140 |
 | A simple script with fixed rules |           158 |
 
-So on levels it doesn't know, our AI is only a bit better than luck. It also means these rooms are too easy, and the next ones have to be rooms that luck rarely gets through.
+So on levels it doesn't know, our AI is only a bit better than luck. It also means these rooms are too easy, so we [[Dragon Jump AI Rules#✅ 100 harder rooms, where luck doesn't help|made harder ones]].
 
 _Details: 100 rooms with one obstacle and 100 with two or three. Counted on December 30, 2026, on the way the dragon moves today._
+
+## ✅ 100 harder rooms, where luck doesn't help
+
+**Worked, we use it.** In those 200 rooms luck gets through more than half. So a program built 1,000 new ones out of the pieces our levels are made of: long runs over spikes and pits, floors stacked on top of each other, platforms over spikes, and shafts to climb. Then it pressed the button at random in every room, for up to six minutes each. We kept 100 rooms where that worked in fewer than 1 of 30 tries. This is one of them:
+
+```
+######################################
+#............#######....####.........#
+#............^^^^^^^....####.........#
+#.......................^^^^.........#
+#....................................#
+#....................................#
+#..................................E.#
+#...##################################
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#..................................D.#
+############oo..ooo###.....###########
+############^^^^^^^###^^^^^###########
+######################################
+```
+
+(D is the dragon, E is the exit, ^ is a spike, and o is a block that crumbles when you stand on it.)
+
+|                                                                                     | Cleared on the first try |
+| ----------------------------------------------------------------------------------- | -----------------------: |
+| Our first AI                                                                        |                 0 of 100 |
+| The AI in the game                                                                  |                 2 of 100 |
+| Pressing the button at random                                                       |                 4 of 100 |
+| A simple script with fixed rules                                                    |                14 of 100 |
+| [[Dragon Jump AI Randomness#✅ Random rooms\|An AI that practised in random rooms]] |            **95 of 100** |
+
+How do we know a room can be finished? We built a player with a memory. When it dies, it goes back to a spot it reached before and tries something else from there. It finished all 100. Of the 1,000 rooms, only six are left that nobody got through: not luck, not the player with the memory, not our best AI. They're all shafts with spikes close together on one wall. We keep them too, because a program that makes levels has to learn what an impossible one looks like.
+
+_Details: 25 rooms of each of the four kinds, half of them mirrored. The numbers for random presses are the average of three rounds. December 30, 2026._
+
+## ✅ When it's stuck, let it gamble
+
+**Worked, we use it.** The AI used to press the button it liked best, every time. That goes wrong when it's stuck. Nothing it sees changes, so it runs in the same circle until the time is up, or it dies in the same spot again and again. Now, after a death or after five seconds without getting any closer to the exit, it gambles. If it's 70% sure about jumping, it still does the other thing 3 times out of 10.
+
+With that, one AI finished 195 of the 200 easy rooms within the time limit instead of 181, and 96 of the 100 hard ones instead of 89.
+
+_Details: it samples from the policy instead of taking the most likely action._
 
 ## ✅ Counting properly
 

@@ -37,7 +37,11 @@ On levels they knew, seeing the level helped. On a new one it made no difference
 
 The AIs didn't learn to read a level. They learned what to press in the exact spots they had practised, and that's no use in a new place. This is [[Overfitting and Underfitting|overfitting]]: learning the lessons by heart.
 
-It also means these 16 levels can't tell us what the AI should see. We tried ten different lists of inputs, and on a new level they all ended up within two points of each other. First it needs many more levels to practise on. That's why [[Dragon Jump AI Randomness#💡 Random rooms|random rooms]] come next.
+It also means these 16 levels can't tell us what the AI should see. We tried ten different lists of inputs, and on a new level they all ended up within two points of each other. First it needs many more levels to practise on. So that's what we did next.
+
+## What we did next
+
+We let an AI practise in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]], a new one for every try, so there was nothing to learn by heart. With enough different rooms, seeing the level does matter. An AI that only knows where the dragon is and which way the exit is clears 39% of new rooms. One that sees the level clears up to 86%. And now we [[Dragon Jump AI Inputs#What it should see|can tell which inputs help]].
 
 ## Where it breaks
 

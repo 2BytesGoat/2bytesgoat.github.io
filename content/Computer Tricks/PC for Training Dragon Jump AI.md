@@ -19,7 +19,7 @@ Training has two halves. First, many copies of the game play at once, without dr
 ## What the numbers say
 
 - **One core per game copy.** Each copy is its own Godot process and uses about 80% of one CPU core.
-- **The laptop.** On a fanless MacBook Air M5 (10 cores: 4 performance + 6 efficiency, 32 GB), 8 game copies is the practical limit, and a training run takes 40 to 60 minutes.
+- **The laptop.** On a fanless MacBook Air M5 (10 cores: 4 performance + 6 efficiency, 32 GB), 8 game copies is the practical limit, and a run of our old training takes 40 to 60 minutes.
 - **The desktop.** A 16-core desktop (Ryzen 9 5900XT) plays our 200 test rooms in 37 seconds, and the MacBook needs 160. 16 copies at once is enough: 24 or 32 are barely faster.
 - **32 GB of RAM** covers 16 to 24 Godot processes plus Python and the AI's memory of past moves. 16 GB starts to choke.
 - **The graphics card.** This is how many learning steps a second each part of that desktop does, with our network (two layers of 512 neurons):
@@ -32,9 +32,16 @@ Training has two halves. First, many copies of the game play at once, without dr
 
 With a network four times as wide, the 4060 Ti is 13 times faster than the CPU. And with two cards you can train two AIs at once, one on each.
 
-## Not measured yet
+## A whole training run
 
-We haven't timed a whole training run with a graphics card. Our training still does everything on the CPU (`device = "cpu"` in the configs). If only the learning gets four times faster, a run should take about half as long.
+In December we built [[Dragon Jump AI Speed#✅ A gym just for rooms|a new training]] that does all the learning on the graphics card. Then we timed it with 8 million decisions, which is six days of play:
+
+|                                          | Time for one AI | AIs at the same time |
+| ---------------------------------------- | --------------: | -------------------: |
+| Desktop, CPU for the game, GPUs to learn |    11 to 14 min |                    8 |
+| MacBook Air M5, everything on the CPU    |    12 to 17 min |                    1 |
+
+So the laptop isn't slow. The desktop's real advantage is that it does eight of these next to each other, and that's what you want when you're trying out ideas. What stops us from running more is the memory: every training takes about 3 GB, so 32 GB is full with eight.
 
 ## More copies is not automatically a better model
 
