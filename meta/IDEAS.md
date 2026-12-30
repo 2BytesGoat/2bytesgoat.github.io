@@ -37,7 +37,8 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 ## Course posts (Machine Learning)
 
 - live → [[Transfer Learning]] — a general page other posts can link to (2026-12-30)
-- seeded → [[JEPA]] — the general page, links to [[Learn Where Models Disagree]]: publish the two together, then add JEPA in `Guides.md`, under Advanced and in the map (Self-supervised) (2026-12-30)
+- seeded → [[JEPA]] — the general page. It links to [[Learn Where Models Disagree]], and [[ML Algorithm Picker]] links to it: publish the three together (2026-12-30)
+- seeded → [[ML Algorithm Picker]] — all the usual methods on one page, by question and then by data (Giani's idea, 2026-12-30). [[Guides]] turns into a recipe of six lessons that links to it; that waits on the local branch `guides-recipe`, merge it when the picker goes live. A new page about a method gets its link in the picker's map.
 - live → [[LoRA]] — the general page next to [[Transfer Learning]] (2026-12-30)
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
 - seed — Running a single-layer network in PyTorch (Session 4 gap: hands-on first DL training loop)

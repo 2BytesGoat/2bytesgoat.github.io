@@ -191,7 +191,7 @@ article details:not(.note-properties) {
   }
 }
 
-// The map of machine learning in Guides: a nested list drawn as family > question > methods.
+// The map in the ML Algorithm Picker: a nested list drawn as family > question > methods.
 .ml-map {
   ul {
     list-style: none;
@@ -209,9 +209,10 @@ article details:not(.note-properties) {
 
   em {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    font-style: normal;
     font-weight: 400;
-    opacity: 0.8;
+    opacity: 0.7;
   }
 
   & > ul > li {
@@ -264,18 +265,23 @@ article details:not(.note-properties) {
       & > ul {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.35rem;
+        align-items: center;
+        gap: 0.35rem 0.6rem;
         margin-top: 0.3rem;
 
+        // a method without a page is plain text, one with a page is a button
         & > li {
-          padding: 0.05rem 0.6rem;
-          font-size: 0.85rem;
-          border: 1px dashed color-mix(in srgb, var(--family) 45%, transparent);
-          border-radius: 5px;
+          font-size: 0.9rem;
           color: color-mix(in srgb, var(--darkgray) 70%, transparent);
 
+          &:not(:has(a), :last-child)::after {
+            content: ",";
+          }
+
           &:has(a) {
-            border-style: solid;
+            padding: 0.05rem 0.6rem;
+            border: 1px solid color-mix(in srgb, var(--family) 45%, transparent);
+            border-radius: 5px;
             background: color-mix(in srgb, var(--family) 22%, transparent);
           }
 
@@ -297,6 +303,102 @@ article details:not(.note-properties) {
         grid-column: 1;
         grid-row: auto;
         margin-top: 0.6rem;
+      }
+    }
+  }
+}
+
+// The recipe in Guides: one track of numbered lessons. The number is a box you can tick, and Quartz
+// remembers the ticks in the reader's browser.
+.recipe {
+  ol {
+    counter-reset: lesson;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+
+  li {
+    counter-increment: lesson;
+    position: relative;
+    margin: 0;
+    padding: 0.2rem 0 1.5rem 3.4rem;
+
+    // the track between two lessons
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 2.6rem;
+      bottom: 0;
+      left: calc(1.1rem - 1px);
+      width: 2px;
+      background: color-mix(in srgb, var(--secondary) 35%, transparent);
+    }
+
+    & > p + p {
+      margin-top: 0.4rem;
+    }
+
+    // the name of the lesson
+    & > p:first-child > strong:first-of-type {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 1.15rem;
+    }
+
+    // "You're done when ..."
+    & > p > em:only-child {
+      font-size: 0.95rem;
+      font-style: normal;
+      opacity: 0.7;
+    }
+
+    &:has(input:checked) > p {
+      opacity: 0.6;
+    }
+  }
+
+  input[type="checkbox"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0;
+    transform: none;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &::before {
+      content: counter(lesson);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--headerFont);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    &:hover {
+      background-color: var(--highlight);
+    }
+
+    &:checked {
+      background-color: var(--secondary);
+
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        top: 0.35rem;
+        left: 0.7rem;
+        width: 0.5rem;
+        height: 1rem;
+        border-width: 0 3px 3px 0;
       }
     }
   }
