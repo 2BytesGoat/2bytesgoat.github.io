@@ -60,7 +60,9 @@ The proof is disputed. [One answer](https://arxiv.org/abs/2611.16182) says that 
 
 Freeze the network and train something tiny on top, that has to answer simple questions from the summary: is there a wall ahead? How fast am I going? If it can't answer them, the information isn't in there. Ask the same questions to a network that was never trained, so you know what luck looks like.
 
-> [!example] Did we try it in Dragon Jump?
-> Only half of it. We trained a network to describe the tiles, froze it, and taught an AI to play on top of it. By copying a good player, it was as fast as that player right away. But when it practised on its own, [[Dragon Jump AI Inputs#🟡 Learning to see first, then to play|it got worse]]. That was the autoencoder kind, which rebuilds every tile. We haven't tried guessing a summary, or what happens next.
+> [!example] We tried it in Dragon Jump
+> We let a JEPA squeeze what our AI sees into 32 numbers, by guessing what comes next. It **forgot the spikes**: after a spike the dragon is dead, so there was never anything to guess. It got a lot better once it also learned from AIs that press at random and die a lot.
 >
-> What we'd like to try with it is in [[Learn Where Models Disagree]].
+> It still didn't beat what we have. JEPA is made for raw pictures, where an AI first has to learn to see. Our game already tells the AI "this square hurts", so there's less left to learn. We're still testing if it can save training time. The numbers are in [[Dragon Jump AI Inputs#❌ Squeezing the level into 32 numbers|what the AI sees]].
+>
+> What else we'd like to try with it is in [[Learn Where Models Disagree]].

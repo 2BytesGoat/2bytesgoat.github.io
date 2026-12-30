@@ -179,6 +179,29 @@ _Details: a joint CNN (October 2026) and the grid encoder in experiment [0130](h
 
 _Details: a frozen autoencoder, and a masked one, October 2026._
 
+## ❌ Squeezing the level into 32 numbers
+
+**Didn't beat what we have, so the AI keeps its 440 numbers.** Of those, 429 describe the level. We wanted to squeeze them into a summary of 32 and freeze the part that makes it. New AIs could then build on it, instead of learning to see again.
+
+We made the summary in three ways. An autoencoder rebuilds the level from it. A [[JEPA]] guesses what the next summary will be. The third one simply learns which button our best AI would press. On top of each frozen summary, a small network learned to copy that AI:
+
+| The summary learned to    | New rooms | Our 16 levels |
+| ------------------------- | --------: | ------------: |
+| pick the button           |       94% |            16 |
+| rebuild the level         |       90% |            11 |
+| guess what comes next     |       57% |            10 |
+| _no summary, our best AI_ |     _95%_ |          _16_ |
+
+**The JEPA forgot the spikes.** It learns by guessing what comes next, and after a spike nothing comes next, because the dragon is dead. What helped was letting it learn from play that goes wrong too. With AIs that press at random in the mix, it went from 56% of new rooms to 84%.
+
+Then came the real test: freeze the summary, and let a new network learn to play on top of it from zero. The best frozen summary cleared 93% of new rooms, and a new AI with all 440 numbers cleared 92% after just as much practice. Our best AI clears 95%, and that was the one to beat. So 32 numbers are enough, but they don't make it better.
+
+**A frozen part can still save time.** With the one that learned to pick the button, a new AI needs 1 to 3 million decisions to clear 90% of new rooms, and 5 million without it. But it had to learn from an AI that can already play, and [[Dragon Jump AI Fine-Tuning#✅ Getting used to a new button|going on from that AI]] is faster still.
+
+**What we don't know yet:** if a JEPA can save time too. As the frozen part it only reached 74%, but that one learned from examples we had sorted so that rare places came up more often, and the sorting turned out to hurt. The better JEPA is still being tested.
+
+_Details: experiment [0135](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0135_room_summary_three_jobs), December 30, 2026. The table is from the first tries, with 10 hours of our best AI's play. The later tests used 28 hours: a third good, a third sloppy, a third random. 900 new rooms, one try each._
+
 ## 🟡 A bit of memory
 
 **Hardly helped.** The AI only sees this moment. When it runs in circles it has no way of knowing, and in the winding caves that's how half of the failures we looked at end. So we gave it one number to remember: how long ago it last got closer to the exit. The two AIs with that number clear 90% of new rooms, and the three without it 89%. That's too close to call. For now it's enough to [[Dragon Jump AI Rules#✅ When it's stuck, let it gamble|let it gamble when it's stuck]].

@@ -57,6 +57,7 @@ Four more things affect every way of training: [[Dragon Jump AI Inputs|what the 
 - [[Dragon Jump AI Training#🟡 Paying more for speed|Paying more points for speed]] on a level it already runs well. The fast run came up about once in 3,000 tries, too rarely to become a habit. On some slow levels it did help.
 - [[Dragon Jump AI Inputs#❌ Feelers for an AI that already knew the level|Adding new senses to an AI that already knows the level]]. It got slower, and failed in places it used to handle.
 - [[Dragon Jump AI Inputs#🟡 Eight feelers that start too high|Feelers that start too high]]. The AI measures how far away things are, but it looks right over single blocks and spikes.
+- [[Dragon Jump AI Inputs#❌ Squeezing the level into 32 numbers|Squeezing the level into 32 numbers]] and freezing that part. It plays about as well as with all 440, but not better.
 - [[Dragon Jump AI Inputs#❌ Treating the tiles like a picture|Treating the tiles like a picture]]. More complicated, and no better than a plain list.
 - [[Dragon Jump AI Rules#❌ Deciding twice as often|Deciding twice as often]], half-way through. Everything the AI knew was tied to the old rhythm.
 - [[Dragon Jump AI Fine-Tuning#❌ Letting the copy practise on its own|Letting the finished AI practise on its own]]. It forgot how to finish the level.
