@@ -80,6 +80,34 @@ The copy only learned which button to press. The practice reads the same numbers
 
 _Details: DDQN started from the student, experiments [0131](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0131_ddqn_1_14_student_warmstart), [0132](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0132_ddqn_1_14_student_warmstart_legacy) and [0133](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0133_ddqn_1_14_student_canonical_nudge)._
 
+## Going on from a trained AI
+
+Starting from an AI that already plays, instead of from zero, is called [[Transfer Learning|transfer learning]]. These are about the new AI that practises in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]], not the copy above.
+
+### ✅ Getting used to a new button
+
+**Worked.** A player who holds jump has to let go and press again for the next jump. Our AI didn't have to: by holding, it jumped again as soon as it landed. We gave it the player's button, and it went from finishing all 16 levels to 9. So we trained with the new button in three ways:
+
+|                                         | New rooms after 2 minutes | New rooms at the end | All 16 levels for the first time |
+| --------------------------------------- | ------------------------: | -------------------: | -------------------------------: |
+| From zero                               |                       77% |                  92% |                 after 14 minutes |
+| From zero, with the old AI as a teacher |                       79% |                  94% |                  after 5 minutes |
+| Going on from the old AI                |                       94% |                  95% |                  after 4 minutes |
+
+It isn't a fair race, because the old AI already had an hour of practice. But we only have to pay for that hour once.
+
+The old AI's critic, the part that guesses how well things are going, wasn't saved. A new one knows nothing, so we let it watch for a while before the AI learned from its guesses. We didn't try it without that, so we don't know how much it helped.
+
+_Details: PPO, 10 million decisions and one training of each kind, December 30, 2026, so a point or two can be luck. New rooms are 900 rooms none of them practised, one try each. The minutes leave out the tests in between. The critic watched for 300,000 decisions. The teacher went quiet after 3 million._
+
+### 🟡 New inputs for an AI that can already play
+
+**Half worked.** We added 98 inputs that say which way the bounce pads push, with their weights at zero, so at first nothing changed. After a minute of practice it had dropped from 95% of new rooms to 88%, and after five it was back at 95%. It finished all 16 levels the whole time.
+
+So we can add inputs without losing what it knows. But it didn't get better at rooms with bounce pads, 79% after and 80% before. We still don't know if it learns to use an input that it really needs. With [[Dragon Jump AI Inputs#❌ Feelers for an AI that already knew the level|feelers]] it hardly did.
+
+_Details: 440 inputs became 538, 3 million decisions, one training, December 30, 2026. The same training without the new inputs ended at 94%._
+
 ## Repairing the specialists
 
 ### 🟡 Fixing one starting spot at a time

@@ -123,7 +123,7 @@ _Details: the `multi_hot` list, October 2026._
 
 ## ❌ Feelers for an AI that already knew the level
 
-**Didn't work.** We added 20 feelers around the dragon's head. A feeler is a straight line (a raycast) that measures how far away the nearest thing is, up to 8 tiles. It's like waking up with an extra hand: you already know how to do everything without it, so you probably won't use it. The AI got slower, and on level 1-3 it failed from 13 starting spots it used to handle.
+**Didn't work.** We added 20 feelers around the dragon's head. A feeler is a straight line (a raycast) that measures how far away the nearest thing is, up to 8 tiles. It's like waking up with an extra hand: you already know how to do everything without it, so you probably won't use it. That's a known risk of [[Transfer Learning#When it goes wrong|transfer learning]]. The AI got slower, and on level 1-3 it failed from 13 starting spots it used to handle.
 
 When we hid parts of the tiles to force it to use the feelers, it did use them, and took a slower route: 2.40 seconds instead of 1.63.
 
