@@ -6,8 +6,6 @@ draft: true
 date: 2026-12-30
 ---
 
-# Transfer Learning
-
 # TL;DR
 
 <details>
