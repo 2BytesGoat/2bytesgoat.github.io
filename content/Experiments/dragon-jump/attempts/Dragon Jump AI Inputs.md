@@ -70,6 +70,30 @@ Training has luck in it, so don't read too much into small gaps. The three AIs w
 
 _Details: PPO, 8 million decisions per AI, 78 AIs. The caves nobody could finish don't count. December 30, 2026._
 
+## What it really uses
+
+The AI can get a number and still ignore it. So we checked which parts of its list the new AI leans on. While it plays 1,500 rooms, we swap one part of what it sees with what another dragon sees at that moment, somewhere else. The numbers look real, but they tell it nothing. The more rooms it loses, the more it was using that part.
+
+| We swapped                              | Rooms lost of every 100 |
+| --------------------------------------- | ----------------------: |
+| how high the ground and the ceiling are |                      35 |
+| the squares around the dragon           |                      33 |
+| all 16 feelers                          |                      17 |
+| the next step to the exit               |                       8 |
+| where the path is 4 and 8 steps later   |                       2 |
+
+We expected the feelers that point down to be useless, because the squares already show what's below. So we tried all 16, one at a time:
+
+![[which-feelers-it-uses.png|The dragon with its 16 feelers. Only two are thick, the ones that point ahead and down, and each of them costs about 6 rooms in a hundred|440]]
+
+Two of them do most of the work: the ones that point ahead and down, to where the dragon is going to land. They only matter while it's still going up. That's when it usually lets go of jump, and that decides how far it flies. And they matter because they're long. What they see beyond the squares is worth three times as much as what they see inside them.
+
+The other 14 look useless in the drawing, but they aren't. When we swap one, its neighbours still tell the AI enough. When we swap all 14, it loses 5 rooms of every 100, and 17 in the rooms where it has to climb.
+
+**Using something isn't the same as needing it.** So we also trained three AIs that never had any feelers. They clear 89% of new rooms, just like the ones that have them. They just lean harder on the rest: swapping the ground costs them 50 rooms of every 100 instead of 35, and swapping the squares 45 instead of 33. Only rooms with bounce pads got clearly harder, 79% instead of 84%. We're keeping the feelers. They're just 48 of the 440 numbers.
+
+_Details: permutation importance on three AIs with the 440-number list, and 30 million decisions for each new training. The tool, and [how to read its answers](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/runbooks/which-inputs-matter.md), are in PLaiGROUND. December 30, 2026._
+
 ## 🔁 58 numbers: the tiles and a few facts
 
 **Worked, then replaced.** The first list had the tile in each of the 49 squares around the dragon (3 in every direction), plus nine numbers about the dragon: which way the exit is and how far, which way it's moving, whether it touches the floor or a wall, how far into its jump it is, and whether it holds a power-up. The first AI that finished all 16 levels had only this. What it couldn't tell was how fast it was going, which power-up it was holding, that it was touching a ceiling, or which way the path to the exit goes.

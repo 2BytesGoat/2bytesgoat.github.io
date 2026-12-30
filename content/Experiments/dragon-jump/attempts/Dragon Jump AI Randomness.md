@@ -15,6 +15,8 @@ draft: false
 
 **Worked, we use it.** The good runs we found while [[Dragon Jump AI Exploration|exploring]] pass through a lot of spots, so we save those and let the AI start there. The first version only put the dragon on the tile and set the clock back to zero, so starting next to the exit looked like a record run and earned extra points. Now we save the whole moment: where it is, the clock, the power-ups it holds, and which blocks have already vanished.
 
+The newest AI doesn't need this. It always starts where the room starts, and it gets its variety from [[Dragon Jump AI Randomness#✅ Random rooms|a different room every time]]. If long levels stay hard for it, we can bring this back.
+
 _Details: the clean-start reset, and [the problem with the clock](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/audit/2026-10-28-start-pool-clock-bias.md)._
 
 ## ✅ Taking the spots from real runs

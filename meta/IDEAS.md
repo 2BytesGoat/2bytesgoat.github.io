@@ -32,6 +32,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 
 - seeded → `content/Experiments/dragon-jump/attempts/` — everything tried for the Dragon Jump AI: a main page (what we did, what worked, what didn't, what's left) and seven sub-pages in plain words. Built from PLaiGROUND experiments 0000-0134 and the game's training notes. Read it before re-running a dead end; how to add to it is in [ENTRIES.md](ENTRIES.md) § Attempts pages.
 - seeded → [[Hiding the Level From the AI]] — the AI does as well on a new level without seeing it, so it learned the levels by heart (AI's test, 2026-12-30). What it means for the inputs is on the attempts pages.
+- [[Dragon Jump AI Inputs]] links to a new guide in PLaiGROUND (`docs/runbooks/which-inputs-matter.md`). Push PLaiGROUND's `neat` before `v5`, or that link is dead.
 
 ## Course posts (Machine Learning)
 

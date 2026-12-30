@@ -66,6 +66,7 @@ Four more things affect every way of training: [[Dragon Jump AI Inputs|what the 
 
 - Teaching it to be fast. The one that also practised our levels beats the gold time on 14 of 16, but nobody ever told it to hurry.
 - More memory, like how long it has been holding jump. The one number we did try, [[Dragon Jump AI Inputs#🟡 A bit of memory|how long it has been stuck]], hardly changed anything.
+- [[Dragon Jump AI Training#💡 DQN on random rooms|DQN on random rooms]]. It was better than PPO on the one level where we compared them.
 - A program that makes levels for people, learning from the 1,000 rooms we kept, the impossible ones too.
 
 ## The details

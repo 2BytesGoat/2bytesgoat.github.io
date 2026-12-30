@@ -71,6 +71,12 @@ _Details: update-to-data ratio and 3-step returns, experiments [0012](https://gi
 
 _Details: Double DQN, experiment [0018](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0018_dqn_multilevel_1_1_1_2_ddqn_300k)._
 
+### 💡 DQN on random rooms
+
+**Not tried yet.** DQN beat PPO on level 1-1, so it deserves another chance now that we train in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]]. We don't know if it would win there. On 1-1 it was about being fast on a level it knew, and now it's about finishing rooms it has never seen. DQN is also at its best when tries are expensive, because it learns more from each one, and in our gym they're cheap.
+
+A fair test: the same inputs, three AIs each, and the same time on the same PC.
+
 ### 🟡 One AI, level after level
 
 **Half worked.** The AI that knew level 1-1 could finish 1-2 right away, just slowly, in 9.12 seconds. Practising both brought that down to 2.97. Then every new level took something from the old ones. Learning 1-3 slowed 1-2 down to 3.87 seconds. Learning 1-4 took four failed tries before [[Dragon Jump AI Training#✅ Showing it good runs while it practises|good runs]] fixed it. Learning 1-5 cost it 1-4 completely.
