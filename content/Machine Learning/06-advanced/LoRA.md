@@ -1,6 +1,4 @@
 ---
-aliases:
-  - Machine Learning/02-ml-atoms/LoRA
 tags:
   - deep-learning
   - written-with-ai
