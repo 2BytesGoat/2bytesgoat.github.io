@@ -198,9 +198,20 @@ Then came the real test: freeze the summary, and let a new network learn to play
 
 **A frozen part can still save time.** With the one that learned to pick the button, a new AI needs 1 to 3 million decisions to clear 90% of new rooms, and 5 million without it. But it had to learn from an AI that can already play, and [[Dragon Jump AI Fine-Tuning#✅ Getting used to a new button|going on from that AI]] is faster still.
 
-**What we don't know yet:** if a JEPA can save time too. As the frozen part it only reached 74%, but that one learned from examples we had sorted so that rare places came up more often, and the sorting turned out to hurt. The better JEPA is still being tested.
+**Can a JEPA save time too? Yes, but not enough.** We took the best one we had and put a new, small network on top. The goal was to clear 90% of new rooms within 2.5 million decisions, half of what a normal AI needs from zero:
 
-_Details: experiment [0135](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0135_room_summary_three_jobs), December 30, 2026. The table is from the first tries, with 10 hours of our best AI's play. The later tests used 28 hours: a third good, a third sloppy, a third random. 900 new rooms, one try each._
+| A new AI that starts with         | New rooms after 5 million decisions | After 10 million |   Reaches 90% after |
+| --------------------------------- | ----------------------------------: | ---------------: | ------------------: |
+| nothing, the small network        |                                 75% |              87% |               never |
+| the JEPA, frozen                  |                                 83% |              86% |               never |
+| the JEPA, which goes on learning  |                                 87% |              91% | 8 million decisions |
+| nothing, but with all 440 numbers |                                 92% |              92% | 5 million decisions |
+
+So the JEPA did teach it something: the small network got to 87% in half the time. But our 440 numbers do that job better, because they already say what every square does. And frozen, the JEPA stops at what it can see. Only 38% of the spikes can still be found in its summary.
+
+**So no JEPA for this game.** We'd try it again if an AI had to learn from something we can't describe by hand, like raw pictures.
+
+_Details: experiments [0135](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0135_room_summary_three_jobs) and [0136](https://github.com/2BytesGoat/PLaiGROUND/tree/neat/experiments/0136_jepa_backbone), December 30, 2026, one training of each kind. The first table is from the first tries, with 10 hours of our best AI's play. The later tests used 28 hours: a third good, a third sloppy, a third random. 900 new rooms, one try each._
 
 ## 🟡 A bit of memory
 

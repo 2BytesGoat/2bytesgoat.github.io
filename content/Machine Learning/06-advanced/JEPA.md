@@ -63,6 +63,6 @@ Freeze the network and train something tiny on top, that has to answer simple qu
 > [!example] We tried it in Dragon Jump
 > We let a JEPA squeeze what our AI sees into 32 numbers, by guessing what comes next. It **forgot the spikes**: after a spike the dragon is dead, so there was never anything to guess. It got a lot better once it also learned from AIs that press at random and die a lot.
 >
-> It still didn't beat what we have. JEPA is made for raw pictures, where an AI first has to learn to see. Our game already tells the AI "this square hurts", so there's less left to learn. We're still testing if it can save training time. The numbers are in [[Dragon Jump AI Inputs#❌ Squeezing the level into 32 numbers|what the AI sees]].
+> As a head start, it cut the training of a small network in half. But an AI that gets our normal list of 440 numbers was faster still, so **we don't use a JEPA**. Our game already tells the AI "this square hurts", so there's little left to learn about seeing. With raw pictures that could be different. The numbers are in [[Dragon Jump AI Inputs#❌ Squeezing the level into 32 numbers|what the AI sees]].
 >
 > What else we'd like to try with it is in [[Learn Where Models Disagree]].
