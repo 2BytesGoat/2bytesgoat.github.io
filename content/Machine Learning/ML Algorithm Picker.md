@@ -71,12 +71,12 @@ Several methods can answer the same question. Your data tells you which one to t
 
 | Your data | Start with | If that's not enough |
 |---|---|---|
-| **Tables** | [[Decision Tree]], then [[Random Forest]] | boosted trees, or a neural network |
-| **Time series** | the same as last time, then the table methods on the last few values | a network with memory |
-| **Images** | a network that already knows photos, with [[Transfer Learning]] | training more of that network |
-| **Video** | one image at a time | several images in a row, or a network with memory |
-| **Text** | a language model with a good prompt | fine-tuning one, for example with [[LoRA]] |
-| **A game or simulator** | rules you write yourself | [[Dragon Jump AI Training#PPO\|PPO]] or [[Dragon Jump AI Training#DQN\|DQN]] |
+| **Tables** | [[Decision Tree]], then [[Random Forest]] | boosted trees, a neural network |
+| **Time series** | the last value again, then a [[Random Forest]] | a network with memory |
+| **Images** | a photo network, with [[Transfer Learning]] | training more of it |
+| **Video** | one image at a time | several images in a row |
+| **Text** | a language model and a good prompt | fine-tuning it, with [[LoRA]] |
+| **Games** | rules you write yourself | [[Dragon Jump AI Training#PPO\|PPO]] or [[Dragon Jump AI Training#DQN\|DQN]] |
 
 > [!example] How many coffees will you sell tomorrow?
 > "How many" is a number, so it's **regression**. Sales per day come in order, so your data is a **time series**. Start by guessing the same as last week, then see if a random forest on the last few days does better.
