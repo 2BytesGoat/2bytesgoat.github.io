@@ -32,22 +32,25 @@ Both are [[Transfer Learning|transfer learning]]: you start from a model that al
 
 ## How it works
 
-A layer of a neural network is a big table of numbers. When you fine-tune, you change that table. You can also write it as **the old table + a table of changes**.
+A neural network is made of layers of dots, with lines between them ([[Transfer Learning#Why it works|here's a whole one]]). Every line is a **weight**: a number that says how much one dot counts for the next. Take the lines between two layers, write down their numbers, and you get a table:
 
-LoRA's bet is that the changes follow a few simple **patterns**, so you don't have to store every number. Look at this small table of changes:
+![[one-layer-as-a-table.png|A neural network with the lines between two of its layers highlighted. The nine lines from A, B and C to 1, 2 and 3 are the nine numbers of a table|700x408]]
 
-|           |     |     |     |
-| --------- | --: | --: | --: |
-| **row 1** |   1 |   2 |   5 |
-| **row 2** |   2 |   4 |  10 |
-| **row 3** |   3 |   6 |  15 |
+When you fine-tune, you change the numbers in these tables. You can also write that as **the old table + a table of changes**. LoRA leaves the old table alone and only learns the changes.
 
-Row 2 is row 1 times 2, and row 3 is row 1 times 3. So you only need to remember two short lists:
+Now try to find the pattern in this table of changes:
 
-- **the pattern:** 1, 2, 5
-- **how much of it each row gets:** 1, 2, 3
+|          | from A | from B | from C |
+| -------- | -----: | -----: | -----: |
+| **to 1** |     +1 |     +2 |     +5 |
+| **to 2** |     +2 |     +4 |    +10 |
+| **to 3** |     +3 |     +6 |    +15 |
 
-That's 6 numbers instead of 9. It doesn't sound like much, but it grows quickly. In a table with 1,000 rows and 1,000 columns:
+Found it? Every row is the first one again, multiplied by 1, 2 or 3:
+
+![[lora-pattern.png|The same table, built from two short lists: the pattern 1, 2, 5 on top, and how much of it each row gets, 1, 2 and 3, on the left|700x432]]
+
+LoRA's bet is that real changes have patterns like this too, so it only learns the two short lists. Here that saves 3 numbers, but it grows quickly. In a table with 1,000 rows and 1,000 columns:
 
 - **every change on its own:** 1,000 × 1,000 = 1,000,000 numbers
 - **one pattern:** 1,000 numbers for the pattern, and 1,000 for how much each row gets. That's 2,000
@@ -75,10 +78,7 @@ If it still doesn't fit, there's **QLoRA**. It also stores the frozen model with
 
 Test three things on [[Train vs Test vs Validation|data none of them has seen]]: the model without the add-on, the model with it, and the model with a better prompt, if it's a language model. If the prompt does just as well, you don't need to train anything.
 
-## Could we use it for small networks?
-
-You could, it works the same way. But you'd rarely want to. LoRA saves memory and time, and a small network doesn't need much of either. You can just train all of it, and it's free to learn whatever it needs.
-
-What can still be useful is having **many versions of one network**, each in its own small file.
-
-In Dragon Jump, for example, the biggest layer of our newest AI has 512 × 512 = 262,144 numbers. We can keep training the whole network in minutes, so LoRA wouldn't save us much. But it could give one AI many playing styles: a careful one, a fast one, or one that plays like you. With 8 patterns, that layer would need 8 × (512 + 512) = 8,192 numbers for each style. We haven't tried it.
+> [!example] Could we use it for small neural networks?
+> You could, it works the same way. But you'd rarely want to, because a small network is cheap to train whole. What can still be useful is having **many versions of one network**, each in its own small file.
+>
+> In Dragon Jump, for example, the biggest layer of our newest AI has 512 × 512 = 262,144 numbers. We can keep training the whole network in minutes, so LoRA wouldn't save us much. But it could give one AI many playing styles: a careful one, a fast one, or one that plays like you. With 8 patterns, that layer would need only 8,192 numbers for each style. We haven't tried it.
