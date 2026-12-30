@@ -90,9 +90,22 @@ Two of them do most of the work: the ones that point ahead and down, to where th
 
 The other 14 look useless in the drawing, but they aren't. When we swap one, its neighbours still tell the AI enough. When we swap all 14, it loses 5 rooms of every 100, and 17 in the rooms where it has to climb.
 
-**Using something isn't the same as needing it.** So we also trained three AIs that never had any feelers. They clear 89% of new rooms, just like the ones that have them. They just lean harder on the rest: swapping the ground costs them 50 rooms of every 100 instead of 35, and swapping the squares 45 instead of 33. Only rooms with bounce pads got clearly harder, 79% instead of 84%. We're keeping the feelers. They're just 48 of the 440 numbers.
+**Using something isn't the same as needing it.** So we also trained three AIs that never had any feelers. They clear 89% of new rooms, just like the ones that have them. They just lean harder on the rest: swapping the ground costs them 50 rooms of every 100 instead of 35, and swapping the squares 45 instead of 33. Only rooms with bounce pads got clearly harder, 79% instead of 84%.
 
-_Details: permutation importance on three AIs with the 440-number list, and 30 million decisions for each new training. The tool, and [how to read its answers](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/runbooks/which-inputs-matter.md), are in PLaiGROUND. December 30, 2026._
+So the AI can live without feelers, the way you can live with one kidney. We're keeping them anyway. With all its senses it learns faster at first: after a third of the training it's as good as the ones without feelers are after almost two thirds. And an AI that already knows how to play [[Dragon Jump AI Inputs#❌ Feelers for an AI that already knew the level|doesn't get much out of a sense it's given later]], so it has to grow up with them.
+
+**So how little is enough?** We guessed that the squares and a few feelers in front would do, and trained three AIs with only that:
+
+| What it sees                       | Numbers | New rooms cleared | Platforms over spikes |
+| ---------------------------------- | ------: | ----------------: | --------------------: |
+| the squares                        |     313 |               81% |                   64% |
+| the squares and 5 feelers in front |     328 |           **88%** |                   94% |
+| the squares and all 16 feelers     |     361 |               88% |                   96% |
+| the whole list                     |     440 |               89% |                   98% |
+
+It's nearly enough. The squares end 3 tiles away, and most jumps land further than that. Five feelers fix it with just 15 numbers, and that's worth 7 rooms of every 100. We still want the whole list in the game. It does better with bounce pads, and it finished 12 of our 16 levels without having seen them. With the short list it was 10 or 11.
+
+_Details: permutation importance on three AIs with the 440-number list, and 30 million decisions for each new training, two AIs for the squares alone and three for the others. The tool, and [how to read its answers](https://github.com/2BytesGoat/PLaiGROUND/blob/neat/docs/runbooks/which-inputs-matter.md), are in PLaiGROUND. December 30, 2026._
 
 ## 🔁 58 numbers: the tiles and a few facts
 
