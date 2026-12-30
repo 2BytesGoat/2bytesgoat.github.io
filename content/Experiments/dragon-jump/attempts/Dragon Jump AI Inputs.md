@@ -11,6 +11,28 @@ draft: false
 
 **In short:** the AI doesn't look at the screen. 15 times a second the game sends it a list of numbers about what's around the dragon, and it answers "hold jump" or "don't". This page is about what goes on that list. The AI in the game today gets 191 numbers. In December we tried 28 other lists, and the best ones do a lot better.
 
+## What that looks like
+
+The AI gets no picture, only numbers, and that's hard to imagine. So we took one moment on level 1-4 and drew it three times: the way you see it, and twice using only the numbers an AI gets. The dragon is about to jump over a pit of spikes.
+
+![[what-the-ai-sees.png|The same moment three times: the game, what the AI in the game sees, and what the new AI sees]]
+
+- **Squares:** what's in each of the 49 squares around the dragon. The light ones are solid, the red ones are spikes.
+- **Blue:** the feelers. Each line says how far away the first thing is in that direction. A white dot is something solid, a red one is something that hurts.
+- **Pink:** the way to the exit. The AI in the game only knows the next step. The new one also knows where the path is 4 and 8 steps later.
+- **Green:** how high the ground and the ceiling are in the next 14 columns, and red where the ground hurts. Only the new AI gets this.
+- **Dark:** it knows nothing about that part.
+
+The AI in the game sees where the spikes start, but not where they end. The new one sees the other side, so it can tell how far to jump. Both also get a few numbers about the dragon itself, like how fast it's going, what it's touching and how far into a jump it is.
+
+When the dragon runs left, the new AI gets everything flipped, so ahead is always on the right. This is level 1-7, just before a pit on the left. To the AI it looks almost like the pit above, so what it learned there works here too.
+
+![[what-the-ai-sees-flipped.png|The dragon runs left towards a pit, and the AI sees the same pit on its right]]
+
+And this is a whole run on level 1-4, at half speed. The AI gets a new look 15 times a second, and all it ever answers is whether to hold jump.
+
+![[what-the-ai-sees-run.webp|A whole run on level 1-4: the game above, what the new AI sees below]]
+
 ## What it should see
 
 We trained the same AI with different lists, three times each, always from zero and always in [[Dragon Jump AI Randomness#✅ Random rooms|random rooms]]. Then each one got one try at about 1,400 rooms it had never seen. This is how many it cleared:
@@ -94,7 +116,9 @@ _Details: `lean_stick`, experiments [0053](https://github.com/2BytesGoat/PLaiGRO
 
 **Half worked.** Today's list has eight feelers instead of 20, and they also say what they're touching. But when the dragon is on the ground, they start exactly as high as the top of a one-tile block. So the one that looks straight ahead passes right over it. In the recordings there are 74 moments where the dragon runs towards a single block, and it didn't see the block in any of them. It did see walls that are two tiles tall, 87% of the time.
 
-That fits what we see in new rooms. The AI gets past every two-tile wall, and trips over single blocks and spikes. The old 20 feelers started just as high, but they fanned out, so a few of them pointed down at the block.
+There's a second problem, and we only noticed it when we made the [[Dragon Jump AI Inputs#What that looks like|drawing at the top of this page]]. Three of the eight feelers point down, and on the ground they stop at the dragon's own body. The one that points straight down always does, the other two about nine times out of ten. That probably matters less, because the squares already show what's below it.
+
+The first problem fits what we see in new rooms. The AI gets past every two-tile wall, and trips over single blocks and spikes. The old 20 feelers started just as high, but they fanned out, so a few of them pointed down at the block.
 
 In the [[Dragon Jump AI Inputs#✅ Seeing further|new lists]] they start at the dragon's middle. The AI in the game learned with them at this height, so moving them there would only show it things it doesn't know. And it wouldn't be enough: when we made the feelers see a block right in front, the AI still jumped only 27% of the time.
 

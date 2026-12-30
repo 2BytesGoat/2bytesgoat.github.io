@@ -32,7 +32,7 @@ Four more things affect every way of training: [[Dragon Jump AI Inputs|what the 
 ## What worked
 
 - [[Dragon Jump AI Randomness#✅ Random rooms|Practising in random rooms]] instead of on our levels. It finishes 14 of our 16 levels on the first try, without ever having seen them.
-- [[Dragon Jump AI Inputs#✅ Seeing further|Letting it see further]]. It used to see 3 tiles around it, and 77% of its jumps landed outside that.
+- [[Dragon Jump AI Inputs#✅ Seeing further|Letting it see further]]. It used to see 3 tiles around it, and 77% of its jumps landed outside that. [[Dragon Jump AI Inputs#What that looks like|Here's a drawing]] of what it sees.
 - [[Dragon Jump AI Inputs#✅ Always running the same way|Flipping what it sees]] when the dragon runs left, so it doesn't have to learn everything twice.
 - [[Dragon Jump AI Inputs#✅ A shorter list|Cleaning up what it sees]]. A shorter list with better questions beat the long one.
 - [[Dragon Jump AI Rules#✅ When it's stuck, let it gamble|Letting it gamble when it's stuck]], instead of repeating the same mistake.

@@ -28,6 +28,8 @@ few seconds.
 - its own speed and state, and which nearby tile is closer to the exit
 - a clock comparing the run with the level's gold time
 
+[[Dragon Jump AI Inputs#What that looks like|This drawing]] shows what that looks like.
+
 ## How we trained it
 
 1. **Find routes.** A few hundred small networks played each level. The best were copied with
