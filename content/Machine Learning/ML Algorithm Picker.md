@@ -2,7 +2,7 @@
 tags:
   - ml-foundations
   - written-with-ai
-draft: true
+draft: false
 date: 2026-12-30
 ---
 

@@ -4,7 +4,7 @@ tags:
   - written-with-ai
 status: not tried
 date: 2026-12-30
-draft: true
+draft: false
 ---
 
 **In short:** let several AIs learn about the same world in different ways, and line up how they see it. Where they still disagree, somebody may be wrong, so that's where to look for what to learn next.
