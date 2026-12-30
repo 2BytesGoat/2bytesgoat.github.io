@@ -2,7 +2,7 @@
 title: Jev on a trolley
 tags:
   - llms
-author: Giani
+  - written-by-me
 draft: false
 date: 2026-10-05
 ---

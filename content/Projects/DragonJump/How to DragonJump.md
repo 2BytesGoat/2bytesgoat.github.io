@@ -1,7 +1,7 @@
 ---
 tags:
   - dragon-jump
-author: Giani & AI
+  - written-with-ai
 draft: false
 date: 2024-10-14
 ---

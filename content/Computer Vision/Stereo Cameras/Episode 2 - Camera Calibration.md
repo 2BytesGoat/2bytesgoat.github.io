@@ -1,7 +1,7 @@
 ---
 tags:
   - computer-vision
-author: Giani
+  - written-by-me
 draft: false
 date: 2021-09-24
 ---

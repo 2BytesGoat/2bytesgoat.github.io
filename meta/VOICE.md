@@ -76,7 +76,7 @@ on a moral, and never on a summary of what the reader just read.
 for teaching, and it works. Scope it there and nowhere else.
 
 **Entries** (`Experiments/**`, `Computer Tricks/**`). Short and plain: one idea, fix or
-experiment per page, written so the reader needs nothing else. Format, author labels and the
+experiment per page, written so the reader needs nothing else. Format, who-wrote-it tags and the
 diary rules are in `ENTRIES.md`. Entries written by AI do not use his voice.
 
 **No personal posts.** The site does not carry feelings pieces, vents or diary excerpts. Personal

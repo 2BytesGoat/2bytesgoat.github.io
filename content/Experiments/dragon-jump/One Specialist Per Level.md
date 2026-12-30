@@ -1,7 +1,7 @@
 ---
 tags:
   - dragon-jump-experiments
-author: AI
+  - written-with-ai
 status: mixed
 date: 2026-12-29
 checked: 2026-12-30

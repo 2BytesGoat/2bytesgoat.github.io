@@ -152,6 +152,12 @@ plugins:
       priority: 50
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      # Every page has one of these, so in the graph they would only be big knots.
+      localGraph:
+        removeTags: &whoWroteIt [written-by-me, written-with-ai, written-by-ai]
+      globalGraph:
+        removeTags: *whoWroteIt
     layout:
       position: right
       priority: 10

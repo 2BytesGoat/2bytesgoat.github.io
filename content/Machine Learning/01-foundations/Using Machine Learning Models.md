@@ -2,7 +2,7 @@
 title: Using Machine Learning Models
 tags:
   - ml-foundations
-author: Giani
+  - written-by-me
 draft: true
 date: 2026-08-30
 ---

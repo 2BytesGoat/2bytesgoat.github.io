@@ -1,7 +1,7 @@
 ---
 tags:
   - computer-tricks
-author: AI
+  - written-with-ai
 draft: true
 date: 2026-12-29
 ---

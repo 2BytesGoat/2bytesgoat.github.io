@@ -22,22 +22,23 @@ touching anything.
 
 1. `meta/VOICE.md` — how Giani writes (long posts and the contract).
 2. `meta/PERSONA.md` — who is writing, for whom, boundaries.
-3. `meta/ENTRIES.md` — the short-entry format, author labels, status values and diary rules.
+3. `meta/ENTRIES.md` — the short-entry format, who-wrote-it tags, status values and diary rules.
    Read this for any page under `Experiments/**` or `Computer Tricks/**`.
 4. `meta/LESSON-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
    The course map and lesson order live in `content/Machine Learning/Guides.md`.
 
 ## Labels: who wrote what
 
-Every page shows who wrote it. Put `author:` in the frontmatter, one of exactly three values:
+Every page says who wrote it with a second tag, after its topic. It is one of exactly three:
 
-- `Giani` — he wrote it. May say "I", uses the voice in `VOICE.md`.
-- `Giani & AI` — his idea or notes, written up by AI.
-- `AI` — written by AI from logs, notes or papers, checked by him before it ships.
+- `written-by-me` — Giani wrote it. May say "I", uses the voice in `VOICE.md`.
+- `written-with-ai` — made together: his ideas, questions and decisions, written up by AI. This is
+  the one for nearly everything an agent writes here.
+- `written-by-ai` — AI made it on its own, without him taking part. No page is, so far.
 
-`Giani & AI` and `AI` entries use plain, short sentences: no "I", no guessed feelings, no voice
-tics. When touching an old post, add `author:`; if you don't know who wrote it, ask him. Do not
-guess.
+Pages with one of the two AI tags use plain, short sentences: no "I", no guessed feelings, no voice
+tics. An agent that rewrites a good part of a `written-by-me` page changes its tag to
+`written-with-ai`. If you don't know who wrote an old post, ask him. Do not guess.
 
 ## Short entries (the default for new pages)
 
@@ -58,7 +59,8 @@ says which. Unknown means "we don't know", never a guess.
   (`Linux - Firefox Crashes on Launch.md`).
 - One canonical wikilink target per concept, Title Case; full paths only where two pages share a
   name. Check every wikilink you add resolves to a file (or page) in `content/`.
-- Frontmatter on **every** page: `author`, one canonical tag, `draft` (true/false), `date: YYYY-MM-DD`.
+- Frontmatter on **every** page: `tags` (one canonical tag, then who wrote it), `draft` (true/false),
+  `date: YYYY-MM-DD`.
   `draft: true` hides the page from every build. To read drafts locally, run
   `SHOW_DRAFTS=1 npx quartz build --serve`. Never set `draft: false` just to look at a page.
 - The canonical tags (one per page): `ml-foundations`, `ml-atoms`, `classical-ml`, `deep-learning`,

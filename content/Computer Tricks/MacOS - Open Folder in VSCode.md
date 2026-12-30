@@ -1,7 +1,7 @@
 ---
 tags:
   - computer-tricks
-author: Giani
+  - written-by-me
 draft: false
 date: 2026-08-30
 ---

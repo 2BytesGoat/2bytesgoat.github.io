@@ -1,7 +1,7 @@
 ---
 tags:
   - classical-ml
-author: Giani
+  - written-with-ai
 draft: false
 date: 2026-04-23
 ---

@@ -2,7 +2,7 @@
 title: 3. Exploration
 tags:
   - dragon-jump-experiments
-author: Giani & AI
+  - written-with-ai
 status: mixed
 date: 2026-12-29
 checked: 2026-12-29

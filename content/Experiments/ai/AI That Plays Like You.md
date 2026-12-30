@@ -1,7 +1,7 @@
 ---
 tags:
   - ai-ideas
-author: Giani & AI
+  - written-with-ai
 status: not tried
 date: 2026-12-29
 draft: true

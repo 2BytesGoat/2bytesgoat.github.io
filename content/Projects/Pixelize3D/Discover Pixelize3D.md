@@ -1,7 +1,7 @@
 ---
 tags:
   - pixelize3d
-author: Giani
+  - written-by-me
 draft: false
 date: 2023-10-18
 ---

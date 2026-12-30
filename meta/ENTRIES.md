@@ -23,7 +23,7 @@ There are three kinds:
 ---
 tags:
   - ai-ideas            # or dragon-jump-experiments, or computer-tricks
-author: Giani & AI
+  - written-with-ai     # who wrote it, see below
 status: not tried
 date: 2025-12-30      # the day it was written
 checked: 2026-12-02   # experiments and tech notes only: when the numbers were last verified
@@ -31,14 +31,15 @@ draft: true
 ---
 ```
 
-`author` is one of three values and is always shown:
+The second tag says who wrote it. It is one of three, and it shows under the title:
 
-- `Giani` — he wrote it. May say "I" and use the voice in `VOICE.md`.
-- `Giani & AI` — his idea or notes, written up by AI.
-- `AI` — written by AI from logs, notes or papers, checked by him before it ships.
+- `written-by-me` — Giani wrote it. May say "I" and use the voice in `VOICE.md`.
+- `written-with-ai` — made together: his ideas, questions and decisions, written up by AI. This is
+  the one for nearly every entry.
+- `written-by-ai` — AI made it on its own, without him taking part.
 
-Entries that are `AI` or `Giani & AI` use plain, short sentences. They never say "I", never guess
-at his feelings and never use his tics.
+Entries with one of the two AI tags use plain, short sentences. They never say "I", never guess at
+his feelings and never use his tics.
 
 New entries always start with `draft: true`. Only he flips it to `false`; pushing to `v5` publishes
 the site, so agents ask before pushing.
@@ -76,8 +77,8 @@ nothing to say.
   fact from there goes on the page itself, without a link and without its backlog numbers.
 - **Experiments are the honest record.** A failed attempt is as useful as a win. Say what we
   tried, what we expected and what actually happened.
-- **Labels go on every page.** When touching an old post, add `author:` to its frontmatter; if
-  the author is not known, ask him instead of guessing.
+- **Every page says who wrote it,** with its second tag. If that is not known for an old post, ask him
+  instead of guessing.
 
 ## Attempts pages
 

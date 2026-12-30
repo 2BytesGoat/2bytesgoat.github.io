@@ -70,7 +70,7 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 ## Site / meta
 
 - live — meta/ standards folder (VOICE, PERSONA, LESSON-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
-- live — author labels on every page (`author: Giani | Giani & AI | AI`), see [ENTRIES.md](ENTRIES.md)
+- live — who wrote it, as a tag on every page (`written-by-me`, `written-with-ai`, `written-by-ai`), see [ENTRIES.md](ENTRIES.md)
 - live — course restructure (2026-12-29): Guides is now a lesson path (0-8) with outcomes and checkpoints; LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab
 - seed — retrofit the existing lessons (Train vs Test, Overfitting, Random Forest, Linear Regression, Loss Functions) to the lesson template (outcome box, try it, check yourself, where next)
 - seed — lessons 2, 7, 8 are not written yet; lesson 3 lab needs a fresh 58-value practice dataset

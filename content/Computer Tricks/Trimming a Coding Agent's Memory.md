@@ -1,7 +1,7 @@
 ---
 tags:
   - computer-tricks
-author: Giani & AI
+  - written-with-ai
 status: worked
 date: 2026-12-29
 checked: 2026-12-10

@@ -1,7 +1,7 @@
 # Lesson template and course rules
 
 > For course lessons under `content/Machine Learning/**`. The course map is [[Guides]].
-> Companion to `VOICE.md` (how Giani writes) and `ENTRIES.md` (short entries, author labels).
+> Companion to `VOICE.md` (how Giani writes) and `ENTRIES.md` (short entries, who-wrote-it tags).
 > Never built by Quartz.
 
 ## Rules
@@ -34,7 +34,7 @@ Copy below the line, fill the brackets. Filename in Title Case.
 ---
 tags:
   - { one canonical tag: ml-foundations | ml-atoms | classical-ml | deep-learning | llms }
-author: { Giani | Giani & AI | AI }
+  - { who wrote it: written-by-me | written-with-ai | written-by-ai }
 draft: true
 date: { YYYY-MM-DD }
 ---

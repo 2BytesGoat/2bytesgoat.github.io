@@ -1,7 +1,7 @@
 ---
 tags:
   - ml-foundations
-author: Giani
+  - written-with-ai
 draft: false
 date: 2026-08-30
 ---
