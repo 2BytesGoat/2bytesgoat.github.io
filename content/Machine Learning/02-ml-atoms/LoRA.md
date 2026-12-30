@@ -64,4 +64,4 @@ If it still doesn't fit, there's **QLoRA**. It also stores the frozen model with
 Test three things on [[Train vs Test vs Validation|data none of them has seen]]: the model without the add-on, the model with it, and the model with a better prompt, if it's a language model. If the prompt does just as well, you don't need to train anything.
 
 > [!example] Would we use it in Dragon Jump?
-> Not to save time. Our AI's biggest layer has 512 × 512 = 262,144 numbers, and training the whole thing takes minutes. But it could be a nice way to give one AI many playing styles, with a small file for each. We haven't tried it.
+> Not to save time. The biggest layer of our newest AI has 512 × 512 = 262,144 numbers, and we can keep training the whole thing in minutes. But it could be a nice way to give one AI many playing styles, with a small file for each. We haven't tried it.
