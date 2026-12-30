@@ -1,150 +1,96 @@
 ---
 tags:
   - ml-atoms
-  - written-by-me
+  - written-with-ai
 draft: false
 date: 2024-09-03
 ---
+
+# Loss Functions
 
 # TL;DR
 
 <details>
 	<summary>Show Summary</summary>
-	<p>Loss functions (same idea as error functions) measure how far off the AI's guesses are from what you wanted. Two usual picks when the answer you're predicting is a number are <strong>MSE</strong> (mean squared error) and <strong>MAE</strong> (mean absolute error). Training then tweaks weights and bias so that score goes down.</p>
+	<p>A <strong>loss function</strong> turns all the mistakes an AI makes into one number. Small is good, and training tries to make it smaller. When the AI predicts a number, the two usual picks are <strong>MAE</strong> (every miss counts for what it is) and <strong>MSE</strong> (big misses count a lot more).</p>
 </details>
 
-# Your Quest
+Your friend Roger wants to take you to a coffee shop you've never been to. He won't tell you where it is, he only says "hot" when you're getting closer and "cold" when you're moving away. You take a few steps, ask Roger, and take a few more. When he says "boiling hot", you've found your coffee.
 
-Quests are here to provide some purpose for having to read through the theory. Read the quest and figure out how the information below can help you complete it.
+An AI learns in a similar way, and the **loss function** is its Roger. It compares what the AI guessed with the right answer, and gives back one number that says how wrong it was.
 
-> [!warning] The Quest for the Wakewine
-> Read the post to figure out what Error Functions are. You'll use error functions to find your way to the nearest _café_.
->
-> - Understand Mean Squared Error
-> - Understand Mean Absolute Error
->
-> <big>**Description**</big>
->
-> **The Day of Conquest has arrived!** The long-awaited moment to master the arcane arts of machine learning is upon you. Yet, one important matter must be addressed.
->
-> With unwavering determination, you rush towards the kitchen. However, the sight that greets you is beyond belief. “Unacceptable!” you shout. “One does not simply acquire knowledge without caffeine!”
->
-> You take a deep breath to steady yourself. "Luckily, there are two coffee shops nearby", you say to yourself. But now, you must decide: **Which one will you choose?**
->
-> <big>**Rewards**</big>
->
-> You will receive:
->
-> - 📜 **The Scroll of Loss Functions**
+## An example
 
-# What are Loss Functions
+Say we have an AI that guesses how many minutes it takes to walk to a café. We try it on four of them:
 
-Let’s simplify things by imagining this scenario: Your friend Roger wants to take you to a coffee shop you’ve never been to before. However, Roger doesn’t give you the exact distance, just clues like "hot" if you're getting closer and "cold" if you're moving further away.
+| café     | AI's guess | real time | off by |
+| -------- | ---------: | --------: | -----: |
+| park     |          5 |         4 |     +1 |
+| station  |          6 |         8 |     -2 |
+| corner   |         10 |         9 |     +1 |
+| old town |          9 |        15 |     -6 |
 
-You start walking and, step by step, ask Roger how close you are. Eventually, when Roger says "boiling hot," you know you’ve reached the café.
+How wrong is it overall? You could take the average of the last column, but then the pluses and minuses cancel each other out. An AI that's 10 minutes over and then 10 minutes under would look perfect.
 
-In machine learning, a similar process happens. The AI is trying to learn, and **A** represents the AI's current behaviour (how it predicts something), while **B** is the behaviour you want it to have (the correct answer from your data). A **loss function** is one number that says how wrong you are—small is good, and training tries to push it down.
+So we first have to get rid of the minus. There are two usual ways to do it.
 
-Same picture as in [[Linear Regression]]: the model spits out a guess (often written \(\hat{y}\)), the data says the real answer \(y\), and you compare them. In the café story, **Xo** is your guess and **X** is the truth. Squaring or using `abs` is just so "how far off" is never negative.
+## MAE: drop the minus
 
-# How to Calculate Squared Distance
+You ignore the sign and take the average. This is called **Mean Absolute Error**:
 
-In the coffee shop example, let’s say you’re standing at point **Xo** (your current position), and you want to know how far you are from point **X** (the coffee shop). You wouldn’t say the distance is **-2 meters**, right? Even if you’re facing the wrong way, distance is always positive.
+(1 + 2 + 1 + 6) / 4 = **2.5**
 
-To make sure the distance is always positive, we square the difference between your position (**Xo**) and the coffee shop (**X**).
-
-## Formula
-
-$$
-distance = (X_O - X)^2
-$$
-
-This formula simply means: take the difference between where you are and where you want to be, and square it to get rid of any negative values.
-
-## Visualisation
-
-```mermaid
-xychart-beta
-x-axis "Your Location" [cafe_1, home, neighbour_house, cafe_2]
-y-axis "Squared Distance" 0.1 --> 5
-bar [1, 0, 1, 4]
-line [1, 0, 1, 4]
-```
-
-## Python Code
-
-Here, the code calculates how far you are from the coffee shop, even if you’re going in the wrong direction.
-
-```python
-Xo = 0 # your starting position
-X  = 2 # the place you want to get to
-
-distance_squared = (Xo - X) ** 2
-```
-
-## Mean Squared Error (MSE)
-
-You rarely have one guess—you have a pile of examples. For each one, square the gap between guess and answer, then take the **average**. That's **mean squared error (MSE)**:
-
-$$
-\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
-$$
-
-Because of the square, **big** misses hurt the score more than small ones. Handy for learning; annoying if one broken datapoint screams louder than everything else.
-
-# Absolute Distance
-
-Previously, when discussing squared distance, we said that we need to square the difference such that the resulting number is always positive. However, a side effect is that now we're claiming we are **4 meters** away from our destination, when in fact we're just **2 meters** away.
-
-A simpler way to calculate the actual distance without making it larger is by using **absolute distance**. This just means taking the difference between two points and ignoring the negative sign.
-
-## Formula
-
-$$
-distance = |X_O - X|
-$$
-
-This formula means we take the absolute value of the difference between your current position (**Xo**) and your destination (**X**), which gives us the actual distance.
-
-## Visualisation
-
-```mermaid
-xychart-beta
-x-axis "Your Location" [cafe_1, home, neighbour_house, cafe_2]
-y-axis "Absolute Distance" 0.1 --> 5
-bar [1, 0, 1, 2]
-line [1, 0, 1, 2]
-```
-
-## Python Code
-
-```python
-Xo = 0 # your starting position
-X  = 2 # the place you want to get to
-
-distance_absolute = abs(Xo - X)
-```
-
-Here, the code calculates the real distance without exaggerating it.
-
-## Mean Absolute Error (MAE)
-
-Same idea, but with `abs` instead of squaring, then average. **Mean absolute error (MAE)**:
+It's easy to read: on average, the AI is 2.5 minutes off.
 
 $$
 \text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|
 $$
 
-No squaring means one wild outlier doesn't blow up the whole number the way MSE can. Downside: the model isn't as "ouch" about huge mistakes, so fixing them can feel slower.
+In the formula, $\hat{y}$ is the guess, $y$ is the right answer and $n$ is how many examples you have.
 
-# When to Use the Mean
+## MSE: square it
 
-Now imagine you ask Roger for feedback on every step you take. Each time, he says whether you're "hotter" or "colder." You could adjust your direction based on every individual piece of feedback, but this might make you [zigzag all over the place](https://www.tiktok.com/@igreenscreenthings/video/7398558205430877482?is_from_webapp=1).
+You multiply every miss by itself, and then take the average. A minus times a minus is a plus, so the sign goes away too. This is called **Mean Squared Error**:
 
-Instead, you could take several steps, gather all the feedback, and **average** (or take the **mean**) of what Roger told you. This helps you get a clearer idea of the general direction to take.
+(1 + 4 + 1 + 36) / 4 = **10.5**
 
-In machine learning, **MSE** and **MAE** are that averaging trick on a chunk of data—one score for "how wrong are we right now," instead of zigzagging after every single row. Same spirit as [[Linear Regression]]: nudge **W** and **B** so guesses line up with the training answers overall.
+$$
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+$$
 
-How do those nudges get picked? Same world as [[Train vs Test vs Validation]] when it mentions gradients—you're basically sliding weights downhill on the loss. You don't need the full math class here; just know the loss is the score you're trying to shrink.
+This one isn't in minutes anymore, so 10.5 doesn't tell you much on its own. You use it to compare: if it goes down, the AI got better.
 
-For how this fits the bigger picture (supervision, data, when to use classic ML vs deep learning), skim [[Learning Paradigms]] and [[AI vs ML vs DL]].
+## Which one to pick
+
+Look at what the old town café does to each score:
+
+![[loss-one-big-miss.png|The four misses as bars. With absolute error the big miss is 6 out of 10, with squared error it is 36 out of 42|700x408]]
+
+With MSE, that one café is almost the whole score. So the AI will work hardest on fixing it.
+
+|                       | MAE                                   | MSE                                      |
+| --------------------- | ------------------------------------- | ---------------------------------------- |
+| **A miss of 6 costs** | 6                                     | 36                                       |
+| **Pick it when**      | some of your data is wrong or weird   | a big miss is much worse than small ones |
+| **Watch out for**     | it doesn't care more about big misses | one broken example can take over         |
+
+## In Python
+
+```python
+guesses = [5, 6, 10, 9]
+answers = [4, 8, 9, 15]
+
+misses = [guess - answer for guess, answer in zip(guesses, answers)]
+
+mae = sum(abs(miss) for miss in misses) / len(misses)  # 2.5
+mse = sum(miss**2 for miss in misses) / len(misses)  # 10.5
+```
+
+## How training uses it
+
+After every round of guesses, training changes the AI's numbers a little, in the direction that makes the loss smaller. In [[Linear Regression]], those numbers are **W** and **B**. Then it guesses again, and so on, until the loss stops going down.
+
+This is also why we take the average. If you changed direction after every single thing Roger says, you'd [zigzag all over the place](https://www.tiktok.com/@igreenscreenthings/video/7398558205430877482?is_from_webapp=1). It's better to take a few steps, listen to all of it, and then decide where to go.
+
+> [!warning] A small loss isn't always good news
+> The loss only tells you how well the AI does on the examples you gave it. It might have learned them by heart. To find out, check it on examples it has never seen: [[Train vs Test vs Validation]].
