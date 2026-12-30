@@ -1,10 +1,12 @@
 ---
 tags:
-  - ml-atoms
+  - deep-learning
   - written-with-ai
 draft: true
 date: 2026-12-30
 ---
+
+**This is an advanced topic.** If you're new to this, start with [[Transfer Learning]].
 
 # TL;DR
 

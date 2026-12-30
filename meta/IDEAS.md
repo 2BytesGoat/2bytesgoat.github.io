@@ -37,7 +37,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 ## Course posts (Machine Learning)
 
 - live → [[Transfer Learning]] — a general page other posts can link to (2026-12-30)
-- seeded → [[JEPA]] — the general page, links to [[Learn Where Models Disagree]]: publish the two together, then add JEPA to the shelf in `Guides.md` (2026-12-30)
+- seeded → [[JEPA]] — the general page, links to [[Learn Where Models Disagree]]: publish the two together, then add JEPA under Advanced in `Guides.md` (2026-12-30)
 - live → [[LoRA]] — the general page next to [[Transfer Learning]] (2026-12-30)
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
 - seed — Running a single-layer network in PyTorch (Session 4 gap: hands-on first DL training loop)
