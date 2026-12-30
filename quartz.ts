@@ -1,4 +1,6 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+// @ts-ignore
+import pickerScript from "./quartz/components/scripts/picker.inline"
 
 const config = await loadQuartzConfig()
 
@@ -14,6 +16,14 @@ config.plugins.transformers.push({
         script: `sessionStorage.getItem("explorerScrollTop") ?? sessionStorage.setItem("explorerScrollTop", "0")`,
       },
     ],
+  }),
+})
+
+// The journey on the ML Algorithm Picker page. On all the other pages it does nothing.
+config.plugins.transformers.push({
+  name: "AlgorithmPicker",
+  externalResources: () => ({
+    js: [{ loadTime: "afterDOMReady", contentType: "inline", script: pickerScript }],
   }),
 })
 

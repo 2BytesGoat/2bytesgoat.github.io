@@ -50,6 +50,6 @@ Tick off a lesson when you can explain it out loud. If you can't, go back to it.
 
 Those were the basics. From here on, there's no fixed order:
 
-- **Try another method.** The [[ML Algorithm Picker]] sorts them by your question and your data.
+- **Try another method.** The [[ML Algorithm Picker]] asks what you want to do and what your data looks like, and shows you what to try.
 - **Beat a new level.** Get the best time you can on a level your AI has never seen.
 - **See how we did it.** [[One Specialist Per Level]] is how much work the AI in the game took us, and what we got wrong along the way.

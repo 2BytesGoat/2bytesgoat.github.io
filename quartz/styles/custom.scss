@@ -191,123 +191,6 @@ article details:not(.note-properties) {
   }
 }
 
-// The map in the ML Algorithm Picker: a nested list drawn as family > question > methods.
-.ml-map {
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  li {
-    margin: 0;
-  }
-
-  p {
-    margin: 0;
-  }
-
-  em {
-    display: block;
-    font-size: 0.85rem;
-    font-style: normal;
-    font-weight: 400;
-    opacity: 0.7;
-  }
-
-  & > ul > li {
-    --family: var(--secondary);
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    column-gap: 1rem;
-    margin-bottom: 0.8rem;
-    padding: 0.8rem 1rem;
-    border-left: 4px solid var(--family);
-    border-radius: 5px;
-    background: color-mix(in srgb, var(--family) 9%, transparent);
-
-    &:nth-child(2) {
-      --family: var(--tertiary);
-    }
-    &:nth-child(3) {
-      --family: var(--gray);
-    }
-    &:nth-child(4) {
-      --family: var(--dark);
-    }
-    &:nth-child(5) {
-      --family: #6c8cff;
-    }
-
-    & > strong,
-    & > em {
-      grid-column: 1;
-    }
-
-    & > ul {
-      grid-column: 2;
-      grid-row: 1 / span 9;
-    }
-
-    // question > methods
-    & > ul > li {
-      padding-bottom: 0.7rem;
-
-      &:last-child {
-        padding-bottom: 0;
-      }
-
-      & > em {
-        display: inline;
-        margin-left: 0.3rem;
-      }
-
-      & > ul {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.35rem 0.6rem;
-        margin-top: 0.3rem;
-
-        // a method without a page is plain text, one with a page is a button
-        & > li {
-          font-size: 0.9rem;
-          color: color-mix(in srgb, var(--darkgray) 70%, transparent);
-
-          &:not(:has(a), :last-child)::after {
-            content: ",";
-          }
-
-          &:has(a) {
-            padding: 0.05rem 0.6rem;
-            border: 1px solid color-mix(in srgb, var(--family) 45%, transparent);
-            border-radius: 5px;
-            background: color-mix(in srgb, var(--family) 22%, transparent);
-          }
-
-          a.internal {
-            padding: 0;
-            border: 0;
-            background: none;
-          }
-        }
-      }
-    }
-  }
-
-  @media all and ($mobile) {
-    & > ul > li {
-      grid-template-columns: 1fr;
-
-      & > ul {
-        grid-column: 1;
-        grid-row: auto;
-        margin-top: 0.6rem;
-      }
-    }
-  }
-}
-
 // The recipe in Guides: one track of numbered lessons. The number is a box you can tick, and Quartz
 // remembers the ticks in the reader's browser.
 .recipe {
@@ -401,5 +284,463 @@ article details:not(.note-properties) {
         border-width: 0 3px 3px 0;
       }
     }
+  }
+}
+
+// The ML Algorithm Picker. picker.inline.ts draws it from the lists in the page. Those stay hidden, unless the
+// browser can't run scripts.
+.picker-source {
+  display: none;
+
+  @media (scripting: none) {
+    display: block;
+  }
+}
+
+#picker {
+  --step-1: color-mix(in srgb, var(--darkgray) 60%, var(--light));
+  --step-2: var(--secondary);
+  --step-3: var(--tertiary);
+  --step-4: var(--dark);
+  min-height: 24rem;
+  margin: 2rem 0;
+  scroll-margin-top: 1rem;
+
+  @media (scripting: none) {
+    display: none;
+  }
+
+  h2 {
+    margin: 1.8rem 0 1rem;
+    outline: none;
+  }
+
+  small,
+  .picker-books {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  // a method with a page is a button, one without is plain text
+  .method {
+    font-weight: 600;
+
+    &.internal {
+      padding: 0.05rem 0.5rem;
+      border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--secondary) 18%, transparent);
+    }
+  }
+}
+
+// Every step appears softly, and the tree grows from the top.
+@media (prefers-reduced-motion: no-preference) {
+  #picker > :not(.picker-progress, .picker-tree),
+  .picker-tree > li {
+    animation: picker-appear 0.35s ease-out backwards;
+  }
+
+  @for $step from 2 through 5 {
+    .picker-tree > li:nth-child(#{$step}) {
+      animation-delay: #{($step - 1) * 90}ms;
+    }
+  }
+
+  // only on a slow connection
+  #picker > .wait {
+    animation-delay: 1s;
+  }
+}
+
+@keyframes picker-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// The hidden lists make it look like a long read.
+.page:has(#picker) .content-meta {
+  span {
+    display: none;
+  }
+
+  time::after {
+    content: none;
+  }
+}
+
+// 1 Your task --- 2 Your data --- 3 What to try
+.picker-progress {
+  counter-reset: stop;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    counter-increment: stop;
+    position: relative;
+    flex: 1;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    text-align: center;
+    color: color-mix(in srgb, var(--darkgray) 60%, transparent);
+
+    &::before {
+      content: counter(stop);
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      margin: 0 auto 0.4rem;
+      border: 2px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+      border-radius: 50%;
+      font-family: var(--headerFont);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    & + li::after {
+      content: "";
+      position: absolute;
+      top: calc(1.1rem + 1px);
+      right: calc(50% + 1.5rem);
+      left: calc(-50% + 1.5rem);
+      height: 2px;
+      background: color-mix(in srgb, var(--secondary) 35%, transparent);
+    }
+
+    &.done::before {
+      content: "\2713";
+      border-color: var(--secondary);
+      background: var(--secondary);
+      color: var(--light);
+    }
+
+    &[aria-current] {
+      font-weight: 600;
+      color: var(--darkgray);
+
+      &::before {
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary) 20%, transparent);
+      }
+    }
+  }
+}
+
+.picker-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+
+  @media all and ($mobile) {
+    grid-template-columns: 1fr;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+    border-radius: 6px;
+    background: var(--highlight);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--darkgray);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    strong {
+      font-size: 1.1rem;
+      color: var(--secondary);
+    }
+
+    em {
+      font-size: 0.95rem;
+      font-style: normal;
+      opacity: 0.7;
+    }
+
+    &.all {
+      grid-column: 1 / -1;
+      border-style: dashed;
+      background: none;
+      text-align: center;
+
+      strong {
+        color: var(--dark);
+      }
+    }
+  }
+}
+
+// The tree: the trunk goes through the steps, and every step has its methods as branches.
+.picker-tree {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+
+  & > li {
+    --step: var(--step-1);
+    position: relative;
+    margin: 0;
+    padding: 0 0 1.3rem 2.2rem;
+
+    &.step-2 {
+      --step: var(--step-2);
+    }
+    &.step-3 {
+      --step: var(--step-3);
+    }
+    &.step-4 {
+      --step: var(--step-4);
+    }
+
+    // the trunk
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      bottom: -0.25rem;
+      left: calc(0.6rem - 1px);
+      width: 2px;
+      background: color-mix(in srgb, var(--darkgray) 25%, var(--light));
+    }
+
+    // the knot where the branches start
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0.25rem;
+      left: 0;
+      width: 1.2rem;
+      height: 1.2rem;
+      box-sizing: border-box;
+      border: 3px solid var(--step);
+      border-radius: 50%;
+    }
+
+    &:not(.tip)::after {
+      background: var(--step);
+    }
+
+    & > h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.1rem;
+      color: var(--step);
+
+      small {
+        margin-left: 0.3rem;
+        font-family: var(--bodyFont);
+        font-weight: 400;
+        color: var(--darkgray);
+      }
+    }
+
+    & > p {
+      margin: 0;
+    }
+
+    & > ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      & > li {
+        position: relative;
+        margin: 0;
+        padding: 0.25rem 0 0.25rem 1.5rem;
+
+        // the branch
+        &::before {
+          content: "";
+          position: absolute;
+          top: -0.4rem;
+          left: 0.2rem;
+          width: 0.9rem;
+          height: 1.5rem;
+          border: solid color-mix(in srgb, var(--step) 60%, var(--light));
+          border-width: 0 0 2px 2px;
+          border-bottom-left-radius: 7px;
+        }
+
+        &:not(:last-child)::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0.2rem;
+          width: 2px;
+          background: color-mix(in srgb, var(--step) 60%, var(--light));
+        }
+      }
+    }
+  }
+}
+
+.picker-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+
+  a {
+    padding: 0.35rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+    border-radius: 6px;
+
+    &:hover {
+      background: var(--highlight);
+    }
+  }
+}
+
+// Everything at once: one row for every kind of problem, and harder methods further to the right.
+#picker .picker-map {
+  width: 100%;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+
+  th,
+  td {
+    padding: 0.5rem;
+    border: none;
+    line-height: 1.4;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--light);
+
+    &:first-child {
+      width: 17%;
+    }
+  }
+
+  tr {
+    border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, var(--light));
+  }
+
+  tr.task th {
+    padding-top: 2rem;
+    font-weight: 400;
+
+    strong {
+      margin-right: 0.3rem;
+      font-size: 1.15rem;
+      color: var(--dark);
+    }
+  }
+
+  @for $step from 1 through 4 {
+    thead th:nth-child(#{$step + 1}) {
+      color: var(--step-#{$step});
+    }
+
+    td:nth-child(#{$step + 1}) {
+      --step: var(--step-#{$step});
+      background: color-mix(in srgb, var(--step) 8%, transparent);
+    }
+  }
+
+  // here the methods with a page are only links, as buttons would be too much
+  .method {
+    display: block;
+    margin-bottom: 0.2rem;
+    padding: 0;
+    border: none;
+    background: none;
+    font-weight: 400;
+
+    &.internal {
+      font-weight: 600;
+    }
+  }
+
+  // On a phone, every step gets its own line.
+  @media all and ($mobile) {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    tr {
+      padding-bottom: 0.6rem;
+    }
+
+    tr:not(.task) th {
+      padding-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    td {
+      position: relative;
+      min-height: 1.4em;
+      padding: 0.2rem 0.5rem 0.2rem 7rem;
+
+      &::before {
+        content: attr(data-step);
+        position: absolute;
+        left: 0.5rem;
+        color: var(--step);
+      }
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .method {
+      display: inline;
+
+      &:not(:last-child)::after {
+        content: ", ";
+        font-weight: 400;
+        color: var(--darkgray);
+      }
+    }
+  }
+}
+
+.picker-methods {
+  columns: 2;
+  column-gap: 2rem;
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+
+  @media all and ($mobile) {
+    columns: 1;
+  }
+
+  li {
+    break-inside: avoid;
+    margin: 0 0 0.6rem;
   }
 }

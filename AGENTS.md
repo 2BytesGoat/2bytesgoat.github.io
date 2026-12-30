@@ -17,6 +17,7 @@ touching anything.
 | `meta/` | Writing standards and plans for agents + Giani | ❌ never published, **public on GitHub** |
 | `thoughts/` | Brain dump (`INBOX.md`). Not built, but **public on GitHub** | ❌ |
 | `docs/`, `quartz/` | Upstream Quartz docs and engine | ❌ don't touch unless asked |
+| `quartz.ts`, `quartz/styles/custom.scss`, `quartz/components/scripts/picker.inline.ts` | Our own code. The last one draws the journey on `ML Algorithm Picker.md` from the lists in that page | ✅ |
 
 ## Read before writing
 
@@ -26,7 +27,7 @@ touching anything.
    Read this for any page under `Experiments/**` or `Computer Tricks/**`.
 4. `meta/LESSON-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
    The course map and lesson order live in `content/Machine Learning/Guides.md`, all the other methods
-   in `content/Machine Learning/ML Algorithm Picker.md`.
+   in `content/Machine Learning/ML Algorithm Picker.md` (the note at the top of that page says how).
 
 ## Labels: who wrote what
 

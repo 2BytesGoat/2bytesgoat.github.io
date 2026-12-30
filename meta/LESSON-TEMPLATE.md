@@ -99,4 +99,6 @@ The number of a lesson is also in the text of `Decision Tree` and `Decision Tree
 lesson moves it.
 
 Everything else goes on [[ML Algorithm Picker]], which has all the usual methods, with or without a page. A new page
-about a method gets its link there. It only joins the recipe if a beginner needs it.
+about a method gets its link in the Methods list there, and then it's a link everywhere on that page. It only joins the
+recipe if a beginner needs it. A post can link straight to one of its trees: task, then data, like
+`[[ML Algorithm Picker#Predict a number time series|what to try]]`.
