@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-10
-draft: false
+draft: true
 ---
 
 # Trimming a coding agent's memory

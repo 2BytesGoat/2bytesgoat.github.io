@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-12
-draft: false
+draft: true
 ---
 
 # Discord screen share freezes the PC (NVIDIA VA-API)

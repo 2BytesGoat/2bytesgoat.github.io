@@ -79,7 +79,7 @@ _Details: Godot's `2d/run_on_separate_thread`, November 2026._
 
 ### ✅ Finding the right number of games
 
-**Worked, and every computer is different.** A MacBook Air M5 is fastest with eight games at once: 29 seconds per round of exploring, against 41 with twelve. An older desktop (Ryzen 5 3600) liked twelve, with 15 seconds per round. On battery the laptop needs 42 seconds, so plug it in. More about this in [[PC for Training Dragon Jump AI]].
+**Worked, and every computer is different.** A MacBook Air M5 is fastest with eight games at once: 29 seconds per round of exploring, against 41 with twelve. An older desktop (Ryzen 5 3600) liked twelve, with 15 seconds per round. On battery the laptop needs 42 seconds, so plug it in.
 
 _Details: `tools/benchmark_neat.py` in PLaiGROUND measures it for you._
 
@@ -111,7 +111,7 @@ _Details: a grid physics prototype, November 2026._
 
 ## ✅ Speeding up the learning part
 
-**Worked, we use it.** Two thirds of a training run was the AI adjusting itself, and all of that ran on the processor. A graphics card does those adjustments [[PC for Training Dragon Jump AI|about four times faster]], so in the [[Dragon Jump AI Speed#✅ A gym just for rooms|new gym]] it does all of them.
+**Worked, we use it.** Two thirds of a training run was the AI adjusting itself, and all of that ran on the processor. A graphics card does those adjustments about four times faster, so in the [[Dragon Jump AI Speed#✅ A gym just for rooms|new gym]] it does all of them.
 
 ---
 

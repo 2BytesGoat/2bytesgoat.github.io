@@ -59,7 +59,8 @@ says which. Unknown means "we don't know", never a guess.
 - One canonical wikilink target per concept, Title Case; full paths only where two pages share a
   name. Check every wikilink you add resolves to a file (or page) in `content/`.
 - Frontmatter on **every** page: `author`, one canonical tag, `draft` (true/false), `date: YYYY-MM-DD`.
-  `draft: true` hides the page from every build, including `npx quartz build --serve`.
+  `draft: true` hides the page from every build. To read drafts locally, run
+  `SHOW_DRAFTS=1 npx quartz build --serve`. Never set `draft: false` just to look at a page.
 - The canonical tags (one per page): `ml-foundations`, `ml-atoms`, `classical-ml`, `deep-learning`,
   `llms`, `computer-vision`, `computer-tricks`, `dragon-jump`, `dragon-jump-experiments`,
   `ai-ideas`, `pixelize3d`, `projects`, `profile`. New pages use one of these; don't invent a new one.

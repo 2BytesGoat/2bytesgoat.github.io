@@ -36,7 +36,7 @@ Do them in order. A lesson assumes the one before it. The reference shelf at the
 | 5 | Wisdom of crowds: random forest | Train a better model with the same data | [[Random Forest]] |
 | 6 | Predicting a number and its loss | Use weights, bias, MSE and MAE | [[Linear Regression]], [[Loss Functions]] |
 | 7 | From a neuron to a small network | Build your first multilayer perceptron | Not written yet |
-| 8 | Learning by playing (optional) | Know the three ways we trained Dragon Jump: NEAT, PPO and DQN | [[One Specialist Per Level]], [[Loss Landscape Population]] |
+| 8 | Learning by playing (optional) | Know the three ways we trained Dragon Jump: NEAT, PPO and DQN | [[One Specialist Per Level]] |
 
 ## Checkpoints
 

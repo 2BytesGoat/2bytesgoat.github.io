@@ -4,7 +4,7 @@ tags:
 author: Giani & AI
 status: not tried
 date: 2026-12-29
-draft: false
+draft: true
 ---
 
 # The smallest Dragon Jump brain

@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-19
-draft: false
+draft: true
 ---
 
 # A local coding model on two ordinary graphics cards

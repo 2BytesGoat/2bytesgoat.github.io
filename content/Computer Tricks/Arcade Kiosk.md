@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-25
-draft: false
+draft: true
 ---
 
 # The arcade kiosk: web games on a cabinet

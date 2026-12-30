@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-24
-draft: false
+draft: true
 ---
 
 # Talk to your coding agent by voice

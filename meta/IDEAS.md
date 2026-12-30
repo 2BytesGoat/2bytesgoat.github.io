@@ -6,7 +6,7 @@
 
 ## Picked from the diary for short entries (2026-12-29)
 
-Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The 14 entries were written on 2026-12-29. They, and [[Hiding the Level From the AI]] from 2026-12-30, are set to `draft: false` only so Giani can read them in the local preview. He hasn't approved them yet, so ask him before pushing `v5`. Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The entries were written on 2026-12-29. Giani had the Dragon Jump pages published on 2026-12-30; the 13 below stay drafts until he has read them (`SHOW_DRAFTS=1 npx quartz build --serve`). When one goes live, put its links back: [[Loss Landscape Population]] in row 8 of `Guides.md` and at the end of `Loss Functions.md`, and [[PC for Training Dragon Jump AI]] in two places of `Dragon Jump AI Speed.md` (the commit of 2026-12-30 that hides them shows where). Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
 
 ### AI ideas (`content/Experiments/ai/`)
 
@@ -32,7 +32,6 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 
 - seeded → `content/Experiments/dragon-jump/attempts/` — everything tried for the Dragon Jump AI: a main page (what we did, what worked, what didn't, what's left) and seven sub-pages in plain words. Built from PLaiGROUND experiments 0000-0134 and the game's training notes. Read it before re-running a dead end; how to add to it is in [ENTRIES.md](ENTRIES.md) § Attempts pages.
 - seeded → [[Hiding the Level From the AI]] — the AI does as well on a new level without seeing it, so it learned the levels by heart (AI's test, 2026-12-30). What it means for the inputs is on the attempts pages.
-- [[Dragon Jump AI Inputs]] links to a new guide in PLaiGROUND (`docs/runbooks/which-inputs-matter.md`). Push PLaiGROUND's `neat` before `v5`, or that link is dead.
 
 ## Course posts (Machine Learning)
 

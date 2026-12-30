@@ -5,7 +5,7 @@ author: Giani & AI
 status: worked
 date: 2026-12-29
 checked: 2026-12-30
-draft: false
+draft: true
 ---
 
 # What PC do you need to train Dragon Jump's AI
