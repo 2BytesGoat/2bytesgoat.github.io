@@ -57,6 +57,7 @@ Look these up when a lesson mentions them. They are background, not homework.
 - [[Data Types for AI]] - images, text, tables and time series, and how each is modelled
 - [[Picking the Right AI]] - when a problem needs ML at all, and which kind
 - [[Transfer Learning]] - starting from a model that already knows something, instead of from zero
+- [[LoRA]] - teaching a big model something new with a small add-on
 - [[How to DragonJump]] - the full setup guide and the current observation/reward contract
 
 ## Finish
