@@ -6,8 +6,6 @@ draft: false
 date: 2024-09-03
 ---
 
-# Loss Functions
-
 # TL;DR
 
 <details>
