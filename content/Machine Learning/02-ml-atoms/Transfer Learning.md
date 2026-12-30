@@ -21,6 +21,8 @@ It's the same for an AI. What it learned is stored in its **weights**, a long li
 
 ## Why it works
 
+![[deep-neural-network.png|A deep neural network: a photo goes in on the left, the first layers find edges and colours, the last layers put them together, and the answer, cat or dog, comes out on the right|700x443]]
+
 Take a model that learned to tell cats from dogs in photos. Its first layers look for simple things, like edges and patches of colour. Its last layers put those together into "cat" or "dog".
 
 Now you want it to recognise flowers. The last part is useless, but flowers have edges and colours too, so [the first layers still help](https://arxiv.org/abs/1411.1792). You keep those and only teach it the rest.
