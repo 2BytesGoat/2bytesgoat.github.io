@@ -35,7 +35,7 @@ Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from
 
 ## Course posts (Machine Learning)
 
-- seeded → [[Transfer Learning]] — a general page other posts can link to (2026-12-30). The links to it on live pages, and our results on the fine-tuning page, wait on the local branch `transfer-learning-links`: merge it when the page goes live.
+- seeded → [[Transfer Learning]] — a general page other posts can link to (2026-12-30). The links to it on live pages, and our results on the fine-tuning page, and a cleaned-up [[Loss Functions]], wait on the local branch `transfer-learning-links`: merge it when the page goes live.
 - seeded → [[LoRA]] — the general page next to [[Transfer Learning]], which links to it: publish the two together (2026-12-30)
 - seed — What are activation functions (Session 4 gap: "nonlinearity to describe complex functions")
 - seed — Running a single-layer network in PyTorch (Session 4 gap: hands-on first DL training loop)

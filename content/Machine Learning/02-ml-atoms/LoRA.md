@@ -40,11 +40,11 @@ When you fine-tune, you change the numbers in these tables. You can also write t
 
 Now try to find the pattern in this table of changes:
 
-|          | from A | from B | from C |
-| -------- | -----: | -----: | -----: |
-| **to 1** |     +1 |     +2 |     +5 |
-| **to 2** |     +2 |     +4 |    +10 |
-| **to 3** |     +3 |     +6 |    +15 |
+| from A | from B | from C |          |
+| -----: | -----: | -----: | :------- |
+|     +1 |     +2 |     +5 | **to 1** |
+|     +2 |     +4 |    +10 | **to 2** |
+|     +3 |     +6 |    +15 | **to 3** |
 
 Found it? Every row is the first one again, multiplied by 1, 2 or 3:
 
