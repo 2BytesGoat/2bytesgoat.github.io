@@ -7,9 +7,7 @@ date: 2026-12-30
 draft: true
 ---
 
-# Learn where the models disagree
-
-**In short:** let several AIs learn about the same world in different ways, and line up how they see it. Where they still disagree, somebody is wrong, so that's what to learn next.
+**In short:** let several AIs learn about the same world in different ways, and line up how they see it. Where they still disagree, somebody may be wrong, so that's where to look for what to learn next.
 
 ## Background
 
