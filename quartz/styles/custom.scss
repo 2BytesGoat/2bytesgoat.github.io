@@ -166,3 +166,27 @@ li.section-li > .section {
 details.note-properties {
   display: none;
 }
+
+// Expandable boxes (the TL;DR summaries, hints and answers): a soft background, so they look clickable.
+article details:not(.note-properties) {
+  margin: 1rem 0;
+  padding: 0 1rem;
+  background: var(--highlight);
+  border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+  border-radius: 5px;
+
+  & > summary {
+    margin: 0 -1rem;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  & > :nth-child(2) {
+    margin-top: 0.2rem;
+  }
+}
