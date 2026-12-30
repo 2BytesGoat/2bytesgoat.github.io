@@ -6,7 +6,7 @@
 
 ## Picked from the diary for short entries (2026-12-29)
 
-Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The entries were written on 2026-12-29. Giani had the Dragon Jump pages published on 2026-12-30; the 13 below stay drafts until he has read them (`SHOW_DRAFTS=1 npx quartz build --serve`). When one goes live, put its links back: [[Loss Landscape Population]] in row 8 of `Guides.md` and at the end of `Loss Functions.md`, and [[PC for Training Dragon Jump AI]] in two places of `Dragon Jump AI Speed.md` (the commit of 2026-12-30 that hides them shows where). Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
+Format and rules: [ENTRIES.md](ENTRIES.md). Rewrite only; nothing is copied from the diary. The entries were written on 2026-12-29. Giani had the Dragon Jump pages published on 2026-12-30; the 13 below stay drafts until he has read them (`SHOW_DRAFTS=1 npx quartz build --serve`). When one goes live, put its links back: [[Loss Landscape Population]] under "Explore on your own" in `Guides.md` and at the end of `Loss Functions.md`, and [[PC for Training Dragon Jump AI]] in two places of `Dragon Jump AI Speed.md` (the commit of 2026-12-30 that hides them shows where). Unpicked diary notes (local 3D modelling, the local Skydive tutor, the Bazzite to CachyOS migration, the pipeline-never-artifact rule) stay out until Giani implements or asks for them.
 
 ### AI ideas (`content/Experiments/ai/`)
 
@@ -76,9 +76,9 @@ Plan: [TESTING-SERIES.md](TESTING-SERIES.md). Framing: hand-coded + vibecoded de
 
 - live — meta/ standards folder (VOICE, PERSONA, LESSON-TEMPLATE, ENTRIES, IDEAS, RESTRUCTURE, TESTING-SERIES)
 - live — who wrote it, as a tag on every page (`written-by-me`, `written-with-ai`, `written-by-ai`), see [ENTRIES.md](ENTRIES.md)
-- live — course restructure (2026-12-29): Guides is now a lesson path (0-8) with outcomes and checkpoints; LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab
+- live — course restructure (2026-12-29): LESSON-TEMPLATE.md is the lesson format; Decision Tree split into lesson + lab. Since 2026-12-30 Guides is a recipe of six lessons, and the rest is on [[ML Algorithm Picker]]
 - seed — retrofit the existing lessons (Train vs Test, Overfitting, Random Forest, Linear Regression, Loss Functions) to the lesson template (outcome box, try it, check yourself, where next)
-- seed — lessons 2, 7, 8 are not written yet; lesson 3 lab needs a fresh 58-value practice dataset
+- seed — two lessons are not written yet: rules you write by hand, and a first small neural network; lesson 3 lab needs a fresh 58-value practice dataset
 - seed — Prev/next footers across all course posts (path integrity sweep)
 - live — Tag consolidation: one canonical tag per page from the list in `AGENTS.md` (2026-12-29: all pages retagged)
 - seed — Custom 404 copy (Quartz generates one; make it a goat-themed one)

@@ -174,5 +174,5 @@ Look at the diagram above. Pick the path a sample would take if `perc_to_peak` i
 
 ## Where next
 
-- Backward: [[How to DragonJump]] (Lesson 1)
+- Backward: [[How to DragonJump]] (Lesson 2)
 - Forward: [[Decision Tree Lab]], then Lesson 4 - [[Train vs Test vs Validation]]

@@ -21,8 +21,8 @@
   needs the old 57-value data, say so. A lesson doesn't ship until the code in it was run.
 - **Reference pages are not lessons.** `AI vs ML vs DL`, `Data Types for AI`, `Picking the Right AI`
   live on the reference shelf and get linked when a lesson needs them.
-- **Keep the course map honest.** `Guides` lists only lessons with a link as live; planned lessons
-  are marked as not written yet. Don't advertise ten posts that don't exist.
+- **Keep the course map honest.** `Guides` only has lessons that are written. Planned ones are in the
+  lesson map below. Don't advertise ten posts that don't exist.
 - Every lesson ends with **Check yourself** (one or two quick questions or a task, answers hidden)
   and **Where next** (back and forward links).
 
@@ -81,9 +81,22 @@ date: { YYYY-MM-DD }
 - Forward: [[{next lesson}]]
 ```
 
-## Lesson map (2026-12-29)
+## Lesson map (2026-12-30)
 
-Live: 0 (in this page), 1, 3, 4, 5, 6. Planned: 2, 7, 8. Details in [[Guides]].
+[[Guides]] is a recipe: one track of six lessons, only the easy methods, and nothing that isn't written yet. The
+reader ticks a lesson off when they can do its "You're done when ..." line.
 
-When a planned lesson gets written, flip its row in `Guides` from "not written yet" to the link, and
-add the link to the lesson map here.
+1. Play the game (no page)
+2. Let a random AI play it: [[How to DragonJump]]
+3. Train your first AI: [[Decision Tree]], [[Decision Tree Lab]]
+4. Check if it really learned: [[Overfitting and Underfitting]], [[Train vs Test vs Validation]]
+5. Get a better AI from the same data: [[Random Forest]]
+6. Predict a number: [[Linear Regression]], [[Loss Functions]]
+
+Planned: rules you write by hand (between 2 and 3), a first small neural network (after 6).
+
+The number of a lesson is also in the text of `Decision Tree` and `Decision Tree Lab`, so change it there when a new
+lesson moves it.
+
+Everything else goes on [[ML Algorithm Picker]], which has all the usual methods, with or without a page. A new page
+about a method gets its link there. It only joins the recipe if a beginner needs it.

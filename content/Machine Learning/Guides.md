@@ -8,63 +8,48 @@ date: 2026-08-30
 
 # Machine Learning Crash Course
 
-Suitable for beginners with coding experience. A hands-on approach on how machine learning and neural networks work.
+This is a recipe for getting into machine learning: six lessons, in order, with the easy methods first. You need some coding experience, but no machine learning. If the words are new to you too, read [[AI vs ML vs DL]] before you start.
 
-The whole course is one project: **train an AI to play [[How to DragonJump|Dragon Jump]]**. You start with a random agent, then teach an AI with examples, then with rewards.
+The whole course is one project: **an AI that plays Dragon Jump**, a game with one button.
 
-## How this course works
+There are many more ways to build an AI than the ones in here. Don't worry about them yet. When you're done, the [[ML Algorithm Picker]] has the rest, and you can explore on your own.
 
-Every lesson has the same shape:
+## The recipe
 
-1. **Read** the idea (about 10 minutes).
-2. **Do** one small thing you can run.
-3. **Try it** with a quick change of your own.
-4. **Check yourself** - a question or two to see if it stuck.
-5. Move to the next lesson.
+Tick off a lesson when you can explain it out loud. If you can't, go back to it.
 
-Do them in order. A lesson assumes the one before it. The reference shelf at the bottom is for looking things up, not for reading front to back.
+<div class="recipe">
 
-## The path
+1. [ ] **Play the game** Do a few runs of [Dragon Jump](https://2bytesgoat.itch.io/dragon-jump), it's free in the browser. The dragon runs by itself, you only decide when to jump.
 
-| # | Lesson | By the end you can | Status |
-|---|---|---|---|
-| 0 | Play the game | Feel the one-button loop: the dragon runs by itself, you only decide when to jump | Live - just play a few runs |
-| 1 | Your first brain: a random agent | Get the game and Python talking, and watch an agent jump at random | Read [[How to DragonJump]] (setup + what the AI sees) |
-| 2 | Hand-written rules: the if-else agent | Feel why hardcoded rules get ugly fast | Not written yet |
-| 3 | Your first decision tree | Explain how a tree turns examples into if-else, and train one | [[Decision Tree]] then [[Decision Tree Lab]] |
-| 4 | Train vs test | Grade an AI honestly and explain why ours failed on new rooms | [[Train vs Test vs Validation]], [[Overfitting and Underfitting]], [[One Specialist Per Level]] |
-| 5 | Wisdom of crowds: random forest | Train a better model with the same data | [[Random Forest]] |
-| 6 | Predicting a number and its loss | Use weights, bias, MSE and MAE | [[Linear Regression]], [[Loss Functions]] |
-| 7 | From a neuron to a small network | Build your first multilayer perceptron | Not written yet |
-| 8 | Learning by playing (optional) | Know the three ways we trained Dragon Jump: NEAT, PPO and DQN | [[One Specialist Per Level]] |
+   _You're done when you can say what you control, and what the dragon does on its own._
 
-## Checkpoints
+2. [ ] **Let a random AI play it** [[How to DragonJump]] shows how to connect the game to Python, and what an AI gets to see. The setup takes the longest of all the lessons. If you get stuck, go on without it: the next ones also work with any other table of data.
 
-Tick them off as you go. If you can't explain one out loud, go back to that lesson.
+   _You're done when an AI presses jump at random, and you know what the 58 numbers it sees are about._
 
-- [ ] **0:** I can say what the player controls and what the dragon does on its own.
-- [ ] **1:** I can run the random agent and I know how many values the AI sees (58 in the default view).
-- [ ] **3:** I know what the root question of a tree means, and I trained one in the lab.
-- [ ] **4:** I can explain why an AI that scores 16/16 on its training levels can still fail new ones.
-- [ ] **5:** I can explain why many trees beat one tree.
-- [ ] **6:** I can say what MSE punishes harder than MAE, and what the weights and bias do.
+3. [ ] **Train your first AI** A [[Decision Tree]] learns its own if-else questions from examples. Read how it works, then train one in the [[Decision Tree Lab]].
 
-## The reference shelf
+   _You're done when you trained a tree, and you can say what its first question means._
 
-Look these up when a lesson mentions them. They are background, not homework.
+4. [ ] **Check if it really learned** An AI can learn the answers by heart. [[Overfitting and Underfitting]] shows what that looks like, and [[Train vs Test vs Validation]] how to catch it.
 
-- [[AI vs ML vs DL]] - what the three terms actually mean
-- [[Data Types for AI]] - images, text, tables and time series, and how each is modelled
-- [[Picking the Right AI]] - when a problem needs ML at all, and which kind
-- [[Transfer Learning]] - starting from a model that already knows something, instead of from zero
-- [[How to DragonJump]] - the full setup guide and the current observation/reward contract
+   _You're done when you can explain why an AI that finishes every level it practised can still fail a new one._
 
-## Advanced
+5. [ ] **Get a better AI from the same data** One tree is easy to fool. A [[Random Forest]] trains many different ones and lets them vote.
 
-You don't need these for the course. They're here for when you're curious about what comes after.
+   _You're done when you can explain why many trees beat one._
 
-- [[LoRA]] - teaching a big model something new with a small add-on
+6. [ ] **Predict a number** Until now, the answer was "jump" or "don't jump". [[Linear Regression]] guesses a number, and [[Loss Functions]] say how wrong the guess was.
 
-## Finish
+   _You're done when you can say what the weights and the bias do, and why one big miss hurts more with MSE than with MAE._
 
-Once you have an AI that plays, the game is to get the best time on a level it has never seen. When you're done, read [[One Specialist Per Level]] to see how much work that actually took us - and what we got wrong along the way.
+</div>
+
+## Explore on your own
+
+Those were the basics. From here on, there's no fixed order:
+
+- **Try another method.** The [[ML Algorithm Picker]] sorts them by your question and your data.
+- **Beat a new level.** Get the best time you can on a level your AI has never seen.
+- **See how we did it.** [[One Specialist Per Level]] is how much work the AI in the game took us, and what we got wrong along the way.

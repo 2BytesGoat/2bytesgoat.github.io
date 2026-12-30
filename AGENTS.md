@@ -25,7 +25,8 @@ touching anything.
 3. `meta/ENTRIES.md` — the short-entry format, who-wrote-it tags, status values and diary rules.
    Read this for any page under `Experiments/**` or `Computer Tricks/**`.
 4. `meta/LESSON-TEMPLATE.md` — only for course lessons under `Machine Learning/**`.
-   The course map and lesson order live in `content/Machine Learning/Guides.md`.
+   The course map and lesson order live in `content/Machine Learning/Guides.md`, all the other methods
+   in `content/Machine Learning/ML Algorithm Picker.md`.
 
 ## Labels: who wrote what
 
